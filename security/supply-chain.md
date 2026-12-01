@@ -47,6 +47,8 @@ On Linux, `.deb` and `.rpm` updates are installed via `pkexec` with a custom Pol
 
 This eliminates TOCTOU (time-of-check-to-time-of-use) attacks where the file could be replaced between verification and privileged installation.
 
+From v4.2.9 on, the `.rpm` also carries an OpenPGP signature made with the project key (`1D4F4488022D7D42`), which rpm checks on install. The package ships the public key at `/usr/lib/aeroftp/RPM-GPG-KEY-aeroftp.asc`, and the update helper imports that installed copy before `rpm -U`, so an in-app update verifies against the key already on the system, never against one taken from the download. If the import fails, the update stops. For a first install, see [Linux installation](/getting-started/linux#rpm-fedora-rhel).
+
 ## Verification for Users
 
 Users can independently verify any release artifact using Cosign:
