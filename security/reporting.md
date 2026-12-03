@@ -14,9 +14,9 @@ Include:
 
 We will respond within 48 hours and work with you to address the issue.
 
-## Bug Bounty
+## Scope and Recognition
 
-AeroFTP welcomes responsible disclosure. Researchers who report valid issues will be credited in our Security Hall of Fame.
+AeroFTP welcomes responsible disclosure. AeroFTP is a free, open-source community project with no funding, so it does not pay monetary rewards. Researchers who report valid issues are credited as reporters on the published advisory and listed in our Security Hall of Fame.
 
 ### In Scope
 
@@ -39,7 +39,7 @@ AeroFTP welcomes responsible disclosure. Researchers who report valid issues wil
 - Report via [GitHub Security Advisories](https://github.com/axpdev-lab/aeroftp/security/advisories/new) or **dev@aeroftp.app**
 - Allow 48 hours for initial response
 - Do not publicly disclose before a fix is released
-- One bounty per unique vulnerability
+- Credit goes to the first reporter of each unique vulnerability
 
 ## Security Hall of Fame
 
