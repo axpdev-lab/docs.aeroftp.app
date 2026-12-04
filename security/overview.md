@@ -34,4 +34,4 @@ In the landscape of file transfer and cloud management tools, AeroFTP combines p
 
 ## Reporting Vulnerabilities
 
-Report security issues via [GitHub Security Advisories](https://github.com/axpdev-lab/aeroftp/security/advisories/new). We respond within 48 hours. See the full [disclosure policy and bug bounty program](/security/reporting).
+Report security issues via [GitHub Security Advisories](https://github.com/axpdev-lab/aeroftp/security/advisories/new). We respond within 48 hours. See the full [disclosure policy, scope and Hall of Fame](/security/reporting).
