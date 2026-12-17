@@ -924,7 +924,7 @@ aeroftp-cli import rclone /path/to/rclone.conf
 aeroftp-cli import rclone --json
 ```
 
-Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandexdisk`, `zohoworkdrive`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`. Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Use the GUI import flow (Settings > Export/Import > Import from rclone) to store credentials in the encrypted vault.
+Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandexdisk`, `zohoworkdrive`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`, `kdrive`. Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Use the GUI import flow (Settings > Export/Import > Import from rclone) to store credentials in the encrypted vault.
 
 Since v4.2.4, `protondrive` imports a native Proton profile and its complete cached session, without importing the account password. If the session is incomplete, [sign in](#proton-native-sign-in) after importing. See [Proton Drive sessions](/features/rclone#proton-drive-sessions) for export and shared-session limits.
 

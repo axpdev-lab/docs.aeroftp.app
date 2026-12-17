@@ -12,8 +12,8 @@ Direct server connections using standard protocols.
 |----------|-----------|-------------|-------------|-----|
 | FTP | suppaftp 12.2.1 | Username/Password | 21 | Optional (FTPS) |
 | FTPS | suppaftp 12.2.1 | Username/Password | 21 / 990 | Explicit / Implicit |
-| SFTP | russh 0.65.1 | Password / Key / Agent | 22 | SSH (built-in) |
-| SCP | russh 0.65.1 | Password / Key | 22 | SSH (built-in) |
+| SFTP | russh 0.66.1 | Password / Key / Agent | 22 | SSH (built-in) |
+| SCP | russh 0.66.1 | Password / Key | 22 | SSH (built-in) |
 | WebDAV | reqwest 0.13 | Username/Password | 443 | HTTPS |
 | S3-Compatible | reqwest 0.13 | Access Key + Secret (HMAC-SHA256) | 443 | HTTPS |
 
@@ -305,7 +305,7 @@ All protocols implement a unified `StorageProvider` trait. Its core operations i
 | Crate | Version | Used By |
 |-------|---------|---------|
 | suppaftp | 12.2.1 (pinned fork) | FTP, FTPS |
-| russh | 0.65.1 | SFTP and SCP |
+| russh | 0.66.1 | SFTP and SCP |
 | ssh2 | 0.9 (vendored OpenSSL) | SFTP upload backend (some embedded servers) |
 | reqwest | 0.13 | All HTTP-based protocols |
 | quick-xml | 0.42 (v4.2.1) | WebDAV, Azure Blob, S3 |

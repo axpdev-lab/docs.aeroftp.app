@@ -53,7 +53,7 @@ A bucket answers only at the endpoint of its own region. If you pick another reg
 - **File operations**: upload, download, rename, move and delete
 - **Share links**: presigned URLs, valid for a limited time
 - **AeroSync**: supported
-- **rclone bridge**: rclone has no Coritan provider token. An rclone S3 remote with a Coritan endpoint is imported as a Coritan profile, with the region read from the endpoint, and an export keeps the addressing style stored in the profile
+- **rclone bridge**: rclone has no Coritan provider token. An rclone S3 remote with a Coritan endpoint is imported as a Coritan profile, with the region read from the endpoint when the remote leaves it blank (a stored non-empty region is used as written), and an export keeps the addressing style stored in the profile
 
 ## Troubleshooting
 

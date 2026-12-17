@@ -16,7 +16,7 @@ The titlebar replaces the native window decoration with a custom VS Code-style d
 | **View** | AeroTools toggle, AeroFile mode, Theme selector, Places Sidebar toggle |
 | **Help** | About, Support dialog, Providers & Integrations matrix, Check for Updates |
 
-**File > Connect to URL** (`Ctrl+L`) opens a server from a URL such as `sftp://user@host/path`, with scheme suggestions as you type, and can save it to My Servers. Since AeroFTP 4.2.9 the same dialog also opens from the link button in the My Servers toolbar. Links clicked in other applications can open in AeroFTP too: see [Links from your system](/cli/commands#links-from-your-system).
+**File > Connect to URL** (`Ctrl+L`) opens a server from a URL such as `sftp://user@host/path`, with scheme suggestions as you type, and can save it to My Servers. Since AeroFTP 4.2.9 the same dialog also opens from the link button in the My Servers toolbar. Links clicked in other applications can open in AeroFTP too: see [Links from your system](/cli/commands#links-from-your-system). AeroAgent cannot press `Ctrl+L`: its `gui_run` tool has no Connect to URL intent, so it connects with the `connect` intent and a saved `profile_id` instead.
 
 To the right of the menus you will find:
 

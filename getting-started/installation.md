@@ -67,7 +67,7 @@ AeroFTP includes a built-in update checker that runs every 24 hours. When a new 
 
 AeroFTP registers itself as the handler for `.aerovault` encrypted container files. Double-clicking an `.aerovault` file in your operating system's file manager will open it directly in AeroFTP's vault browser.
 
-The **File associations** panel, under **Settings > File Handling**, shows which file types open with AeroFTP and lets you change them. The operating system stays the source of truth: use **Refresh** after changing a default outside AeroFTP.
+The **File associations** panel, under **Settings > File Handling**, shows which file types open with AeroFTP and lets you change them. The operating system stays the source of truth: use **Refresh** after changing a default outside AeroFTP. On Windows the installer registers the file associations, but Windows still requires a user choice: open **Settings > Apps > Default apps** and pick AeroFTP for the AeroFTP file types, or use **Open with** on a file once.
 
 ### Protocol Links
 
@@ -76,6 +76,6 @@ Since AeroFTP 4.2.9, the same panel has a **Protocol links** section for the URL
 - an **Accept links** switch, which lets AeroFTP open links of that scheme
 - a **Make default** action, which makes AeroFTP the system handler for the scheme. Turn on **Accept links** first
 
-A link opened from a browser or another application is not connected straight away: AeroFTP shows where it will connect and which saved profile it matches, and connects only after you confirm. See [Links from your system](/cli/commands#links-from-your-system).
+A link opened from a browser or another application is not connected straight away: AeroFTP shows where it will connect and which saved profile it matches, and connects only after you confirm. If no saved profile matches the link, the confirmation says so and, once confirmed, the link opens as an ad-hoc connection with no saved profile, still reading no secret. See [Links from your system](/cli/commands#links-from-your-system).
 
 > **Next step:** Once installed, follow the [Quick Start](quick-start.md) guide to connect to your first server.

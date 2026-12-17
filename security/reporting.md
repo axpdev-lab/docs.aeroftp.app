@@ -53,7 +53,7 @@ The russh rows match the repository security policy. `main` at `aa0e477` depends
 
 | ID | Component | Severity | Status | Details |
 | -- | --------- | -------- | ------ | ------- |
-| [CVE-2025-54804](https://github.com/axpdev-lab/aeroftp/security/dependabot/3) | russh (SFTP) | Medium | **Resolved** | Fixed by upgrading to russh 0.57. Current `main` is on 0.65.1 |
+| [CVE-2025-54804](https://github.com/axpdev-lab/aeroftp/security/dependabot/3) | russh (SFTP) | Medium | **Resolved** | Fixed by upgrading to russh 0.57. Current `main` is on 0.66.1 |
 | [GHSA-wwx6-x28x-8259](https://github.com/advisories/GHSA-wwx6-x28x-8259) | russh | High | **Resolved** | Upgrade to 0.61.2 in v4.0.5 |
 | [GHSA-hpv4-5h6f-wqr3](https://github.com/advisories/GHSA-hpv4-5h6f-wqr3) | russh | Medium | **Resolved** | Same 0.61.2 upgrade |
 | [GHSA-g9hv-x236-4qp3](https://github.com/advisories/GHSA-g9hv-x236-4qp3) | russh | Medium | **Resolved** | July 2026 resolution in the repository security policy |

@@ -6,7 +6,7 @@ The total is **78 connection methods** across **64 providers**. One company on t
 
 1. **8 transport protocols** - FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift. Native wire-level support, implemented in Rust with full streaming.
 2. **26 native provider integrations** - dedicated OAuth2 / API key / SDK code paths per provider (Backblaze B2, Box, Cloudinary, Drime Cloud, Dropbox, FileLu, Filen, 4shared, GitHub, GitLab, Google Drive, ImageKit, Immich, Internxt, Jottacloud, kDrive, Koofr, MEGA, OneDrive, OpenDrive, pCloud, Proton Drive, Twake Drive, Uploadcare, Yandex Disk, Zoho WorkDrive). Available sharing, server-side copy, chunking and sync capabilities depend on the backend and selected connection mode.
-3. **54 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, SourceForge, etc.).
+3. **54 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, Swift services such as Blomp, SourceForge, etc.).
 
 Each transport page opens with a short introduction: what the protocol is, when it was first published, who designed it, and how a transfer works.
 
@@ -25,7 +25,7 @@ AeroFTP-managed credentials are encrypted in the Universal Vault; its passphrase
 | 5 | [WebDAV](webdav.md) | Password (Basic + Digest) | HTTPS | Varies by provider |
 | 6 | [S3-Compatible](s3.md) | Access Key + Secret | HTTPS + SSE | Varies by provider |
 | 7 | [Azure Blob](azure.md) | HMAC / SAS Token | HTTPS + SSE | Pay-as-you-go |
-| 8 | [OpenStack Swift](swift.md) | Username + Password (Keystone v3) | HTTPS (Blomp storage: plain HTTP) | Varies by provider |
+| 8 | [OpenStack Swift](swift.md) | Username + Password (Keystone v2 or TempAuth v1; v3 is not supported) | HTTPS (Blomp storage: plain HTTP) | Varies by provider |
 
 ### Native Provider Integrations (Browser Authorization)
 

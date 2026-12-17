@@ -30,7 +30,7 @@ The **Remote Path** determines where a connection opens. With a separate **Overl
 
 ### Entries that do not decrypt
 
-A file in the encrypted folder whose name does not decrypt (a file that was never encrypted, or one encrypted with another password) is not shown in the decrypted view. Since AeroFTP 4.2.9 you are told about it instead of it disappearing silently: the app shows a notice, the CLI prints one warning per profile per run with the count of such entries, and the MCP server reports it as `crypt_notice`. The notice only informs; the folder still opens.
+A file in the encrypted folder whose name does not decrypt (a file that was never encrypted, or one encrypted with another password) is not shown in the decrypted view. Since AeroFTP 4.2.9 you are told about it instead of it disappearing silently: the app shows a notice, the CLI prints one warning per profile per run with the count of such entries, and the MCP server reports it as `crypt_notice`, an observation from when the connection unlocked the overlay, not a live count. The notice only informs; the folder still opens.
 
 ## The AECR format (v3)
 
