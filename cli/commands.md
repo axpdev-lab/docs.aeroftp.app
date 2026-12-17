@@ -14,7 +14,7 @@ Prefer saved profiles or an interactive password prompt to inline passwords.
 protocol://user@host:port/path
 ```
 
-One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <url>` and `aeroftp <url>` (also a link handed to the running app) accept the same schemes and read them the same way. A URL never has to carry a secret: each scheme reads it from its environment variable, then `AEROFTP_PASSWORD` (the CLI also takes `--password-stdin` and `--token`). A password written in the URL still works for tools that pass a single argument, and it is masked in every log.
+One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <url>` and `aeroftp <url>` (also a link handed to the running app) accept the same schemes and read them the same way. A URL never has to carry a secret: each scheme reads it from its environment variable, then `AEROFTP_PASSWORD` (the CLI also takes `--password-stdin` and `--token`). A password written in the URL still works for tools that pass a single argument, and it is masked in every log. Two exceptions: an `s3://` link opened from the system reads no credential from the environment (see [Links from your system](#links-from-your-system)), and Yandex Disk takes `--token` in the CLI or a saved profile in the app.
 
 | Protocol | URL form | Secret from the environment |
 |----------|----------|-----------------------------|
@@ -59,13 +59,13 @@ An `s3://` URL reads the credentials the AWS tools read, highest first:
 
 | Source | Access key id | Secret key | Session token | Region |
 |--------|---------------|------------|---------------|--------|
-| The CLI flags | | `--token`, `--password-stdin` | | `--region` |
+| The CLI flags | | `--token`, `--password-stdin` | | `--region` (a region spelled in the endpoint host still wins, see below) |
 | The URL | user part | password part | (never in a URL) | `?region=` |
 | AeroFTP environment | | `AEROFTP_PASSWORD` | | |
 | AWS environment | `AWS_ACCESS_KEY_ID` | `AWS_SECRET_ACCESS_KEY` | `AWS_SESSION_TOKEN` | `AWS_REGION`, `AWS_DEFAULT_REGION` |
 | AWS files | `aws_access_key_id` | `aws_secret_access_key` | `aws_session_token` | `region` |
 
-The files are `~/.aws/credentials` and `~/.aws/config` (or the paths in `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE`), section `AWS_PROFILE` or `default`. A secret key and its session token are taken only together with their own access key id, so a key pair of another identity is never mixed in. A URL that names everything never reads `~/.aws`.
+The files are `~/.aws/credentials` and `~/.aws/config` (or the paths in `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE`), section `AWS_PROFILE` or `default`. A secret key and its session token are taken only together with their own access key id, so a key pair of another identity is never mixed in. The one exception is a bare `AWS_SECRET_ACCESS_KEY` next to an access key id that came from the URL, which pairs with it. A URL that names everything never reads `~/.aws`.
 
 The endpoint host selects its provider preset (Wasabi, Cloudflare R2, IBM COS, Backblaze S3, MinIO and the other S3 presets), with the preset's path style. A host that spells its region (`s3.eu-central-2.wasabisys.com`) signs with that region over any other source, as a saved profile of the same endpoint does: SigV4 signs with the region the host serves.
 
