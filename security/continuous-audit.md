@@ -48,16 +48,16 @@ Two statements from the May 2026 copy of this page are not true of that file:
 
 Every report committed to `main`, newest first. Each page is the HTML file the script wrote, unchanged; the commit is the one that generated it.
 
-In a report, "No vulnerabilities found" on the `cargo audit` line means no open finding: `cargo audit` reads `src-tauri/.cargo/audit.toml` and does not count the advisories ignored there. Those suppressed findings, such as the Marvin RSA advisory (RUSTSEC-2023-0071), are listed in the same report, and their rationale is in `audit.toml`.
+In a report, "No vulnerabilities found" on the `cargo audit` line means no open finding: `cargo audit` reads `src-tauri/.cargo/audit.toml` and does not count the advisories ignored there. Those suppressed findings, such as the Marvin RSA advisory (RUSTSEC-2023-0071), are listed in the same report, and their rationale is in `audit.toml`. The link inside each archived report is relative to the app repository and does not resolve on this site, so use the Exceptions column of the table below.
 
-| Generated | Version | Open | Suppressed | Report | Commit |
-| --------- | ------- | ---- | ---------- | ------ | ------ |
-| 17 December 2026 | 4.2.9 | 0 | 38 | <a href="/security/reports/2026-12-17-v4.2.9.html" target="_blank" rel="noopener">Report</a> | [`0b16b19b2`](https://github.com/axpdev-lab/aeroftp/commit/0b16b19b2) |
-| 26 November 2026 | 4.2.8 | 0 | 35 | <a href="/security/reports/2026-11-26-v4.2.8.html" target="_blank" rel="noopener">Report</a> | [`18410a7bc`](https://github.com/axpdev-lab/aeroftp/commit/18410a7bc) |
-| 6 November 2026 | 4.2.6 | 0 | 25 | <a href="/security/reports/2026-11-06-v4.2.6.html" target="_blank" rel="noopener">Report</a> | [`79ebb33b5`](https://github.com/axpdev-lab/aeroftp/commit/79ebb33b5) |
-| 21 June 2026 | 4.0.7 | 0 | 28 | <a href="/security/reports/2026-06-21-v4.0.7.html" target="_blank" rel="noopener">Report</a> | [`0f49da3a8`](https://github.com/axpdev-lab/aeroftp/commit/0f49da3a8) |
-| 15 May 2026 | 3.8.0 | 0 | 26 | <a href="/security/reports/2026-05-15-v3.8.0.html" target="_blank" rel="noopener">Report</a> | [`e54e86064`](https://github.com/axpdev-lab/aeroftp/commit/e54e86064) |
-| 8 May 2026 | 3.7.4 | 0 | 25 | <a href="/security/reports/2026-05-08-v3.7.4.html" target="_blank" rel="noopener">Report</a> | [`5577f443f`](https://github.com/axpdev-lab/aeroftp/commit/5577f443f) |
+| Generated | Version | Open | Suppressed | Report | Exceptions | Commit |
+| --------- | ------- | ---- | ---------- | ------ | ---------- | ------ |
+| 17 December 2026 | 4.2.9 | 0 | 38 | <a href="/security/reports/2026-12-17-v4.2.9.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/0b16b19b2/src-tauri/.cargo/audit.toml) | [`0b16b19b2`](https://github.com/axpdev-lab/aeroftp/commit/0b16b19b2) |
+| 26 November 2026 | 4.2.8 | 0 | 35 | <a href="/security/reports/2026-11-26-v4.2.8.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/18410a7bc/src-tauri/.cargo/audit.toml) | [`18410a7bc`](https://github.com/axpdev-lab/aeroftp/commit/18410a7bc) |
+| 6 November 2026 | 4.2.6 | 0 | 25 | <a href="/security/reports/2026-11-06-v4.2.6.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/79ebb33b5/src-tauri/.cargo/audit.toml) | [`79ebb33b5`](https://github.com/axpdev-lab/aeroftp/commit/79ebb33b5) |
+| 21 June 2026 | 4.0.7 | 0 | 28 | <a href="/security/reports/2026-06-21-v4.0.7.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/0f49da3a8/src-tauri/.cargo/audit.toml) | [`0f49da3a8`](https://github.com/axpdev-lab/aeroftp/commit/0f49da3a8) |
+| 15 May 2026 | 3.8.0 | 0 | 26 | <a href="/security/reports/2026-05-15-v3.8.0.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/e54e86064/src-tauri/.cargo/audit.toml) | [`e54e86064`](https://github.com/axpdev-lab/aeroftp/commit/e54e86064) |
+| 8 May 2026 | 3.7.4 | 0 | 25 | <a href="/security/reports/2026-05-08-v3.7.4.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/5577f443f/src-tauri/.cargo/audit.toml) | [`5577f443f`](https://github.com/axpdev-lab/aeroftp/commit/5577f443f) |
 
 Suppressed counts findings, one per package version and advisory, not IDs in the ignore list, so the two numbers differ. A report on its way to `main` with an open finding is fixed before it is listed: the 4.2.9 report was regenerated after the `semver` update that closed GHSA-rfgr-cjwv-66j6.
 
