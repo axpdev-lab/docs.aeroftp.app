@@ -203,6 +203,17 @@ table.provider-grid td img,
   margin: 0 auto 6px auto !important;
 }
 
+/* Logos drawn in white have a coloured twin for the light theme */
+:root:not(.dark) table.provider-grid td img.logo-on-dark,
+.dark table.provider-grid td img.logo-on-light {
+  display: none !important;
+}
+
+/* Coritan's dark navy mark is drawn white on the dark theme, as in the app */
+.dark table.provider-grid td img[src$="/coritan.png"] {
+  filter: brightness(0) invert(1);
+}
+
 table.provider-grid td sub,
 .vp-doc table.provider-grid td sub {
   display: block !important;

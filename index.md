@@ -83,9 +83,9 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/onedrive" title="Microsoft OneDrive"><img src="/icons/providers/onedrive.png" width="36" alt="OneDrive" /></a><br><sub>OneDrive</sub></td>
     <td align="center"><a href="/providers/dropbox"><img src="/icons/providers/dropbox.png" width="36" alt="Dropbox" /></a><br><sub>Dropbox</sub></td>
     <td align="center"><a href="/providers/mega"><img src="/icons/providers/mega.png" width="36" alt="MEGA" /></a><br><sub>MEGA</sub></td>
-    <td align="center"><a href="/providers/box"><img src="/icons/providers/box.png" width="36" alt="Box" /></a><br><sub>Box</sub></td>
+    <td align="center"><a href="/providers/box"><img class="logo-on-dark" src="/icons/providers/box.png" width="36" alt="Box" /><img class="logo-on-light" src="/icons/providers/box-light.png" width="36" alt="Box" /></a><br><sub>Box</sub></td>
     <td align="center"><a href="/providers/pcloud"><img src="/icons/providers/pcloud.png" width="36" alt="pCloud Drive" /></a><br><sub>pCloud Drive</sub></td>
-    <td align="center"><a href="/providers/filen"><img src="/icons/providers/filen.png" width="36" alt="Filen" /></a><br><sub>Filen</sub></td>
+    <td align="center"><a href="/providers/filen"><img class="logo-on-dark" src="/icons/providers/filen.png" width="36" alt="Filen" /><img class="logo-on-light" src="/icons/providers/filen-light.png" width="36" alt="Filen" /></a><br><sub>Filen</sub></td>
     <td align="center"><a href="/providers/internxt"><img src="/icons/providers/internxt.png" width="36" alt="Internxt" /></a><br><sub>Internxt</sub></td>
     <td align="center"><a href="/providers/proton-drive"><img src="/icons/providers/protondrive.png" width="36" alt="Proton Drive" /></a><br><sub>Proton Drive</sub></td>
   </tr>
@@ -104,7 +104,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/4shared"><img src="/icons/providers/4shared.png" width="36" alt="4shared" /></a><br><sub>4shared</sub></td>
     <td align="center"><a href="/providers/backblaze-b2"><img src="/icons/providers/backblaze.png" width="36" alt="Backblaze B2" /></a><br><sub>Backblaze B2</sub></td>
     <td align="center"><a href="/providers/blomp"><img src="/icons/providers/blomp.png" width="36" alt="Blomp" /></a><br><sub>Blomp</sub></td>
-    <td align="center"><a href="/providers/aws-s3" title="Amazon Web Services (AWS)"><img src="/icons/providers/Amazon_Web_Services.png" width="36" alt="AWS S3" /></a><br><sub>AWS S3</sub></td>
+    <td align="center"><a href="/providers/aws-s3" title="Amazon Web Services (AWS)"><img class="logo-on-dark" src="/icons/providers/Amazon_Web_Services.png" width="36" alt="AWS S3" /><img class="logo-on-light" src="/icons/providers/Amazon_Web_Services-light.png" width="36" alt="AWS S3" /></a><br><sub>AWS S3</sub></td>
     <td align="center"><a href="/providers/google-cloud-storage"><img src="/icons/providers/googlecloud.png" width="36" alt="Google Cloud Storage" /></a><br><sub>Google Cloud Storage</sub></td>
     <td align="center"><a href="/protocols/azure" title="Microsoft Azure Blob"><img src="/icons/providers/azure.png" width="36" alt="Azure Blob" /></a><br><sub>Azure Blob</sub></td>
     <td align="center"><a href="/providers/wasabi"><img src="/icons/providers/wasabi.png" width="36" alt="Wasabi" /></a><br><sub>Wasabi</sub></td>
@@ -128,7 +128,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/protocols/swift"><img src="/icons/providers/openstack-swift.svg" width="36" alt="OpenStack Swift" /></a><br><sub>OpenStack Swift</sub></td>
     <td align="center"><a href="/providers/yandex-object-storage"><img src="/icons/providers/yandexcloud.png" width="36" alt="Yandex Object Storage" /></a><br><sub>Yandex Object Storage</sub></td>
     <td align="center"><a href="/providers/s3drive"><img src="/icons/providers/s3drive.png" width="36" alt="S3Drive" /></a><br><sub>S3Drive</sub></td>
-    <td align="center"><a href="/providers/quotaless"><img src="/icons/providers/quotaless.png" width="36" alt="Quotaless" /></a><br><sub>Quotaless</sub></td>
+    <td align="center"><a href="/providers/quotaless"><img class="logo-on-dark" src="/icons/providers/quotaless.png" width="36" alt="Quotaless" /><img class="logo-on-light" src="/icons/providers/quotaless-light.png" width="36" alt="Quotaless" /></a><br><sub>Quotaless</sub></td>
     <td align="center"><a href="/providers/ibm-cloud-object-storage" title="IBM Cloud Object Storage"><img src="/icons/providers/ibm-cloud.png" width="36" alt="IBM COS" /></a><br><sub>IBM COS</sub></td>
     <td align="center"><a href="/providers/nextcloud"><img src="/icons/providers/nextcloud.png" width="36" alt="Nextcloud" /></a><br><sub>Nextcloud</sub></td>
     <td align="center"><a href="/providers/felicloud"><img src="/icons/providers/felicloud.png" width="36" alt="Felicloud" /></a><br><sub>Felicloud</sub></td>
@@ -136,7 +136,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
   <tr>
     <td align="center"><a href="/providers/murena"><img src="/icons/providers/murena.png" width="36" alt="Murena" /></a><br><sub>Murena</sub></td>
     <td align="center"><a href="/providers/tabdigital"><img src="/icons/providers/tabdigital.png" width="36" alt="TAB.DIGITAL" /></a><br><sub>TAB.DIGITAL</sub></td>
-    <td align="center"><a href="/providers/cloudme"><img src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
+    <td align="center"><a href="/providers/cloudme"><img class="logo-on-dark" src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /><img class="logo-on-light" src="/icons/providers/cloudme-light.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
     <td align="center"><a href="/providers/puter"><img src="/icons/providers/puter.png" width="36" alt="Puter" /></a><br><sub>Puter</sub></td>
     <td align="center"><a href="/providers/infinicloud"><img src="/icons/providers/infiniCloud.png" width="36" alt="InfiniCloud" /></a><br><sub>InfiniCloud</sub></td>
     <td align="center"><a href="/providers/jianguoyun"><img src="/icons/providers/jianguoyun.png" width="36" alt="Jianguoyun" /></a><br><sub>Jianguoyun</sub></td>
@@ -147,7 +147,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
   <tr>
     <td align="center"><a href="/providers/lifetimecloud"><img src="/icons/providers/lifetimecloud.png" width="36" alt="LifetimeCloud" /></a><br><sub>LifetimeCloud</sub></td>
     <td align="center"><a href="/providers/hetzner-storage-box"><img src="/icons/providers/hetzner.png" width="36" alt="Hetzner Storage Box" /></a><br><sub>Hetzner Storage Box</sub></td>
-    <td align="center"><a href="/providers/github"><img src="/icons/providers/github.png" width="36" alt="GitHub" /></a><br><sub>GitHub</sub></td>
+    <td align="center"><a href="/providers/github"><img class="logo-on-dark" src="/icons/providers/github.png" width="36" alt="GitHub" /><img class="logo-on-light" src="/icons/providers/github-light.png" width="36" alt="GitHub" /></a><br><sub>GitHub</sub></td>
     <td align="center"><a href="/providers/gitlab"><img src="/icons/providers/gitlab.png" width="36" alt="GitLab" /></a><br><sub>GitLab</sub></td>
     <td align="center"><a href="/providers/sourceforge"><img src="/icons/providers/sourceforge.png" width="36" alt="SourceForge" /></a><br><sub>SourceForge</sub></td>
     <td align="center"><a href="/providers/immich"><img src="/icons/providers/immich.png" width="36" alt="Immich" /></a><br><sub>Immich</sub></td>
