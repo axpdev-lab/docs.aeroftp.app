@@ -14,7 +14,7 @@ Prefer saved profiles or an interactive password prompt to inline passwords.
 protocol://user@host:port/path
 ```
 
-One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <url>` and `aeroftp <url>` (also a link handed to the running app) accept the same schemes and read them the same way, except that a link handed over by the operating system reads no secret (see the exceptions below). The desktop app opens a URL from its command line since AeroFTP 4.2.8; links handed over by the system and File > Connect to URL arrived in 4.2.9. A URL never has to carry a secret: each scheme reads it from its environment variable, then `AEROFTP_PASSWORD` (the CLI also takes `--password-stdin` and `--token`). A password written in a URL on the command line still works for tools that pass a single argument. AeroFTP masks it in its own logs, but the shell history, the process list and the logs of the program that started AeroFTP can still keep it, so prefer the environment. Two exceptions: a link opened from the system reads no secret at all, neither a password written in it nor an environment variable nor the AWS chain (see [Links from your system](#links-from-your-system)), and Yandex Disk takes `--token` in the CLI or a saved profile in the app.
+One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <url>` and `aeroftp <url>` (also a link handed to the running app) accept the same schemes and read them the same way, except that a link handed over by the operating system reads no secret (see the exceptions below). The desktop app opens a URL from its command line since AeroFTP 4.2.8; links handed over by the system and File > Connect to URL arrived in 4.2.9. A URL never has to carry a secret: each scheme reads it from its environment variable, then `AEROFTP_PASSWORD` (for `s3://` the order is the other way round: `AEROFTP_PASSWORD` comes before the AWS variables, see [the AWS chain](#s3-credentials-the-aws-chain)) (the CLI also takes `--password-stdin` and `--token`). A password written in a URL on the command line still works for tools that pass a single argument. AeroFTP masks it in its own logs, but the shell history, the process list and the logs of the program that started AeroFTP can still keep it, so prefer the environment. Two exceptions: a link opened from the system reads no secret at all, neither a password written in it nor an environment variable nor the AWS chain (see [Links from your system](#links-from-your-system)), and Yandex Disk takes `--token` in the CLI or a saved profile in the app.
 
 | Protocol | URL form | Secret from the environment |
 |----------|----------|-----------------------------|
@@ -47,7 +47,7 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | Yandex Disk | `yandexdisk:///path` | `--token` (CLI); the app opens a saved profile |
 | Local folder | `/abs/path`, `./rel/path`, `file:///abs/path` | None (a folder of this machine) |
 
-A query string only takes the options listed above for its scheme; any other name, and any secret, is refused before connecting.
+A query string only takes the options listed above for its scheme; any other name, and any secret, is refused before connecting. In a shell, quote a URL that carries more than one option, since `&` ends the command otherwise: `aeroftp-cli ls 's3://ACCESS_KEY@endpoint/path?bucket=name&region=eu-central-1'`.
 
 #### Links from your system
 
