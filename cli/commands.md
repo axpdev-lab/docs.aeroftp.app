@@ -23,7 +23,7 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | FTPS, implicit TLS | `ftps://user@host/path` | `FTP_PASSWORD` |
 | SFTP | `sftp://user@host:22/path` (`ssh://` too) | `SFTP_PASSWORD`, or `--key` |
 | SCP | `scp://user@host/path` | `SFTP_PASSWORD`, or `--key` |
-| WebDAV | `webdav://user@host/path` (HTTP), `webdavs://user@host/path` (HTTPS); `http://` and `https://` work too | `WEBDAV_PASSWORD` |
+| WebDAV | `webdav://user@host/path` (HTTP), `webdavs://user@host/path` (HTTPS); `dav://` (HTTP), `davs://` (HTTPS), `http://` and `https://` work too | `WEBDAV_PASSWORD` |
 | S3 and S3-compatible | `s3://ACCESS_KEY@endpoint/path?bucket=name&region=eu-central-1` (also `endpoint=`, `path_style=true`) | The AWS chain below |
 | Azure Blob | `azure://account@account.blob.core.windows.net/path?container=name` | `AZURE_STORAGE_KEY` |
 | Backblaze B2 | `backblaze://KEY_ID@bucket/path` (`b2://` too) | `B2_APPLICATION_KEY`; key id also from `B2_APPLICATION_KEY_ID` |
@@ -48,6 +48,10 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | Local folder | `/abs/path`, `./rel/path`, `file:///abs/path` | None (a folder of this machine) |
 
 A query string only takes the options listed above for its scheme; any other name, and any secret, is refused before connecting.
+
+#### Links from your system
+
+AeroFTP can be the handler for `ftp`, `ftps`, `ftpes`, `sftp`, `scp`, `webdav`, `webdavs`, `dav`, `davs` and `s3` links on Linux, Windows and macOS: Settings > File associations lists each scheme with its current handler, an Accept links switch and a Make default action. A link handed over by the operating system (clicked in a browser or another app) opens a confirmation that shows the destination, the matched saved profile, the start folder, the endpoint and the S3 region, and nothing connects until you confirm. The connect is cancelled if the matched profile changes after you confirm, if the app locks, or if a newer link takes its place. An `s3://` link from the system reads no credential from the environment. Links you open from inside AeroFTP (File > Connect to URL) and `aeroftp-cli` commands skip the confirmation.
 
 #### S3 credentials: the AWS chain
 
