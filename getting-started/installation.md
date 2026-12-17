@@ -76,6 +76,6 @@ Since AeroFTP 4.2.9, the same panel has a **Protocol links** section for the URL
 - an **Accept links** switch, which lets AeroFTP open links of that scheme
 - a **Make default** action, which makes AeroFTP the system handler for the scheme. Turn on **Accept links** first. On Windows the action opens the system default-apps page (`ms-settings:defaultapps`) and you choose AeroFTP there, because Windows does not set a default silently
 
-A link opened from a browser or another application is not connected straight away: AeroFTP shows where it will connect and which saved profile it matches, and connects only after you confirm. If no saved profile matches the link, the confirmation says so and, once confirmed, the link opens as an ad-hoc connection with no saved profile, still reading no secret. See [Links from your system](/cli/commands#links-from-your-system).
+A link opened from a browser or another application is not connected straight away: AeroFTP shows where it will connect and which saved profile it matches, and connects only after you confirm. If no saved profile matches the link, the confirmation says so and, once confirmed, the link opens as an ad-hoc connection with no saved profile; it still reads no secret in that case either (no password written in the link, no environment variable, no AWS chain). See [Links from your system](/cli/commands#links-from-your-system).
 
 > **Next step:** Once installed, follow the [Quick Start](quick-start.md) guide to connect to your first server.
