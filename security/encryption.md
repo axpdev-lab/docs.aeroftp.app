@@ -246,7 +246,7 @@ Every protocol uses transport-layer encryption where available:
 
 | Protocol | Encryption | Key Exchange | Authentication |
 | -------- | ---------- | ------------ | -------------- |
-| SFTP | SSH (AES-256-GCM, ChaCha20-Poly1305) | Post-quantum hybrids first (ML-KEM 768 + X25519, then sntrup761 + X25519), then Curve25519, ECDH and Diffie-Hellman | Ed25519, ECDSA, RSA keys; ML-DSA hybrid host keys accepted |
+| SFTP | SSH (AES-256-GCM, ChaCha20-Poly1305) | Since 4.2.9: post-quantum hybrids first (ML-KEM 768 + X25519, then sntrup761 + X25519), then Curve25519, ECDH and Diffie-Hellman (4.2.8 offered ML-KEM 768 + X25519 as its only hybrid) | Ed25519, ECDSA, RSA keys; ML-DSA hybrid host keys accepted |
 | FTPS | TLS 1.2/1.3 (explicit or implicit) | ECDHE | Certificate-based |
 | WebDAV | TLS 1.2/1.3 (HTTPS) | ECDHE | Certificate-based |
 | S3 | TLS 1.2/1.3 (HTTPS) | ECDHE | HMAC-SHA256 (SigV4) |

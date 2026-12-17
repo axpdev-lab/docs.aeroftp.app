@@ -68,9 +68,6 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | --- | --- | --- | --- |
 | <img src="/icons/providers/Amazon_Web_Services.png" width="20" /> | AWS S3 | The original S3 implementation | [Setup guide](/providers/aws-s3) |
 | <img src="/icons/providers/googlecloud.png" width="20" /> | Google Cloud Storage | HMAC interop, multi-region | [Setup guide](/providers/google-cloud-storage) |
-| <img src="/icons/providers/azure.png" width="20" /> | Azure Blob | Microsoft cloud, HMAC SAS tokens | [Azure reference](/protocols/azure) |
-| <img src="/icons/providers/openstack-swift.svg" width="20" /> | OpenStack Swift | Keystone or TempAuth sign-in, its own card in Add Service | [Swift reference](/protocols/swift) |
-| <img src="/icons/providers/blomp.png" width="20" /> | Blomp | OpenStack Swift, 40 GB free | [Setup guide](/providers/blomp) |
 | <img src="/icons/providers/wasabi.png" width="20" /> | Wasabi | No egress fees | [Setup guide](/providers/wasabi) |
 | <img src="/icons/providers/cloudfare.png" width="20" /> | Cloudflare R2 | Zero egress fees | [Setup guide](/providers/cloudflare-r2) |
 | <img src="/icons/providers/digitalocean.png" width="20" /> | DigitalOcean Spaces | Region-based endpoints | [Setup guide](/providers/digitalocean-spaces) |
@@ -91,6 +88,16 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/coritan.png" width="20" /> | Coritan Object Storage | 10 GB free with no card, six regions, path-style on port 7337 | [Setup guide](/providers/coritan) |
 | <img src="/icons/providers/fastly.png" width="20" /> | Fastly Object Storage | Regional endpoints, 5 GB free allowance | [Setup guide](/providers/fastly-object-storage) |
 | <img src="/icons/providers/neon.png" width="20" /> | Neon Object Storage | Per-branch endpoints, 5 GB free per project | [Setup guide](/providers/neon) |
+
+## Other Object Storage
+
+These services store objects too, but through their own APIs, not S3.
+
+| | Provider | Notes | Guide |
+| --- | --- | --- | --- |
+| <img src="/icons/providers/azure.png" width="20" /> | Azure Blob | Microsoft cloud, HMAC SAS tokens | [Azure reference](/protocols/azure) |
+| <img src="/icons/providers/openstack-swift.svg" width="20" /> | OpenStack Swift | Keystone or TempAuth sign-in, its own card in Add Service | [Swift reference](/protocols/swift) |
+| <img src="/icons/providers/blomp.png" width="20" /> | Blomp | OpenStack Swift, 40 GB free | [Setup guide](/providers/blomp) |
 
 ## WebDAV (Nextcloud-as-a-Service & friends)
 

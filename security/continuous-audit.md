@@ -48,6 +48,8 @@ Two statements from the May 2026 copy of this page are not true of that file:
 
 Every report committed to `main`, newest first. Each page is the HTML file the script wrote, unchanged; the commit is the one that generated it.
 
+In a report, "No vulnerabilities found" on the `cargo audit` line means no open finding: `cargo audit` reads `src-tauri/.cargo/audit.toml` and does not count the advisories ignored there. Those suppressed findings, such as the Marvin RSA advisory (RUSTSEC-2023-0071), are listed in the same report, and their rationale is in `audit.toml`.
+
 | Generated | Version | Open | Suppressed | Report | Commit |
 | --------- | ------- | ---- | ---------- | ------ | ------ |
 | 17 December 2026 | 4.2.9 | 0 | 38 | <a href="/security/reports/2026-12-17-v4.2.9.html" target="_blank" rel="noopener">Report</a> | [`0b16b19b2`](https://github.com/axpdev-lab/aeroftp/commit/0b16b19b2) |

@@ -52,7 +52,7 @@ Wrong master passwords share one throttle, since AeroFTP 4.2.9: after five wrong
 
 ## Accounts on a shared computer
 
-When several accounts use AeroFTP on one computer, each account keeps its own secrets. Since AeroFTP 4.2.9, OAuth and API tokens, saved profiles, keystore backups and restores, bridge imports and exports, and Filen API keys are bound to the account that owns them, and one account never reads another account's key. On update, copies that older versions left in the shared vault move to the account they belong to; shared or orphan entries stay with the original owner.
+When several accounts use AeroFTP on one computer, each account keeps its own secrets. Since AeroFTP 4.2.9, OAuth and API tokens, saved profiles, keystore backups and restores, bridge imports and exports, and Filen API keys are bound to the account that owns them, and one account never reads another account's key. On update, a copy that an older version left in the shared vault is attributed by the saved profiles that name it, not by which account is active: a copy named only by one account's profiles goes to that account (at startup for an account without a passphrase, at its next unlock for one with a passphrase), and a copy named by the profiles of several accounts, or of none, stays in the shared vault, where only the legacy owner reads it. The legacy owner is the oldest administrator account, recorded once; later changes to the accounts do not move it.
 
 Existing versions have compatibility and migration paths for legacy frontend credential state. Those paths are not a reason to preserve an extra credential copy manually. Use the supported backup tools before moving or removing an installation.
 

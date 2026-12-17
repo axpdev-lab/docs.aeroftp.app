@@ -41,11 +41,13 @@ You do not have to go looking for it. With the API token filled in, click **Fetc
 
 ## Large Files
 
-Since AeroFTP 4.2.9, a file up to 64 MiB is uploaded in one request, and a larger file goes through a kDrive upload session in chunks of 64 MiB, up to four chunks at a time. A very large file uses bigger chunks so that it fits in the 10,000 chunks one session can hold. Each chunk, and then the finished file, is checked against the XXH3 hash kDrive reports, so a damaged upload fails instead of being kept.
+Since AeroFTP 4.2.9, a file up to 64 MiB is uploaded in one request, and a larger file goes through a kDrive upload session in chunks of 64 MiB, up to four chunks at a time. A very large file uses bigger chunks so that it fits in the 10,000 chunks one session can hold. In an upload session, each chunk is checked against the XXH3 hash kDrive reports, and a chunk kDrive acknowledges without a readable hash or with a different one fails the upload. The finished file is then compared with the hash kDrive reports for it, with two exceptions where the upload completes without that comparison: kDrive gives no hash AeroFTP can read, or it gives a plain hash for a file sent in more than one chunk. A file sent in one request is not hash-checked.
+
+When the finished file does not match, the upload fails and the message says what happened to the file: it was moved to the kDrive trash together with its earlier versions; it was left in place, because the trash request was refused or because the hash was read after the session closed; or the move could not be confirmed. Follow that message, and check the destination folder and the kDrive trash before you upload again.
 
 ## rclone Import and Export
 
-Since AeroFTP 4.2.9, kDrive profiles can be exported to and imported from `rclone.conf` with rclone's `kdrive` backend. Use rclone 1.76.0 or newer. The remote carries the numeric Drive ID and the API token as a static Bearer token: a kDrive remote whose token has a refresh token or an expiry is refused on import, and a profile without a numeric Drive ID or a usable API token is skipped on export with the reason. See [rclone Bridge](/features/rclone).
+Since AeroFTP 4.2.9, kDrive profiles can be exported to and imported from `rclone.conf` with rclone's `kdrive` backend. Use rclone 1.76.0 or newer. The remote carries the numeric Drive ID and the API token as a static Bearer token: a kDrive remote whose token has a refresh token or an expiry is refused on import, and so is one without `root_folder_id = 1` (rclone's default, the Private folder, is not the drive root AeroFTP opens), and a profile without a numeric Drive ID or a usable API token is skipped on export with the reason. See [rclone Bridge](/features/rclone).
 
 ## Tips
 

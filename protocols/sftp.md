@@ -18,7 +18,7 @@ AeroFTP offers post-quantum hybrid key exchange first, so a server that supports
 1. `ecdh-sha2-nistp256`, `ecdh-sha2-nistp384`, `ecdh-sha2-nistp521`
 1. `diffie-hellman-group-exchange-sha256`, then the fixed groups 18, 17, 16, 15 and 14 (SHA-2 only)
 
-A server that offers neither hybrid keeps curve25519. Host keys are accepted in this order: Ed25519, ECDSA (P-256, P-384, P-521), RSA with SHA-2 (`rsa-sha2-512`, `rsa-sha2-256`), the ML-DSA hybrids `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384`, and last the legacy `ssh-rsa` (SHA-1 signatures), chosen only when the server offers nothing else. Ciphers are ChaCha20-Poly1305, AES-256-GCM and AES-CTR (256, 192 and 128 bits).
+A server that offers neither hybrid gets the first exchange in this list that it also supports: curve25519 when it has it, otherwise ECDH or Diffie-Hellman. Host keys are accepted in this order: Ed25519, ECDSA (P-256, P-384, P-521), RSA with SHA-2 (`rsa-sha2-512`, `rsa-sha2-256`), the ML-DSA hybrids `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384`, and last the legacy `ssh-rsa` (SHA-1 signatures), chosen only when the server offers nothing else. Ciphers are ChaCha20-Poly1305, AES-256-GCM and AES-CTR (256, 192 and 128 bits).
 
 ## Connection Settings
 
