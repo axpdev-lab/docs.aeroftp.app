@@ -1,8 +1,8 @@
 # CLI Commands
 
-Command reference for AeroFTP 4.2.8. The command list below was checked against the 4.2.5 source on 26 October 2026. The coverage line was updated for 4.2.8. SCP, profile import, and the 4.2.7 preset additions stay as published. It shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
+Command reference for AeroFTP 4.2.9. The command list below was checked against the 4.2.5 source on 26 October 2026. The coverage line was updated for 4.2.9. SCP, profile import, and the 4.2.7 preset additions stay as published. It shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
 
-> **Coverage**: 8 transport protocols (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift), 26 native provider integrations, and 52 presets. The total is 75 connection methods across 61 providers. See [Protocol Overview](/protocols/overview).
+> **Coverage**: 8 transport protocols (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift), 26 native provider integrations, and 54 presets. The total is 78 connection methods across 64 providers. See [Protocol Overview](/protocols/overview).
 
 ## Connection Methods
 

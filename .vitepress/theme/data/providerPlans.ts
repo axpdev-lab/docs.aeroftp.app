@@ -20,6 +20,8 @@ export interface ProviderPlan {
   sourceLabel: string
   sourceUrl: string
   checked: string
+  /** Docs page for the row link when the preset has no page at `/providers/<id>`. */
+  guide?: string
 }
 
 const checked = '2026-05-13'
@@ -150,6 +152,23 @@ export const providerPlans: Record<string, ProviderPlan> = {
     sourceLabel: 'CloudMe pricing',
     sourceUrl: 'https://www.cloudme.com/en/pricing',
     checked,
+  },
+  // Plan facts checked 2026-12-17 against the AeroFTP registry and catalog at v4.2.9
+  // (10 GB free with no card, six regions). No dedicated guide: the AeroFTP README links Coritan to the AWS S3 guide.
+  'coritan': {
+    id: 'coritan',
+    name: 'Coritan Object Storage',
+    category: 'S3-compatible',
+    badges: ['FREE'],
+    storage: '10 GB free, no payment card required.',
+    limits: 'Six regions: Frankfurt (fra), London (lhr), Virginia (iad), Oregon (pdx), Singapore (sin) and Mumbai (bom). A bucket answers only at the endpoint of the region it was created in.',
+    billing: 'The free tier needs no card; see the Coritan Object Storage page for current terms beyond it.',
+    bestFor: 'S3-compatible object storage with a no-card free tier and a choice of six regions.',
+    costTip: 'Pick the region the bucket was created in: AeroFTP derives the endpoint https://s3.<region>.coritan.com:7337 from it, with path-style addressing.',
+    sourceLabel: 'Coritan Object Storage',
+    sourceUrl: 'https://www.coritan.com/storage/object-storage',
+    checked: '2026-12-17',
+    guide: '/providers/aws-s3',
   },
   'digitalocean-spaces': {
     id: 'digitalocean-spaces',
@@ -518,6 +537,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
   },
   'proton': {
     id: 'proton',
+    guide: '/providers/proton-drive',
     name: 'Proton Drive',
     category: 'Cloud (API / CLI)',
     badges: ['FREE'],
@@ -628,6 +648,23 @@ export const providerPlans: Record<string, ProviderPlan> = {
     sourceUrl: 'https://min.io/docs/minio/linux/index.html',
     checked,
   },
+  // Plan facts checked 2026-12-17 against the AeroFTP registry and catalog at v4.2.9
+  // (1 GB free, Nextcloud-based, EU). No dedicated guide: the AeroFTP README links Murena to the Nextcloud guide.
+  'murena': {
+    id: 'murena',
+    name: 'Murena Workspace',
+    category: 'WebDAV',
+    badges: ['FREE'],
+    storage: '1 GB free.',
+    limits: 'Share links and the trash bin work over WebDAV; file versions are not available, because the service does not expose the Nextcloud versions endpoint.',
+    billing: 'Ordering the free plan needs no card; see Murena for other plans.',
+    bestFor: 'Nextcloud-based storage hosted in the EU, reached over WebDAV.',
+    costTip: 'Create an app password in Murena Workspace under Settings > Security > Devices & sessions and use it instead of the account password.',
+    sourceLabel: 'Murena Workspace documentation',
+    sourceUrl: 'https://doc.e.foundation/workspace/',
+    checked: '2026-12-17',
+    guide: '/providers/nextcloud',
+  },
   'neon': {
     id: 'neon',
     name: 'Neon Object Storage',
@@ -731,14 +768,14 @@ export const providerPlans: Record<string, ProviderPlan> = {
     name: 'Puter',
     category: 'WebDAV',
     badges: ['FREE'],
-    storage: '25 MB free plan, no card required.',
-    limits: 'The free plan holds 25 MB in total: very limited, useful to try and evaluate the service, not for real use; backups and libraries need a paid Puter plan.',
+    storage: '200 MB free plan, no card required.',
+    limits: 'The free plan holds 200 MB in total: small, useful to try and evaluate the service, not for a backup library; a paid Puter plan adds storage.',
     billing: 'The free plan needs no card; paid plans expand storage and features.',
     bestFor: 'Trying Puter cloud storage from a desktop file manager over WebDAV.',
-    costTip: 'Treat the 25 MB free plan as a way to evaluate Puter with a few small files; it is not sized for real storage.',
+    costTip: 'Treat the 200 MB free plan as a way to evaluate Puter; it is not sized for a backup library.',
     sourceLabel: 'Puter pricing',
     sourceUrl: 'https://puter.com/pricing',
-    checked: '2026-11-14',
+    checked: '2026-11-26',
   },
   'quotaless': {
     id: 'quotaless',

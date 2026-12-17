@@ -2,7 +2,7 @@
 
 Technical reference for the storage protocols and providers documented on this page, grouped by connection type. This page is a selection, not the catalogue: Blomp, GitLab, native Backblaze B2, Immich and Drime are supported too and have their own pages.
 
-AeroFTP v4.2.8 supports **8 transport protocols**, **26 native provider integrations** and **52 pre-configured presets**, reaching **61 providers** over **75 connection methods**. Add Services shows **84 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.2.8/docs/PROVIDER-INVENTORY.json) at the `v4.2.8` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
+AeroFTP v4.2.9 supports **8 transport protocols**, **26 native provider integrations** and **54 pre-configured presets**, reaching **64 providers** over **78 connection methods**. Add Services shows **87 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.2.9/docs/PROVIDER-INVENTORY.json) at the `v4.2.9` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
 
 ## Server Protocols
 
