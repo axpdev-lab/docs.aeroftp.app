@@ -123,7 +123,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/neon"><img src="/icons/providers/neon.png" width="36" alt="Neon Object Storage" /></a><br><sub>Neon Object Storage</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="/providers/aws-s3"><img src="/icons/providers/coritan.png" width="36" alt="Coritan" /></a><br><sub>Coritan</sub></td>
+    <td align="center"><a href="/providers/coritan"><img src="/icons/providers/coritan.png" width="36" alt="Coritan" /></a><br><sub>Coritan</sub></td>
     <td align="center"><a href="/providers/minio"><img src="/icons/providers/minio.png" width="36" alt="MinIO" /></a><br><sub>MinIO</sub></td>
     <td align="center"><a href="/protocols/swift"><img src="/icons/providers/openstack-swift.svg" width="36" alt="OpenStack Swift" /></a><br><sub>OpenStack Swift</sub></td>
     <td align="center"><a href="/providers/yandex-object-storage"><img src="/icons/providers/yandexcloud.png" width="36" alt="Yandex Object Storage" /></a><br><sub>Yandex Object Storage</sub></td>
@@ -134,7 +134,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/felicloud"><img src="/icons/providers/felicloud.png" width="36" alt="Felicloud" /></a><br><sub>Felicloud</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="/providers/nextcloud"><img src="/icons/providers/murena.png" width="36" alt="Murena" /></a><br><sub>Murena</sub></td>
+    <td align="center"><a href="/providers/murena"><img src="/icons/providers/murena.png" width="36" alt="Murena" /></a><br><sub>Murena</sub></td>
     <td align="center"><a href="/providers/tabdigital"><img src="/icons/providers/tabdigital.png" width="36" alt="TAB.DIGITAL" /></a><br><sub>TAB.DIGITAL</sub></td>
     <td align="center"><a href="/providers/cloudme"><img src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
     <td align="center"><a href="/providers/puter"><img src="/icons/providers/puter.png" width="36" alt="Puter" /></a><br><sub>Puter</sub></td>

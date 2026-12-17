@@ -69,6 +69,8 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/Amazon_Web_Services.png" width="20" /> | AWS S3 | The original S3 implementation | [Setup guide](/providers/aws-s3) |
 | <img src="/icons/providers/googlecloud.png" width="20" /> | Google Cloud Storage | HMAC interop, multi-region | [Setup guide](/providers/google-cloud-storage) |
 | <img src="/icons/providers/azure.png" width="20" /> | Azure Blob | Microsoft cloud, HMAC SAS tokens | [Azure reference](/protocols/azure) |
+| <img src="/icons/providers/openstack-swift.svg" width="20" /> | OpenStack Swift | Keystone or TempAuth sign-in, its own card in Add Service | [Swift reference](/protocols/swift) |
+| <img src="/icons/providers/blomp.png" width="20" /> | Blomp | OpenStack Swift, 40 GB free | [Setup guide](/providers/blomp) |
 | <img src="/icons/providers/wasabi.png" width="20" /> | Wasabi | No egress fees | [Setup guide](/providers/wasabi) |
 | <img src="/icons/providers/cloudfare.png" width="20" /> | Cloudflare R2 | Zero egress fees | [Setup guide](/providers/cloudflare-r2) |
 | <img src="/icons/providers/digitalocean.png" width="20" /> | DigitalOcean Spaces | Region-based endpoints | [Setup guide](/providers/digitalocean-spaces) |
@@ -86,7 +88,9 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/quotaless.png" width="20" /> | Quotaless S3 | Quotaless via S3 endpoint | [Setup guide](/providers/quotaless) |
 | <img src="/icons/providers/s3drive.png" width="20" /> | S3Drive | Storj-backed S3 front-end | [Setup guide](/providers/s3drive) |
 | <img src="/icons/providers/tigris.png" width="20" /> | Tigris | Globally distributed S3 with a fixed endpoint | [Setup guide](/providers/tigris) |
-| <img src="/icons/providers/coritan.png" width="20" /> | Coritan Object Storage | 10 GB free with no card, six regions, path-style on port 7337 | [AWS S3 guide](/providers/aws-s3) |
+| <img src="/icons/providers/coritan.png" width="20" /> | Coritan Object Storage | 10 GB free with no card, six regions, path-style on port 7337 | [Setup guide](/providers/coritan) |
+| <img src="/icons/providers/fastly.png" width="20" /> | Fastly Object Storage | Regional endpoints, 5 GB free allowance | [Setup guide](/providers/fastly-object-storage) |
+| <img src="/icons/providers/neon.png" width="20" /> | Neon Object Storage | Per-branch endpoints, 5 GB free per project | [Setup guide](/providers/neon) |
 
 ## WebDAV (Nextcloud-as-a-Service & friends)
 
@@ -96,7 +100,7 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/nextcloud.png" width="20" /> | Nextcloud | Self-hosted, OCS API | [Setup guide](/providers/nextcloud) |
 | <img src="/icons/providers/felicloud.png" width="20" /> | Felicloud | Hosted Nextcloud, EU/GDPR | [Setup guide](/providers/felicloud) |
 | <img src="/icons/providers/tabdigital.png" width="20" /> | TAB.DIGITAL | Hosted Nextcloud-as-a-Service, EU/GDPR | [Setup guide](/providers/tabdigital) |
-| <img src="/icons/providers/murena.png" width="20" /> | Murena Workspace | Nextcloud-based, hosted in the EU, 1 GB free | [Nextcloud guide](/providers/nextcloud) |
+| <img src="/icons/providers/murena.png" width="20" /> | Murena Workspace | Nextcloud-based, hosted in the EU, 1 GB free | [Setup guide](/providers/murena) |
 | <img src="/icons/providers/cloudme.png" width="20" /> | CloudMe | Swedish cloud | [Setup guide](/providers/cloudme) |
 | <img src="/icons/providers/infiniCloud.png" width="20" /> | InfiniCLOUD | Japanese cloud | [Setup guide](/providers/infinicloud) |
 | <img src="/icons/providers/jianguoyun.png" width="20" /> | Jianguoyun | Chinese cloud | [Setup guide](/providers/jianguoyun) |
@@ -106,6 +110,8 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/Koofr.png" width="20" /> | Koofr (WebDAV) | EU-based | [Setup guide](/providers/koofr) |
 | <img src="/icons/providers/quotaless.png" width="20" /> | Quotaless | ownCloud-based WebDAV | [Setup guide](/providers/quotaless) |
 | <img src="/icons/providers/filelu.png" width="20" /> | FileLu WebDAV | FileLu via WebDAV | [Setup guide](/providers/filelu) |
+| <img src="/icons/providers/puter.png" width="20" /> | Puter | Username and API token, 200 MB free | [Setup guide](/providers/puter) |
+| <img src="/icons/providers/lifetimecloud.png" width="20" /> | LifetimeCloud | Username and WebDAV token, 1 GB free | [Setup guide](/providers/lifetimecloud) |
 
 ## SFTP Presets
 
@@ -113,7 +119,7 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | --- | --- | --- | --- |
 | <img src="/icons/providers/hetzner.png" width="20" /> | Hetzner Storage Box | Backup storage, port 23 | [Setup guide](/providers/hetzner-storage-box) |
 
-## Local Bridges (v3.7.1)
+## Local Bridges
 
 These presets connect AeroFTP to a desktop daemon running on the same machine. They are perfect for piggybacking on an existing authenticated session without re-authenticating from AeroFTP.
 

@@ -154,7 +154,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
     checked,
   },
   // Plan facts checked 2026-12-17 against the AeroFTP registry and catalog at v4.2.9
-  // (10 GB free with no card, six regions). No dedicated guide: the AeroFTP README links Coritan to the AWS S3 guide.
+  // (10 GB free with no card, six regions).
   'coritan': {
     id: 'coritan',
     name: 'Coritan Object Storage',
@@ -168,7 +168,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
     sourceLabel: 'Coritan Object Storage',
     sourceUrl: 'https://www.coritan.com/storage/object-storage',
     checked: '2026-12-17',
-    guide: '/providers/aws-s3',
+    guide: '/providers/coritan',
   },
   'digitalocean-spaces': {
     id: 'digitalocean-spaces',
@@ -649,7 +649,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
     checked,
   },
   // Plan facts checked 2026-12-17 against the AeroFTP registry and catalog at v4.2.9
-  // (1 GB free, Nextcloud-based, EU). No dedicated guide: the AeroFTP README links Murena to the Nextcloud guide.
+  // (1 GB free, Nextcloud-based, EU).
   'murena': {
     id: 'murena',
     name: 'Murena Workspace',
@@ -663,7 +663,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
     sourceLabel: 'Murena Workspace documentation',
     sourceUrl: 'https://doc.e.foundation/workspace/',
     checked: '2026-12-17',
-    guide: '/providers/nextcloud',
+    guide: '/providers/murena',
   },
   'neon': {
     id: 'neon',
