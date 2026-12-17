@@ -59,7 +59,7 @@ In a report, "No vulnerabilities found" on the `cargo audit` line means no open 
 | 15 May 2026 | 3.8.0 | 0 | 26 | <a href="/security/reports/2026-05-15-v3.8.0.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/e54e86064/src-tauri/.cargo/audit.toml) | [`e54e86064`](https://github.com/axpdev-lab/aeroftp/commit/e54e86064) |
 | 8 May 2026 | 3.7.4 | 0 | 25 | <a href="/security/reports/2026-05-08-v3.7.4.html" target="_blank" rel="noopener">Report</a> | [audit.toml](https://github.com/axpdev-lab/aeroftp/blob/5577f443f/src-tauri/.cargo/audit.toml) | [`5577f443f`](https://github.com/axpdev-lab/aeroftp/commit/5577f443f) |
 
-Suppressed counts findings, one per package version and advisory, not IDs in the ignore list, so the two numbers differ. A report on its way to `main` with an open finding is fixed before it is listed: the 4.2.9 report was regenerated after the `semver` update that closed GHSA-rfgr-cjwv-66j6.
+Suppressed counts findings, one per package version and advisory, not IDs in the ignore list, so the two numbers differ. A report on its way to `main` with an open finding is fixed before it is listed: the 4.2.9 report was generated at the commit that bumped `semver` past GHSA-rfgr-cjwv-66j6, so that advisory appears in it neither as open nor as suppressed.
 
 ## Archive
 

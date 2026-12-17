@@ -476,7 +476,7 @@ For an applying top-level `sync --delete` in a non-interactive run, provide an e
 
 Bisync (`--direction both`, the default) saves a `.aeroftp-bisync.json` snapshot after each successful sync, enabling delta detection and bidirectional delete propagation. Conflict modes: `newer` (default), `older`, `larger`, `smaller`, `skip`, `rename`.
 
-Since AeroFTP 4.2.9, the snapshot records the destination it was made for (account, endpoint, bucket or collection, encrypted-folder binding and remote folder, as one digest with no secret). A snapshot recorded for another destination, or written by an older AeroFTP without one, is not used: the run warns and starts a fresh baseline that copies files present on one side only and deletes nothing, and the next run propagates deletions again. `sync` and `bisync` also stay on the destination they scanned: a transfer connection that opens another destination is closed and refused, with nothing transferred on it.
+Since AeroFTP 4.2.9, the snapshot records the destination it was made for (account, endpoint, bucket or collection, encrypted-folder binding and remote folder, as one digest with no secret). A snapshot recorded for another destination, or written by an older AeroFTP without one, is not used: the run warns and starts a fresh baseline that copies files present on one side only, leaves pairs present on both sides unchanged and deletes nothing, and the next run propagates deletions again. `sync` and `bisync` also stay on the destination they scanned: a transfer connection that opens another destination is closed and refused, with nothing transferred on it.
 
 One-way sync (`--direction upload` or `download`, v4.2.1) has its own rules:
 
