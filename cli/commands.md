@@ -42,8 +42,8 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | ImageKit | `imagekit://IMAGEKIT_ID/path` | `IMAGEKIT_PRIVATE_KEY` |
 | Uploadcare | `uploadcare://PUBLIC_KEY/path` | `UPLOADCARE_SECRET_KEY` |
 | Cloudinary | `cloudinary://API_KEY@cloud_name/path` | `CLOUDINARY_API_SECRET` |
-| GitHub | `github://owner/repo[@branch]` | `AEROFTP_PASSWORD`, or `--token` |
-| GitLab | `gitlab://host/owner/repo` | `GITLAB_TOKEN`, or `--token` |
+| GitHub | `github://owner/repo[@branch]`; `?branch=` names the branch too | `AEROFTP_PASSWORD`, or `--token` |
+| GitLab | `gitlab://host/owner/repo[@branch]`; `?branch=` names the branch too | `GITLAB_TOKEN`, or `--token` |
 | Yandex Disk | `yandexdisk:///path` | `--token` (CLI); the app opens a saved profile |
 | Local folder | `/abs/path`, `./rel/path`, `file:///abs/path` | None (a folder of this machine) |
 
