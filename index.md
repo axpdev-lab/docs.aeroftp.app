@@ -65,16 +65,13 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
 
 <p align="center">AeroFTP organizes integrations on three tiers.</p>
 
-<p align="center">
-  <strong>8 transport protocols</strong> &middot; <strong>26 native integrations</strong> &middot; <strong>54 presets</strong><br>
-  <strong>64 providers</strong>. Add Services shows <strong>87 tiles</strong>, including the blank forms and AeroShare.
-</p>
+<div class="tier-cards">
+<div class="tier-card"><div class="tier-num">8</div><div class="tier-title">Transport protocols</div><p>Native wire-level support, each with its own client.</p><div class="tier-chips"><span class="tier-chip">FTP</span><span class="tier-chip">FTPS</span><span class="tier-chip">SFTP</span><span class="tier-chip">SCP</span><span class="tier-chip">WebDAV</span><span class="tier-chip">S3</span><span class="tier-chip">Azure Blob</span><span class="tier-chip">OpenStack Swift</span></div></div>
+<div class="tier-card"><div class="tier-num">26</div><div class="tier-title">Native integrations</div><p>A dedicated code path per company, so sharing, chunking and server-side copy stay first-class where that provider has them.</p></div>
+<div class="tier-card"><div class="tier-num">54</div><div class="tier-title">Presets</div><p>The form arrives already filled in: server URL, port and base path for compatible services, on top of the transport protocols.</p></div>
+</div>
 
-<p align="center">
-  <em>Transports:</em> FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift.<br>
-  <em>Native providers:</em> a dedicated code path per company, so sharing, chunking and server-side copy stay first-class where that provider has them.<br>
-  <em>Presets:</em> the form arrives already filled in. A company on two protocols counts as two connection methods, which is why 64 providers reach 78.
-</p>
+<p align="center"><strong>64 providers</strong>. Add Services shows <strong>87 tiles</strong>, including the blank forms and AeroShare. A company on two protocols counts as two connection methods, which is why 64 providers reach 78.</p>
 
 <div class="provider-grid-wrapper">
 <table class="provider-grid" align="center" style="width: 100%; margin: 0 auto 1.5rem auto;">

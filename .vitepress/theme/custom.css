@@ -169,6 +169,50 @@
   border-radius: 8px;
 }
 
+.tier-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 1.5rem auto;
+}
+
+.tier-card {
+  padding: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  text-align: center;
+}
+
+.tier-card .tier-num {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vp-c-brand-1);
+}
+
+.tier-card .tier-title {
+  margin: 8px 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.tier-card p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.tier-chip {
+  display: inline-block;
+  margin: 3px;
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
 .provider-grid-wrapper {
   width: 100%;
   overflow-x: auto;
