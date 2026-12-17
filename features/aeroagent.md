@@ -270,7 +270,7 @@ The top-level `aeroftp-cli mcp` shortcut (added in v3.5.4) is the argv used by t
 | Shortcut | Action |
 | -------- | ------ |
 | `Ctrl+Shift+A` | Ask AeroAgent from code editor |
-| `Ctrl+L` | Focus chat input |
+| `Ctrl+L` | Clear chat: starts a new conversation and cancels a running stream |
 | `Shift+N` | New conversation |
 | `Ctrl+F` | Search in chat |
 | `Shift+E` | Export conversation |
