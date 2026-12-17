@@ -14,7 +14,7 @@ The free plan gives you 200 MB of storage in total and needs no card. It is smal
 <!-- Free plan (200 MB, no card required) as Puter publishes it on puter.com/pricing, checked 2026-11-26 (app catalog, providerCatalog.ts). Prices and other figures are left out on purpose. -->
 
 ::: info Availability
-The Puter preset ships in AeroFTP 4.2.8. Since AeroFTP 4.2.9 it signs in with an API token instead of the account password. On earlier versions, use the generic **WebDAV** form with the server `https://dav.puter.com/<your-username>` and port 443.
+The Puter preset ships in AeroFTP 4.2.8. Since AeroFTP 4.2.9 it signs in with an API token instead of the account password, and this guide describes 4.2.9. On an earlier version, update to 4.2.9 first.
 :::
 
 ::: warning Profiles saved in 4.2.8
