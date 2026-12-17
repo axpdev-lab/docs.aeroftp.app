@@ -15,7 +15,7 @@ npm run security:report -- --json    # adds machine-readable JSON
 npm run security:report -- --open    # opens the report in the default browser
 ```
 
-The last HTML file committed on `main` is [`docs/security/security-report-latest.html`](https://github.com/axpdev-lab/aeroftp/blob/aa0e4774541c8eeafe14b33b0c92427d7621e7d8/docs/security/security-report-latest.html). It was generated on 21 June 2026 for version 4.0.7. It is not a scan of 4.2.6 or of current `main`.
+Each report committed to `main` as `docs/security/security-report-latest.html` is published on this site as a dated page, listed under [Published reports](#published-reports). The newest is the 4.2.9 report of 17 December 2026. A report is the state of its commit, not of the `main` you read today.
 
 ## Sources
 
@@ -31,7 +31,7 @@ The three sources do not fully overlap. `osv-scanner` is the broadest because it
 
 Every accepted advisory lives in [`src-tauri/.cargo/audit.toml`](https://github.com/axpdev-lab/aeroftp/blob/main/src-tauri/.cargo/audit.toml) with an inline rationale. That file on `main` is the list to read. A reviewer can accept an entry or object to that entry. An advisory is not ignored without a written justification in the file.
 
-On `main` at `aa0e477` (5 November 2026) the ignore list has 33 IDs. The newest review note inside the file is 24 October 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the unmaintained GTK3 and WebKitGTK stack, build-only Tauri crates, the two remaining iroh unmaintained crates plus `n0-error`, the Tauri-transitive `quick-xml` copies, the unmaintained zbus 5 and zbus 4 lines, and the unpatched `crypto-bigint` 0.5.5 copy.
+On `main` at `8f549098a` (6 December 2026) the ignore list has 29 IDs. The newest review note inside the file is 6 December 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the unmaintained GTK3 and WebKitGTK stack, build-only Tauri crates, the two remaining iroh unmaintained crates plus `n0-error`, the Tauri-transitive `quick-xml` copies, the unmaintained zbus 5 and zbus 4 lines, and the unpatched `crypto-bigint` 0.5.5 copy.
 
 Two statements from the May 2026 copy of this page are not true of that file:
 
@@ -44,16 +44,20 @@ Two statements from the May 2026 copy of this page are not true of that file:
 
 [`.github/workflows/checks.yml`](https://github.com/axpdev-lab/aeroftp/blob/aa0e4774541c8eeafe14b33b0c92427d7621e7d8/.github/workflows/checks.yml) runs `cargo audit --deny warnings` from `src-tauri` on every pull request, every push to `main`, and every Monday at 06:00 UTC. On a pull request the step is non-blocking. On `main` and on the weekly run it fails the job. That command reads `audit.toml`. It does not publish a new HTML report.
 
-## Recorded snapshots
+## Published reports
 
-These rows are the runs that were written down. They are not a measurement of 4.2.6 or of `aa0e477`. This edit did not re-run `cargo audit`, `npm audit`, or `osv-scanner`.
+Every report committed to `main`, newest first. Each page is the HTML file the script wrote, unchanged; the commit is the one that generated it.
 
-| When | Tree | Open | Suppressed | Where |
-| ---- | ---- | ---- | ---------- | ----- |
-| May 2026 | v3.7.5 | 0 | 25 | The pipeline note kept in the [audit archive](./audits) |
-| 21 June 2026 | v4.0.7 | 0 | 28 | The [HTML file](https://github.com/axpdev-lab/aeroftp/blob/aa0e4774541c8eeafe14b33b0c92427d7621e7d8/docs/security/security-report-latest.html) still on `main` |
+| Generated | Version | Open | Suppressed | Report | Commit |
+| --------- | ------- | ---- | ---------- | ------ | ------ |
+| 17 December 2026 | 4.2.9 | 0 | 38 | <a href="/security/reports/2026-12-17-v4.2.9.html" target="_blank" rel="noopener">Report</a> | [`0b16b19b2`](https://github.com/axpdev-lab/aeroftp/commit/0b16b19b2) |
+| 26 November 2026 | 4.2.8 | 0 | 35 | <a href="/security/reports/2026-11-26-v4.2.8.html" target="_blank" rel="noopener">Report</a> | [`18410a7bc`](https://github.com/axpdev-lab/aeroftp/commit/18410a7bc) |
+| 6 November 2026 | 4.2.6 | 0 | 25 | <a href="/security/reports/2026-11-06-v4.2.6.html" target="_blank" rel="noopener">Report</a> | [`79ebb33b5`](https://github.com/axpdev-lab/aeroftp/commit/79ebb33b5) |
+| 21 June 2026 | 4.0.7 | 0 | 28 | <a href="/security/reports/2026-06-21-v4.0.7.html" target="_blank" rel="noopener">Report</a> | [`0f49da3a8`](https://github.com/axpdev-lab/aeroftp/commit/0f49da3a8) |
+| 15 May 2026 | 3.8.0 | 0 | 26 | <a href="/security/reports/2026-05-15-v3.8.0.html" target="_blank" rel="noopener">Report</a> | [`e54e86064`](https://github.com/axpdev-lab/aeroftp/commit/e54e86064) |
+| 8 May 2026 | 3.7.4 | 0 | 25 | <a href="/security/reports/2026-05-08-v3.7.4.html" target="_blank" rel="noopener">Report</a> | [`5577f443f`](https://github.com/axpdev-lab/aeroftp/commit/5577f443f) |
 
-The June file still says 28 suppressed. The ignore list on `aa0e477` has 33 IDs. Use the file, not the HTML, for the current list. Do not read either open column as a November result.
+Suppressed counts findings, one per package version and advisory, not IDs in the ignore list, so the two numbers differ. A report on its way to `main` with an open finding is fixed before it is listed: the 4.2.9 report was regenerated after the `semver` update that closed GHSA-rfgr-cjwv-66j6.
 
 ## Archive
 
@@ -62,7 +66,7 @@ Past Aikido Security audit PDFs are kept in the repository for archival comparis
 - [March 2026 - Aikido Security](https://github.com/axpdev-lab/aeroftp/blob/main/docs/Security%20Audit%20Report%20axpdev-lab%20-%20March%202026.pdf) - Top 5% benchmark, 0 open issues, OWASP / ISO 27001 / CIS / NIS2 / GDPR
 - [February 2026 - Aikido Security](https://github.com/axpdev-lab/aeroftp/blob/main/docs/Security%20Audit%20Report%20axpnet%20-%20February%202026.pdf) - Top 5% benchmark, 0 open issues
 
-These reports remain useful as historical evidence. They are not produced on a recurring cadence. The self-hosted commands above are how someone reproduces a scan from the repository. `cargo-audit` and `osv-scanner` must already be installed. The script does not install them. If either is missing, that scan is marked skipped and the summary can still say "No open vulnerabilities". Read the skipped badges before treating the report as a complete scan. CI does not write a new HTML report, and the file on `main` is the June 2026 snapshot.
+These reports remain useful as historical evidence. They are not produced on a recurring cadence. The self-hosted commands above are how someone reproduces a scan from the repository. `cargo-audit` and `osv-scanner` must already be installed. The script does not install them. If either is missing, that scan is marked skipped and the summary can still say "No open vulnerabilities". Read the skipped badges before treating the report as a complete scan. CI does not write a new HTML report: each one in the table above was generated and committed by hand.
 
 ## Why Self-Hosted
 
