@@ -14,26 +14,68 @@ Prefer saved profiles or an interactive password prompt to inline passwords.
 protocol://user@host:port/path
 ```
 
-These transports + direct-auth providers support URL connections:
+One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <url>` and `aeroftp <url>` (also a link handed to the running app) accept the same schemes and read them the same way, except that a link handed over by the operating system reads no secret (see the exceptions below). The desktop app opens a URL from its command line since AeroFTP 4.2.8; links handed over by the system and File > Connect to URL arrived in 4.2.9. A URL never has to carry a secret: each scheme reads it from its environment variable, then `AEROFTP_PASSWORD` (for `s3://` the order is the other way round: `AEROFTP_PASSWORD` comes before the AWS variables, see [the AWS chain](#s3-credentials-the-aws-chain)) (the CLI also takes `--password-stdin` and `--token`). A password written in a URL on the command line still works for tools that pass a single argument. AeroFTP masks it in its own logs, but the shell history, the process list and the logs of the program that started AeroFTP can still keep it, so prefer the environment. Two exceptions: a link opened from the system reads no secret at all, neither a password written in it nor an environment variable nor the AWS chain (see [Links from your system](#links-from-your-system)), and Yandex Disk takes `--token` in the CLI or a saved profile in the app.
 
-| Protocol | URL Scheme | Auth Method |
-| -------- | ---------- | ----------- |
-| FTP | `ftp://` | Password |
-| FTPS | `ftps://` | Password + TLS |
-| SFTP | `sftp://` | Password / SSH Key |
-| WebDAV | `webdav://` / `webdavs://` | Password |
-| S3 | `s3://` | Access Key + Secret |
-| Azure Blob | `azure://` | HMAC / SAS Token |
-| MEGA.nz | `mega://` | Password (E2E) |
-| Filen | `filen://` | Password (E2E) |
-| Internxt | `internxt://` | Password (E2E) |
-| Jottacloud | `jottacloud://` | Bearer Token |
-| FileLu | `filelu://` | API Key |
-| Koofr | `koofr://` | OAuth2 Token |
-| OpenDrive | `opendrive://` | Password |
-| Yandex Disk | `yandexdisk://` | OAuth2 (via `--profile`) |
-| GitHub | `github://` | PAT / Device Flow |
+| Protocol | URL form | Secret from the environment |
+|----------|----------|-----------------------------|
+| FTP | `ftp://user@host/path` | `FTP_PASSWORD` |
+| FTP, explicit TLS | `ftpes://user@host/path` | `FTP_PASSWORD` |
+| FTPS, implicit TLS | `ftps://user@host/path` | `FTP_PASSWORD` |
+| SFTP | `sftp://user@host:22/path` (`ssh://` too) | `SFTP_PASSWORD`, or `--key` |
+| SCP | `scp://user@host/path` | `SFTP_PASSWORD`, or `--key` |
+| WebDAV | `webdav://user@host/path` (HTTP), `webdavs://user@host/path` (HTTPS); `dav://` (HTTP), `davs://` (HTTPS), `http://` and `https://` work too | `WEBDAV_PASSWORD` |
+| S3 and S3-compatible | `s3://ACCESS_KEY@endpoint/path?bucket=name&region=eu-central-1` (also `endpoint=`, `path_style=true`) | The AWS chain below |
+| Azure Blob | `azure://account@account.blob.core.windows.net/path?container=name` | `AZURE_STORAGE_KEY` |
+| Backblaze B2 | `backblaze://KEY_ID@bucket/path` (`b2://` too) | `B2_APPLICATION_KEY`; key id also from `B2_APPLICATION_KEY_ID` |
+| OpenStack Swift | `swift://user@auth-host/path` | `ST_KEY`, `OS_PASSWORD` |
+| MEGA | `mega://you%40example.com@mega.nz/path` | `AEROFTP_PASSWORD` |
+| Proton Drive | `proton://you%40proton.me@drive.proton.me/path` (also `protondrive://`) | `AEROFTP_PASSWORD` |
+| Filen | `filen://you%40example.com@gateway.filen.io/path` | `AEROFTP_PASSWORD` |
+| Internxt | `internxt://you%40example.com@drive.internxt.com/path` | `AEROFTP_PASSWORD` |
+| Jottacloud | `jottacloud://user@jfs.jottacloud.com/path` | `AEROFTP_PASSWORD` |
+| FileLu | `filelu://filelu.com/path` (the API key never goes in the URL) | `AEROFTP_PASSWORD` |
+| Koofr | `koofr://you%40example.com@app.koofr.net/path` | `AEROFTP_PASSWORD` |
+| OpenDrive | `opendrive://user@dev.opendrive.com/path` | `AEROFTP_PASSWORD` |
+| kDrive | `kdrive://DRIVE_ID/path` | `KDRIVE_TOKEN` |
+| Drime | `drime:///path` | `DRIME_TOKEN` |
+| Immich | `immich://host:2283/path` (`?scheme=http` for a plain-HTTP server) | `IMMICH_API_KEY` |
+| ImageKit | `imagekit://IMAGEKIT_ID/path` | `IMAGEKIT_PRIVATE_KEY` |
+| Uploadcare | `uploadcare://PUBLIC_KEY/path` | `UPLOADCARE_SECRET_KEY` |
+| Cloudinary | `cloudinary://API_KEY@cloud_name/path` | `CLOUDINARY_API_SECRET` |
+| GitHub | `github://owner/repo[@branch]`; `?branch=` names the branch too | `AEROFTP_PASSWORD`, or `--token` |
+| GitLab | `gitlab://host/owner/repo[@branch]`; `?branch=` names the branch too | `GITLAB_TOKEN`, or `--token` |
+| Yandex Disk | `yandexdisk:///path` | `--token` (CLI); the app opens a saved profile |
 | Local folder | `/abs/path`, `./rel/path`, `file:///abs/path` | None (a folder of this machine) |
+
+A query string only takes the options listed above for its scheme: any other name is refused before connecting, and so is any name that reads as a secret (password, token, key, secret and the like). The values are not inspected, so never put a secret in a query value. In a shell, quote a URL that carries more than one option, since `&` ends the command otherwise: `aeroftp-cli ls 's3://ACCESS_KEY@endpoint/path?bucket=name&region=eu-central-1'`.
+
+#### Links from your system
+
+AeroFTP can be the handler for `ftp`, `ftps`, `ftpes`, `sftp`, `scp`, `webdav`, `webdavs`, `dav`, `davs` and `s3` links on Linux, Windows and macOS: the Protocol links section of the File associations panel (Settings > File Handling) lists each scheme with its current handler, an Accept links switch and a Make default action. A link handed over by the operating system (clicked in a browser or another app) opens a confirmation that shows the destination, the matched saved profile, the start folder, the endpoint and the S3 region, and nothing connects until you confirm. The connect is cancelled if the matched profile changes after you confirm, if the app locks, or if a newer link takes its place. A link from the system reads no secret: a password written in it is ignored, and no environment variable or AWS chain is read, for `s3://` as for every other scheme. It connects with the credentials of the saved profile you confirm. Links you open from inside AeroFTP (File > Connect to URL) and `aeroftp-cli` commands skip the confirmation. These protections are in AeroFTP 4.2.9 and later, and the Accept links switch is AeroFTP's own gate, not a system setting. Before going back to an earlier version, make another app the handler for these schemes in the system settings: an earlier version that inherits the association opens a link the way it opens a URL from its command line, without the confirmation and reading the secrets a command line reads.
+
+#### S3 credentials: the AWS chain
+
+An `s3://` URL reads the credentials the AWS tools read, highest first:
+
+| Source | Access key id | Secret key | Session token | Region |
+|--------|---------------|------------|---------------|--------|
+| The CLI flags | | `--token`, `--password-stdin` | | `--region` (a region spelled in the endpoint host still wins, see below) |
+| The URL | user part | password part | (never in a URL) | `?region=` |
+| AeroFTP environment | | `AEROFTP_PASSWORD` | | |
+| AWS environment | `AWS_ACCESS_KEY_ID` | `AWS_SECRET_ACCESS_KEY` | `AWS_SESSION_TOKEN` | `AWS_REGION`, `AWS_DEFAULT_REGION` |
+| AWS files | `aws_access_key_id` | `aws_secret_access_key` | `aws_session_token` | `region` |
+
+The files are `~/.aws/credentials` and `~/.aws/config` (or the paths in `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE`), section `AWS_PROFILE` or `default`. A secret you give for this connection (the CLI flags, the password part of the URL, `AEROFTP_PASSWORD`) is used with whatever access key id the chain settled on. A secret key from the AWS environment or files, and its session token, are taken only together with their own access key id, so a key pair of another identity is never mixed in. The one exception is a bare `AWS_SECRET_ACCESS_KEY` next to an access key id that came from the URL: it pairs with that key id, together with `AWS_SESSION_TOKEN` when that is set, so clear a stale token from the environment. A URL that names everything never reads `~/.aws`. Only static keys are read from the files, from the credentials file's section when it names an access key id and from the config file's otherwise. AeroFTP does not sign in through IAM Identity Center (SSO), run a `credential_process` or assume a `role_arn`: a profile that relies on one of them gives it no key, and a section that holds static keys beside a `role_arn` connects with those static keys, not with the role. To use the role or the sign-in, export the keys it produces first: in a POSIX shell `eval "$(aws configure export-credentials --profile NAME --format env)"`, in PowerShell `aws configure export-credentials --profile NAME --format powershell | Invoke-Expression`.
+
+The endpoint host selects its provider preset (Wasabi, Cloudflare R2, IBM COS, Backblaze S3, MinIO and the other S3 presets), with the preset's path style unless the URL sets `path_style`, which wins. A host that spells its region (`s3.eu-central-2.wasabisys.com`) signs with that region over any other source, as a saved profile of the same endpoint does: SigV4 signs with the region the host serves.
+
+#### An incomplete link in the app
+
+When a link leaves out something the connection needs (an S3 bucket, a user name, a password that no environment variable or saved profile supplies), the app opens its connection form filled with what the link names, the cursor on the missing field. A sign-in provider with no saved account opens that provider's sign-in form, with the folder of the link in place. Pasting a connection URL into the server field of the connection form fills the form the same way, with only what the URL itself carries.
+
+#### Sign-in providers
+
+Google Drive (`googledrive://`), Dropbox (`dropbox://`), OneDrive (`onedrive://`), Box (`box://`), pCloud (`pcloud://`), Zoho WorkDrive (`zohoworkdrive://`), 4shared (`fourshared://`) and Twake (`twake://`) sign in through the provider's own browser authorization, which no URL can carry. Authorize the account once in My Servers; then `--profile <name>` opens it in the CLI, and a link such as `dropbox://<profile name>/Photos` opens it in the app (`dropbox:///Photos` when only one Dropbox account is saved). This is a limit of OAuth, not of AeroFTP: the token lives in the vault, never in a link.
 
 ### A Local Folder as the Remote
 
