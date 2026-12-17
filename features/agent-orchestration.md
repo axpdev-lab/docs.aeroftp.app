@@ -205,6 +205,6 @@ At no point did I receive, see, or handle any server password, OAuth token, or A
 
 AeroFTP's CLI agent orchestration is production-ready for read-only server operations and local file management. The credential isolation model is genuine and effective - I operated on live infrastructure without credential exposure. The security controls (approval levels, path validation, shell denylist, vault protection) provide defense in depth.
 
-This assessment describes the March 2026 test environment. In 4.2.5, MCP and JSON-RPC orchestration are implemented; dedicated mutation tools and cross-profile transfer tools exist on supported surfaces. `server_exec` intentionally remains read-only. The archived limitations above are not the current release roadmap.
+This assessment describes the March 2026 test environment. Since then, MCP and JSON-RPC orchestration have been implemented (by AeroFTP 4.2.5), and dedicated mutation tools and cross-profile transfer tools exist on supported surfaces. `server_exec` intentionally remains read-only. The archived limitations above are not the current release roadmap.
 
 **Claude Code (Claude Opus 4.6) - 29 March 2026**

@@ -11,10 +11,12 @@ The titlebar replaces the native window decoration with a custom VS Code-style d
 
 | Menu | Key Items |
 | --- | --- |
-| **File** | New Connection, Save Connection, Import/Export Servers, AeroVault, AeroSync, Settings, Quit |
+| **File** | New Folder, Connect to URL (`Ctrl+L`), Settings, Export / Import, AeroMount, Dependencies, Quit AeroFTP |
 | **Edit** | Cut, Copy, Paste (file clipboard operations, selection-aware), Batch Rename, Find |
 | **View** | AeroTools toggle, AeroFile mode, Theme selector, Places Sidebar toggle |
 | **Help** | About, Support dialog, Providers & Integrations matrix, Check for Updates |
+
+**File > Connect to URL** (`Ctrl+L`) opens a server from a URL such as `sftp://user@host/path`, with scheme suggestions as you type, and can save it to My Servers. Since AeroFTP 4.2.9 the same dialog also opens from the link button in the My Servers toolbar. Links clicked in other applications can open in AeroFTP too: see [Links from your system](/cli/commands#links-from-your-system). AeroAgent cannot press `Ctrl+L`: its `gui_run` tool has no Connect to URL intent, so it connects with the `connect` intent and a saved `profile_id` instead.
 
 To the right of the menus you will find:
 
@@ -170,7 +172,7 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | `Ctrl+Shift+N` | New connection |
 | `Ctrl+Shift+E` | Toggle AeroTools panel |
 | `Ctrl+Shift+A` | Ask AeroAgent (from Monaco editor) |
-| `Ctrl+L` | Focus path bar |
+| `Ctrl+L` | Connect to URL (in the AeroAgent chat it clears the chat instead: starts a new conversation and cancels a running stream) |
 | `Ctrl+F` | Search in AeroAgent chat |
 | `F2` | Rename selected file inline |
 | `F5` | Refresh file listing |

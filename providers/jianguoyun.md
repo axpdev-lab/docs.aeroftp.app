@@ -31,6 +31,10 @@ Jianguoyun (Nutstore) is a popular Chinese cloud storage service with WebDAV sup
 - Jianguoyun requires an **app-specific password** for WebDAV access, not your regular login password. Generate one from Account Settings > Security > Third-party App Management.
 - The WebDAV endpoint uses the `/dav/` base path. AeroFTP configures this automatically.
 
+## Start Folder
+
+A new profile opens at the root of your Jianguoyun files. Profiles saved with the preset before AeroFTP 4.2.9 stored `/dav` as their start folder, which repeated the `/dav` already in the server URL. Since 4.2.9 such a profile opens the account root as well, unless an encrypted folder is bound to it. If your account has a real top-level folder named `dav` and a profile starts there, AeroFTP asks the server once on connect whether that folder exists, and keeps the answer in the profile, so the profile opens the real folder. The question is asked again on each connect of such a profile, so a `dav` folder created after an answer was recorded is picked up at the next connect.
+
 ## Related Documentation
 
 - [WebDAV](/protocols/webdav)

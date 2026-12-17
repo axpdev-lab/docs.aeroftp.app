@@ -35,7 +35,7 @@ The OAuth export needs all three credentials in the vault, which is the case for
 
 Keep in mind that AeroFTP and rclone use different redirect URIs. Register both under the same app in the provider's developer console so one `client_id` and `client_secret` pair works in both tools.
 
-Since v4.2.1 the export also covers **Internxt** (email + obscured password; rclone derives the rest on `rclone config reconnect <remote>:` - note that some Internxt plans, the free one included, do not allow rclone access), and **Drime, Cloudinary and ImageKit** export to and import from `rclone.conf` in both directions. Providers without rclone export include 4shared, kDrive and FileLu; FileLu requires the separate FileLu Rclone key rather than the Developer API key AeroFTP holds. **Proton Drive native sessions can be imported and exported since v4.2.4**, as described below.
+Since v4.2.1 the export also covers **Internxt** (email + obscured password; rclone derives the rest on `rclone config reconnect <remote>:` - note that some Internxt plans, the free one included, do not allow rclone access), and **Drime and Cloudinary** export to and import from `rclone.conf` in both directions. **ImageKit** imports from `rclone.conf` and exports to it only when the account public key is known: a profile created in AeroFTP does not hold it, so its export is skipped with an explanation (see the table below). Providers without rclone export include 4shared and FileLu; FileLu requires the separate FileLu Rclone key rather than the Developer API key AeroFTP holds. **Proton Drive native sessions can be imported and exported since v4.2.4**, as described below. **kDrive profiles are imported and exported since v4.2.9** through rclone's `kdrive` backend.
 
 ### Proton Drive Sessions
 
@@ -89,14 +89,15 @@ Before v4.2.1, keys rclone writes in plain text (S3, Azure Blob, Swift and B2 ke
 | `drime` | Drime Cloud | API token (as written) | Remotes pinned to a workspace or root folder id are skipped with the reason |
 | `cloudinary` | Cloudinary | Cloud name + API key + secret (as written) | Remotes on a regional `upload_prefix` are skipped with the reason |
 | `imagekit` | ImageKit | URL endpoint + public key + private key (as written) | Export needs the public key, which a profile created in AeroFTP does not hold |
+| `kdrive` | kDrive | API token + Drive ID (vault stored) | Static Bearer token only; the remote must set `root_folder_id = 1`, because without it rclone opens the Private folder and the import refuses it; also exported by AeroFTP, with `root_folder_id = 1` |
 
-The table covers server protocols and native cloud backends, including Proton Drive's session bridge.
+The table covers server protocols and native cloud backends, including Proton Drive's session bridge. The CLI import (`aeroftp-cli import rclone`) reads the same list; `kdrive` there needs the drive's API token and `root_folder_id = 1` in the remote, because without it rclone opens the Private folder.
 
 ## What about unsupported backends?
 
 Remotes with unsupported types (e.g., `fichier`, `compress`, `union`, `chunker`) are listed in the import dialog with their type name so you know exactly what was skipped and why.
 
-The bridge works both ways, though. AeroFTP natively supports several providers that rclone does not integrate, including **GitHub** and **GitLab** (repository and release browsing), **KDrive** (Infomaniak), and **4shared**. We are also the first file manager to offer native integration with **[Immich](https://immich.app)**, the open-source, self-hosted photo and video management platform. As a fellow open-source project, supporting Immich felt like a natural fit. These providers are exclusive to AeroFTP and are not part of the rclone import/export mapping.
+The bridge works both ways, though. AeroFTP natively supports several providers that rclone does not integrate, including **GitHub** and **GitLab** (repository and release browsing) and **4shared**. We are also the first file manager to offer native integration with **[Immich](https://immich.app)**, the open-source, self-hosted photo and video management platform. As a fellow open-source project, supporting Immich felt like a natural fit. These providers are exclusive to AeroFTP and are not part of the rclone import/export mapping.
 
 We are actively adding support for more backends. If your favorite rclone remote type is missing, [open an issue](https://github.com/axpdev-lab/aeroftp/issues) and we will prioritize it.
 

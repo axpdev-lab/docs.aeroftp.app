@@ -46,6 +46,14 @@ Vault entries can include saved profiles, server secrets, OAuth and OAuth1 token
 
 Security settings offer a master password, optional [TOTP second factor](/security/totp), manual locking and an inactivity auto-lock timeout. A timeout of zero disables the timer. The lock state and any outstanding security prompt must be respected before accessing saved secrets.
 
+The lock screen keeps the keyboard. While it is shown, no app shortcut runs behind it, and Escape and Tab stay inside it, so a key typed into the master password field cannot open a dialog underneath.
+
+Wrong master passwords share one throttle, since AeroFTP 4.2.9: after five wrong passwords the next attempt has to wait 30 seconds, and each further wrong password doubles the wait, up to 15 minutes. A right password ends the count. Within one running process the count covers every path that checks the master password: the lock screen, disabling or changing the master password in Settings, the CLI mode and the MCP server hosted by it. The lock screen shows a countdown and keeps the unlock button disabled until the wait ends. The count is kept in memory per vault and ends with the process: the GUI, `aeroftp-cli` and a standalone MCP server each start with their own count, and starting a new process resets it. Either way the count slows guesses made through AeroFTP, but against a copied vault attacked offline the barrier remains Argon2id and the strength of the master password.
+
+## Accounts on a shared computer
+
+When several accounts use AeroFTP on one computer, each account keeps its own secrets. Since AeroFTP 4.2.9, OAuth and API tokens, saved profiles, keystore backups and restores, bridge imports and exports, and Filen API keys are bound to the account that owns them, and one account never reads another account's key. On update, a copy that an older version left in the shared vault is attributed by the saved profiles that name it, not by which account is active: a copy named only by one account's profiles goes to that account (at startup for an account without a passphrase, at its next unlock for one with a passphrase), and a copy named by the profiles of several accounts, or of none, stays in the shared vault, where only the legacy owner reads it. The legacy owner is the oldest administrator account, recorded once; later changes to the accounts do not move it.
+
 Existing versions have compatibility and migration paths for legacy frontend credential state. Those paths are not a reason to preserve an extra credential copy manually. Use the supported backup tools before moving or removing an installation.
 
 ## App settings in 4.2.5

@@ -27,6 +27,8 @@ For provider-specific setup guides, see:
 | Username | Your account username | |
 | Password | Your account password | App passwords recommended for Nextcloud |
 
+A port written in the server field is used as typed: since AeroFTP 4.2.9, `https://host:8443` connects to port 8443 in the app, the CLI, the MCP server, AeroCloud and AeroAgent, instead of falling back to 443. Storage totals count two WebDAV servers on the same host but different ports as two servers.
+
 ## Presets
 
 AeroFTP includes preconfigured presets that auto-fill the endpoint path and port for popular WebDAV services. Select a preset from the dropdown, fill in your credentials, and connect.
@@ -38,6 +40,8 @@ AeroFTP includes preconfigured presets that auto-fill the endpoint path and port
 | **CloudMe** | `/` (host: `webdav.cloudme.com`) | 443 | 3 GB | Direct WebDAV access, no path prefix needed |
 | **Felicloud** | `/remote.php/dav/files/USERNAME/` | 443 | 10 GB | Hosted Nextcloud-based service with the same DAV path pattern |
 | **Murena Workspace** | `/remote.php/dav/files/USERNAME/` | 443 | 1 GB | Nextcloud-based, hosted in the EU; sign in with an app password. File versions are not available on this service |
+| **Jianguoyun** | `/dav/` on `dav.jianguoyun.com` | 443 | 3 GB (monthly traffic cap) | App-specific password; see the [Jianguoyun guide](/providers/jianguoyun) |
+| **InfiniCLOUD** | Your personal WebDAV URL, e.g. `https://<node>.teracloud.jp` | 443 | 20 GB | App password from My Page > Apps Connection; see the [InfiniCLOUD guide](/providers/infinicloud) |
 | **Custom** | Any path | Any | -- | For any WebDAV-compatible server or NAS |
 
 ### Nextcloud Setup

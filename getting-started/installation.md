@@ -67,4 +67,15 @@ AeroFTP includes a built-in update checker that runs every 24 hours. When a new 
 
 AeroFTP registers itself as the handler for `.aerovault` encrypted container files. Double-clicking an `.aerovault` file in your operating system's file manager will open it directly in AeroFTP's vault browser.
 
+The **File associations** panel, under **Settings > File Handling**, shows which file types open with AeroFTP and lets you change them. The operating system stays the source of truth: use **Refresh** after changing a default outside AeroFTP. On Windows the installer registers the file associations, but Windows still requires a user choice: open **Settings > Apps > Default apps** and pick AeroFTP for the AeroFTP file types, or use **Open with** on a file once.
+
+### Protocol Links
+
+Since AeroFTP 4.2.9, the same panel has a **Protocol links** section for the URL schemes `ftp`, `ftps`, `ftpes`, `sftp`, `scp`, `webdav`, `webdavs`, `dav`, `davs` and `s3`. Each scheme shows its current handler and has:
+
+- an **Accept links** switch, which lets AeroFTP open links of that scheme
+- a **Make default** action, which makes AeroFTP the system handler for the scheme. Turn on **Accept links** first. On Windows the action opens the system default-apps page (`ms-settings:defaultapps`) and you choose AeroFTP there, because Windows does not set a default silently
+
+A link opened from a browser or another application is not connected straight away: AeroFTP shows where it will connect and which saved profile it matches, and connects only after you confirm. If no saved profile matches the link, the confirmation shows a masked password field you can fill (for `s3://`, also an access key ID when the link supplies none); only what you type is used, the link itself never supplies a password, no environment variable or AWS chain is read, and a blank field connects with no password. When a saved profile matches, there is no credential input at all: the saved secret stays in the vault. See [Links from your system](/cli/commands#links-from-your-system).
+
 > **Next step:** Once installed, follow the [Quick Start](quick-start.md) guide to connect to your first server.

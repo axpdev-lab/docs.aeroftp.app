@@ -1,7 +1,7 @@
 # AeroFTP
 
 > AeroFTP is a multi-protocol file manager for Windows, macOS and Linux.
-> It connects to 40+ cloud providers and services via FTP, FTPS, SFTP, WebDAV, S3, OAuth2 and native APIs.
+> It connects to 64 providers over 78 connection methods, via FTP, FTPS, SFTP, WebDAV, S3, Azure Blob, OpenStack Swift, OAuth2 and native APIs.
 
 ## Core capabilities
 
@@ -9,7 +9,7 @@
 - AeroSync: bidirectional sync with conflict resolution, scheduling, bandwidth control
 - AeroCloud: turn any server into a personal cloud with multi-protocol sync
 - AeroVault: AES-256-GCM-SIV encrypted containers for sensitive files
-- AeroAgent: AI assistant with 47 specialized file management tools
+- AeroAgent: AI assistant with 86 desktop tools; the CLI agent has 39 tools and the MCP server 78 (40 primary, 38 aliases)
 - AeroPlayer: media preview and playback
 - AeroTools: batch rename, file tags, archives, code editor, terminal
 - CLI: full command-line interface with batch scripting and JSON output
@@ -20,13 +20,13 @@ FTP, FTPS, SFTP, WebDAV, S3-compatible, Azure Blob, OpenStack Swift, Google Driv
 
 ## Cloud providers with setup guides
 
-AWS S3, Backblaze B2, Cloudflare R2, Wasabi, DigitalOcean Spaces, Storj, IDrive e2, MinIO, Oracle Cloud, Alibaba OSS, Tencent COS, Yandex Object Storage, Google Cloud Storage, MEGA S4, Hetzner Storage Box, Nextcloud, Felicloud, CloudMe, DriveHQ, Jianguoyun, InfiniCLOUD, Seafile, Quotaless, PixelUnion
+AWS S3, Backblaze B2, Cloudflare R2, Wasabi, DigitalOcean Spaces, Storj, IDrive e2, MinIO, Oracle Cloud, Alibaba OSS, Tencent COS, Yandex Object Storage, Google Cloud Storage, MEGA S4, Hetzner Storage Box, Nextcloud, Felicloud, CloudMe, DriveHQ, Jianguoyun, InfiniCLOUD, Seafile, Quotaless, PixelUnion, Fastly Object Storage, Neon Object Storage, Coritan Object Storage, Blomp, Puter, LifetimeCloud, Murena Workspace
 
 ## Security
 
 - AeroVault v2: 512-byte header + AES-SIV manifest + AES-256-GCM-SIV chunked data
 - Cryptomator v8 compatibility: open and decrypt Cryptomator vaults
-- rclone crypt compatibility: decrypt existing rclone-encrypted remotes (read-only)
+- rclone crypt compatibility: read and write rclone-encrypted remotes
 - Credential storage: OS keyring with AES-256-GCM encrypted vault fallback
 - TOTP 2FA: time-based one-time passwords for server connections
 - No telemetry, no analytics, no tracking

@@ -6,7 +6,7 @@ The total is **78 connection methods** across **64 providers**. One company on t
 
 1. **8 transport protocols** - FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift. Native wire-level support, implemented in Rust with full streaming.
 2. **26 native provider integrations** - dedicated OAuth2 / API key / SDK code paths per provider (Backblaze B2, Box, Cloudinary, Drime Cloud, Dropbox, FileLu, Filen, 4shared, GitHub, GitLab, Google Drive, ImageKit, Immich, Internxt, Jottacloud, kDrive, Koofr, MEGA, OneDrive, OpenDrive, pCloud, Proton Drive, Twake Drive, Uploadcare, Yandex Disk, Zoho WorkDrive). Available sharing, server-side copy, chunking and sync capabilities depend on the backend and selected connection mode.
-3. **54 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, SourceForge, etc.).
+3. **54 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, Swift services such as Blomp, SourceForge, etc.).
 
 Each transport page opens with a short introduction: what the protocol is, when it was first published, who designed it, and how a transfer works.
 
@@ -25,7 +25,7 @@ AeroFTP-managed credentials are encrypted in the Universal Vault; its passphrase
 | 5 | [WebDAV](webdav.md) | Password (Basic + Digest) | HTTPS | Varies by provider |
 | 6 | [S3-Compatible](s3.md) | Access Key + Secret | HTTPS + SSE | Varies by provider |
 | 7 | [Azure Blob](azure.md) | HMAC / SAS Token | HTTPS + SSE | Pay-as-you-go |
-| 8 | [OpenStack Swift](swift.md) | Username + Password (Keystone v3) | HTTPS (Blomp storage: plain HTTP) | Varies by provider |
+| 8 | [OpenStack Swift](swift.md) | Username + Password (Keystone v2 or TempAuth v1; v3 is not supported) | HTTPS (Blomp storage: plain HTTP) | Varies by provider |
 
 ### Native Provider Integrations (Browser Authorization)
 
@@ -83,7 +83,7 @@ These connect to servers or buckets you control. You provide the hostname, port,
 - **WebDAV** - HTTP-based file access over HTTPS. Used by Nextcloud, Seafile, and many NAS devices. Supports Basic and Digest authentication.
 - **S3** - Object storage using the S3 API. Works with AWS, Wasabi, Backblaze B2, and any S3-compatible endpoint.
 - **Azure Blob** - Enterprise object storage with HMAC signing or SAS tokens.
-- **OpenStack Swift** - Object storage using the OpenStack Swift API. See the [Swift page](swift.md). Works with Blomp, OVH, Rackspace, and any Swift-compatible endpoint, with one condition since v4.1.8: if authentication used HTTPS, a catalog that points object storage at a plain-HTTP host is refused rather than followed silently, because the storage endpoint carries the account's bearer token. Blomp connects because its preset declares that exception. Authenticates via Keystone v3 or TempAuth.
+- **OpenStack Swift** - Object storage using the OpenStack Swift API. See the [Swift page](swift.md). Works with Blomp, OVH, Rackspace, and any Swift-compatible endpoint, with one condition since v4.1.8: if authentication used HTTPS, a catalog that points object storage at a plain-HTTP host is refused rather than followed silently, because the storage endpoint carries the account's bearer token. Blomp connects because its preset declares that exception. Authenticates via Keystone v2 or TempAuth v1 (Keystone v3 is not supported).
 
 ### Native Provider Integrations
 
@@ -108,36 +108,11 @@ Highlights:
 
 ## WebDAV Presets
 
-AeroFTP includes pre-configured WebDAV presets for popular services:
-
-| Service | Endpoint | Default Port | Free Storage | Notes |
-|---------|----------|-------------|-------------|-------|
-| Nextcloud | `your-server.com/remote.php/dav/files/USERNAME/` | 443 | Varies (self-hosted) | Most popular self-hosted cloud |
-| Seafile | `your-server.com/seafdav` | 443 | Varies (self-hosted) | Via SeafDAV extension |
-| CloudMe | `webdav.cloudme.com` | 443 | 3 GB | Swedish cloud storage |
-| Jianguoyun | `dav.jianguoyun.com/dav` | 443 | 2 GB | Chinese market (Nutstore) |
-| InfiniCLOUD | `webdav.teracloud.jp/dav/` | 443 | 20 GB | Japanese cloud by InfiniCloud |
-
-When using a WebDAV preset, AeroFTP automatically configures the endpoint path. You only need to provide your server hostname and credentials.
+AeroFTP includes WebDAV presets for hosted and self-hosted services (Nextcloud, Seafile, CloudMe, Jianguoyun, InfiniCLOUD, Murena Workspace and others). A preset fills in the endpoint path and port, so you provide the server name where needed and your credentials. The list with endpoints is on the [WebDAV page](/protocols/webdav#presets), and each service has its own guide under [Integrations](/providers/) (for example [Jianguoyun](/providers/jianguoyun) and [InfiniCLOUD](/providers/infinicloud)).
 
 ## S3-Compatible Presets
 
-AeroFTP supports any S3-compatible service. Built-in presets auto-configure the endpoint and region:
-
-| Service | Endpoint Template | Free Tier | Notes |
-|---------|-------------------|-----------|-------|
-| AWS S3 | `s3.{region}.amazonaws.com` | Pay-as-you-go | The original S3 |
-| Wasabi | `s3.{region}.wasabisys.com` | Pay-as-you-go | No egress fees |
-| Backblaze B2 | `s3.{region}.backblazeb2.com` | 10 GB | S3-compatible API |
-| DigitalOcean Spaces | `{region}.digitaloceanspaces.com` | Pay-as-you-go | CDN included |
-| Cloudflare R2 | `{accountId}.r2.cloudflarestorage.com` | 10 GB | No egress fees, requires Account ID |
-| Storj | `gateway.storjshare.io` | 25 GB | Decentralized storage |
-| Alibaba OSS | `oss-{region}.aliyuncs.com` | 5 GB (China regions) | Asia-optimized |
-| Tencent COS | `cos.{region}.myqcloud.com` | Pay-as-you-go | China regions |
-| MinIO | Custom endpoint | N/A | Self-hosted S3 |
-| Yandex Object Storage | `storage.yandexcloud.net` | Pay-as-you-go | Russia region |
-
-For Cloudflare R2, a dedicated **Account ID** field is shown in the connection form. The endpoint is computed automatically from the account ID.
+AeroFTP supports any S3-compatible service. Built-in presets fill in the endpoint, region and addressing style; see the [S3 provider presets](/protocols/s3#provider-presets) and the guide for each service under [Integrations](/providers/).
 
 ## Feature Matrix
 
