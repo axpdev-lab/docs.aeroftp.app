@@ -172,7 +172,7 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | `Ctrl+Shift+N` | New connection |
 | `Ctrl+Shift+E` | Toggle AeroTools panel |
 | `Ctrl+Shift+A` | Ask AeroAgent (from Monaco editor) |
-| `Ctrl+L` | Connect to URL |
+| `Ctrl+L` | Connect to URL (in the AeroAgent chat it clears the chat instead: starts a new conversation and cancels a running stream) |
 | `Ctrl+F` | Search in AeroAgent chat |
 | `F2` | Rename selected file inline |
 | `F5` | Refresh file listing |
