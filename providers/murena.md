@@ -20,7 +20,7 @@ The Murena Workspace preset ships in AeroFTP 4.2.9. On earlier versions, use the
 ## What You Need
 
 - a Murena account, at [murena.io](https://murena.io/signup)
-- your Murena **user name**: the part of your address before `@murena.io`
+- your Murena **user name**: the part of your address before `@murena.io` (for a legacy `@e.email` account, enter the full address, for example `user@e.email`)
 - a Murena **app password**
 
 ## Create an App Password

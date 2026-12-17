@@ -22,7 +22,7 @@ Since AeroFTP 4.2.9, **OpenStack Swift** has its own card in **Add Service**, ne
 1. Open **Add Service** and select **OpenStack Swift**.
 1. Enter the Swift user name in **Email Account** and its password or key in **Password**.
 1. Open **Optional Settings**, select **Edit** and then **Edit anyway**, and enter the **Keystone auth URL** of your deployment. The form starts empty here: the credentials are never sent to Blomp by default.
-1. If your deployment serves object storage over plain HTTP, tick the box that accepts it for this profile. The access token and every file then cross the network unencrypted.
+1. If your deployment serves object storage over plain HTTP, tick the box that accepts it for this profile. The box sets `allow_cleartext_storage_endpoint` for this profile and lets the plain-HTTP storage URL through even when the login used HTTPS; without it, that URL is refused. The access token and every file then cross the network unencrypted.
 1. Connect and save the profile.
 
 | Field | Value | Notes |

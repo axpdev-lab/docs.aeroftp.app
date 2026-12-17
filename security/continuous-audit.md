@@ -31,7 +31,7 @@ The three sources do not fully overlap. `osv-scanner` is the broadest because it
 
 Every accepted advisory lives in [`src-tauri/.cargo/audit.toml`](https://github.com/axpdev-lab/aeroftp/blob/main/src-tauri/.cargo/audit.toml) with an inline rationale. That file on `main` is the list to read. A reviewer can accept an entry or object to that entry. An advisory is not ignored without a written justification in the file.
 
-On `main` at `8f549098a` (6 December 2026) the ignore list has 29 IDs. The newest review note inside the file is 6 December 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the unmaintained GTK3 and WebKitGTK stack, build-only Tauri crates, the two remaining iroh unmaintained crates plus `n0-error`, the Tauri-transitive `quick-xml` copies, the unmaintained zbus 5 and zbus 4 lines, and the unpatched `crypto-bigint` 0.5.5 copy.
+On `main` at `8f549098a` (6 December 2026) the ignore list has 29 IDs. The newest review note inside the file is 6 December 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the `unic` set and glib, the Tauri origin-confusion advisory (GHSA-7gmj-67g7-phm9), `instant`, lru 0.7.8, the two remaining iroh unmaintained crates, the unmaintained zbus 5 and zbus 4 lines, chrono, the nine heapless unsound IDs, the curve25519-dalek backend note, the libsqlite3-sys CVE, and the unpatched `crypto-bigint` 0.5.5 copy.
 
 Two statements from the May 2026 copy of this page are not true of that file:
 
