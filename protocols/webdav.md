@@ -27,6 +27,8 @@ For provider-specific setup guides, see:
 | Username | Your account username | |
 | Password | Your account password | App passwords recommended for Nextcloud |
 
+A port written in the server field is used as typed: since AeroFTP 4.2.9, `https://host:8443` connects to port 8443 in the app, the CLI, the MCP server, AeroCloud and AeroAgent, instead of falling back to 443. Storage totals count two WebDAV servers on the same host but different ports as two servers.
+
 ## Presets
 
 AeroFTP includes preconfigured presets that auto-fill the endpoint path and port for popular WebDAV services. Select a preset from the dropdown, fill in your credentials, and connect.

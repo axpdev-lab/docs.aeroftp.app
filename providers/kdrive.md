@@ -39,6 +39,14 @@ You do not have to go looking for it. With the API token filled in, click **Fetc
 - **Share Links**: Create shareable links for files and folders.
 - **Storage Quota**: Used and total storage displayed in the status bar.
 
+## Large Files
+
+Since AeroFTP 4.2.9, a file up to 64 MiB is uploaded in one request, and a larger file goes through a kDrive upload session in chunks of 64 MiB, up to four chunks at a time. A very large file uses bigger chunks so that it fits in the 10,000 chunks one session can hold. Each chunk, and then the finished file, is checked against the XXH3 hash kDrive reports, so a damaged upload fails instead of being kept.
+
+## rclone Import and Export
+
+Since AeroFTP 4.2.9, kDrive profiles can be exported to and imported from `rclone.conf` with rclone's `kdrive` backend. Use rclone 1.76.0 or newer. The remote carries the numeric Drive ID and the API token as a static Bearer token: a kDrive remote whose token has a refresh token or an expiry is refused on import, and a profile without a numeric Drive ID or a usable API token is skipped on export with the reason. See [rclone Bridge](/features/rclone).
+
 ## Tips
 
 - kDrive provides 15 GB free, which is generous among European cloud providers.

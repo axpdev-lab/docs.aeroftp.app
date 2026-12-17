@@ -28,6 +28,10 @@ There is **no default cipher**: you actively choose AeroCrypt (native) or [Rclon
 
 The **Remote Path** determines where a connection opens. With a separate **Overlays Path**, an opening at the root or another folder outside that scope stays in plaintext; unlocking starts when you enter the encrypted folder. An empty Overlays Path uses the profile's Remote Path as its encrypted scope. Quick Connect classifies the path it actually opens, while retaining the linked profile's overlay scope.
 
+### Entries that do not decrypt
+
+A file in the encrypted folder whose name does not decrypt (a file that was never encrypted, or one encrypted with another password) is not shown in the decrypted view. Since AeroFTP 4.2.9 you are told about it instead of it disappearing silently: the app shows a notice, the CLI prints one warning per profile per run with the count of such entries, and the MCP server reports it as `crypt_notice`. The notice only informs; the folder still opens.
+
 ## The AECR format (v3)
 
 AeroCrypt writes one encrypted object per file, with the format magic `AECR`. The current version is v3:

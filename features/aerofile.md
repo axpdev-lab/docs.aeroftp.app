@@ -272,7 +272,6 @@ Hold `Ctrl` while dragging to copy instead of move.
 |----------|--------|
 | `Enter` | Open selected file / enter directory |
 | `Backspace` | Go to parent directory |
-| `Ctrl+L` | Focus the path bar for direct path entry |
 | `Ctrl+B` | Toggle Places sidebar |
 | `Alt+Left` | Navigate back in history |
 | `Alt+Right` | Navigate forward in history |

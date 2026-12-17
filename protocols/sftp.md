@@ -2,11 +2,23 @@
 
 > SFTP is a file protocol that runs as a subsystem inside one SSH connection. It is not FTP, and it is not the legacy [SCP](/protocols/scp) protocol. The IETF Secure Shell working group drafted it from 2001. The version almost every client implements is version 3, and it was never published as an RFC. The protocol grew out of Tatu Ylönen's SSH (1995) and the later secsh drafts. OpenSSH made version 3 the common dialect.
 >
-> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP uses `russh` 0.65.1 and `russh-sftp` 2.4.0. The manifest asks for `russh-sftp` 2.1, and the lockfile resolves that to 2.4.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
+> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP 4.2.9 uses `russh` 0.66.1 and `russh-sftp` 4.0.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
 
 SFTP is the recommended protocol for a Linux server, a Unix host, or a NAS that runs an SSH daemon. Commands and data share one encrypted connection, so there is no second port to open in the firewall.
 
 AeroFTP's client supports current key exchange, host-key verification, and streaming transfers with no file-size limit of its own.
+
+## Key Exchange and Host Keys
+
+AeroFTP offers post-quantum hybrid key exchange first, so a server that supports one never settles for a classical exchange. Since AeroFTP 4.2.9 the order is:
+
+1. `mlkem768x25519-sha256` (ML-KEM hybrid, OpenSSH 9.9 and later)
+1. `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com` (Streamlined NTRU Prime hybrid, OpenSSH 9.0 to 9.8)
+1. `curve25519-sha256` and `curve25519-sha256@libssh.org`
+1. `ecdh-sha2-nistp256`, `ecdh-sha2-nistp384`, `ecdh-sha2-nistp521`
+1. `diffie-hellman-group-exchange-sha256`, then the fixed groups 18, 17, 16, 15 and 14 (SHA-2 only)
+
+A server that offers neither hybrid keeps curve25519. Host keys are accepted in this order: Ed25519, ECDSA (P-256, P-384, P-521), RSA with SHA-2 (`rsa-sha2-512`, `rsa-sha2-256`), the ML-DSA hybrids `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384`, and last the legacy `ssh-rsa` (SHA-1 signatures), chosen only when the server offers nothing else. Ciphers are ChaCha20-Poly1305, AES-256-GCM and AES-CTR (256, 192 and 128 bits).
 
 ## Connection Settings
 

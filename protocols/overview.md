@@ -108,36 +108,11 @@ Highlights:
 
 ## WebDAV Presets
 
-AeroFTP includes pre-configured WebDAV presets for popular services:
-
-| Service | Endpoint | Default Port | Free Storage | Notes |
-|---------|----------|-------------|-------------|-------|
-| Nextcloud | `your-server.com/remote.php/dav/files/USERNAME/` | 443 | Varies (self-hosted) | Most popular self-hosted cloud |
-| Seafile | `your-server.com/seafdav` | 443 | Varies (self-hosted) | Via SeafDAV extension |
-| CloudMe | `webdav.cloudme.com` | 443 | 3 GB | Swedish cloud storage |
-| Jianguoyun | `dav.jianguoyun.com/dav` | 443 | 2 GB | Chinese market (Nutstore) |
-| InfiniCLOUD | `webdav.teracloud.jp/dav/` | 443 | 20 GB | Japanese cloud by InfiniCloud |
-
-When using a WebDAV preset, AeroFTP automatically configures the endpoint path. You only need to provide your server hostname and credentials.
+AeroFTP includes WebDAV presets for hosted and self-hosted services (Nextcloud, Seafile, CloudMe, Jianguoyun, InfiniCLOUD, Murena Workspace and others). A preset fills in the endpoint path and port, so you provide the server name where needed and your credentials. The list with endpoints is on the [WebDAV page](/protocols/webdav#presets), and each service has its own guide under [Integrations](/providers/).
 
 ## S3-Compatible Presets
 
-AeroFTP supports any S3-compatible service. Built-in presets auto-configure the endpoint and region:
-
-| Service | Endpoint Template | Free Tier | Notes |
-|---------|-------------------|-----------|-------|
-| AWS S3 | `s3.{region}.amazonaws.com` | Pay-as-you-go | The original S3 |
-| Wasabi | `s3.{region}.wasabisys.com` | Pay-as-you-go | No egress fees |
-| Backblaze B2 | `s3.{region}.backblazeb2.com` | 10 GB | S3-compatible API |
-| DigitalOcean Spaces | `{region}.digitaloceanspaces.com` | Pay-as-you-go | CDN included |
-| Cloudflare R2 | `{accountId}.r2.cloudflarestorage.com` | 10 GB | No egress fees, requires Account ID |
-| Storj | `gateway.storjshare.io` | 25 GB | Decentralized storage |
-| Alibaba OSS | `oss-{region}.aliyuncs.com` | 5 GB (China regions) | Asia-optimized |
-| Tencent COS | `cos.{region}.myqcloud.com` | Pay-as-you-go | China regions |
-| MinIO | Custom endpoint | N/A | Self-hosted S3 |
-| Yandex Object Storage | `storage.yandexcloud.net` | Pay-as-you-go | Russia region |
-
-For Cloudflare R2, a dedicated **Account ID** field is shown in the connection form. The endpoint is computed automatically from the account ID.
+AeroFTP supports any S3-compatible service. Built-in presets fill in the endpoint, region and addressing style; see the [S3 provider presets](/protocols/s3#provider-presets) and the guide for each service under [Integrations](/providers/).
 
 ## Feature Matrix
 

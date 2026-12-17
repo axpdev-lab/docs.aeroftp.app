@@ -374,7 +374,16 @@ aeroftp-cli cleanup --profile "server" /remote/path/ --json
 aeroftp-cli cleanup --profile "server" /remote/path/ --force
 ```
 
-Dry-run by default. JSON output includes `orphans`, `bytes`, and `bytes_freed`.
+Dry-run by default. JSON output includes `orphans`, `bytes`, and `bytes_freed`. Only `.aerotmp` files older than `--min-age` (default `1h`) are deleted; files without a known modification time are kept.
+
+On Backblaze B2, `cleanup` also lists unfinished large-file uploads under the path, which keep billing their parts until they are cancelled. Since AeroFTP 4.2.9, `--force` cancels the ones at least `--unfinished-min-age` old (default `24h`). An upload with no known start time is reported but never cancelled. An upload still running from another tool or machine for longer than the threshold looks the same and would be cancelled too: raise the threshold for such buckets.
+
+```bash
+# Cancel B2 unfinished uploads older than 3 days, and stale temp files
+aeroftp-cli cleanup --profile "b2" /backups/ --force --unfinished-min-age 3d
+```
+
+JSON output adds `abandoned_uploads`, `abandoned_stale`, `abandoned_min_age_secs` and `abandoned_files`, plus `abandoned_cancelled` and `abandoned_cancel_errors` with `--force`. When B2 refuses to list unfinished uploads, the run reports a partial result (`"status": "partial"` in JSON) and exits with code 4, or the higher code of the error.
 
 ### alias-toggle
 
@@ -466,6 +475,8 @@ For an applying top-level `sync --delete` in a non-interactive run, provide an e
 `--backup-dir` copies local files before sync deletes them. It does not back up overwritten files or remote deletions. Before an upload mirror with `--delete`, make a separate remote backup; this option does not protect the remote destination.
 
 Bisync (`--direction both`, the default) saves a `.aeroftp-bisync.json` snapshot after each successful sync, enabling delta detection and bidirectional delete propagation. Conflict modes: `newer` (default), `older`, `larger`, `smaller`, `skip`, `rename`.
+
+Since AeroFTP 4.2.9, the snapshot records the destination it was made for (account, endpoint, bucket or collection, encrypted-folder binding and remote folder, as one digest with no secret). A snapshot recorded for another destination, or written by an older AeroFTP without one, is not used: the run warns and starts a fresh baseline that copies files present on one side only and deletes nothing, and the next run propagates deletions again. `sync` and `bisync` also stay on the destination they scanned: a transfer connection that opens another destination is closed and refused, with nothing transferred on it.
 
 One-way sync (`--direction upload` or `download`, v4.2.1) has its own rules:
 
@@ -622,6 +633,8 @@ aeroftp-cli serve webdav /srv/share
 ```
 
 Every mode listens on loopback by default; a non-loopback `--addr` is refused unless `--allow-remote-bind` is given. On a loopback address no login is asked unless you set one. On any other address a login is always required: HTTP and WebDAV take `--auth-token`, generated and printed at start when it is not given; FTP and SFTP take `--auth-user` and `--auth-password`, where a missing user is `aeroftp` and a missing password is generated and printed at start. With a local folder, the folder is the jail root and nothing outside it can be reached.
+
+`serve ftp` refuses a `PORT` command that names another host than the client or a port below 1024 (the FTP bounce attack), and `SIZE` on a folder answers `550`, since AeroFTP 4.2.9.
 
 Any FTP/SFTP/WebDAV/HTTP client can then reach a saved AeroFTP profile, including SCP and the native provider integrations, as if it were a local server. GitHub remains a repository backend with its own write rules.
 

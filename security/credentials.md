@@ -46,6 +46,14 @@ Vault entries can include saved profiles, server secrets, OAuth and OAuth1 token
 
 Security settings offer a master password, optional [TOTP second factor](/security/totp), manual locking and an inactivity auto-lock timeout. A timeout of zero disables the timer. The lock state and any outstanding security prompt must be respected before accessing saved secrets.
 
+The lock screen keeps the keyboard. While it is shown, no app shortcut runs behind it, and Escape and Tab stay inside it, so a key typed into the master password field cannot open a dialog underneath.
+
+Wrong master passwords share one throttle, since AeroFTP 4.2.9: after five wrong passwords the next attempt has to wait 30 seconds, and each further wrong password doubles the wait, up to 15 minutes. A right password ends the count. The count covers every path that checks the master password: the lock screen, disabling or changing the master password in Settings, `aeroftp-cli` and the MCP server. The lock screen shows a countdown and keeps the unlock button disabled until the wait ends. The count is kept in memory per vault and ends with the process: it slows guesses made through AeroFTP, but against a copied vault attacked offline the barrier remains Argon2id and the strength of the master password.
+
+## Accounts on a shared computer
+
+When several accounts use AeroFTP on one computer, each account keeps its own secrets. Since AeroFTP 4.2.9, OAuth and API tokens, saved profiles, keystore backups and restores, bridge imports and exports, and Filen API keys are bound to the account that owns them, and one account never reads another account's key. On update, copies that older versions left in the shared vault move to the account they belong to; shared or orphan entries stay with the original owner.
+
 Existing versions have compatibility and migration paths for legacy frontend credential state. Those paths are not a reason to preserve an extra credential copy manually. Use the supported backup tools before moving or removing an installation.
 
 ## App settings in 4.2.5

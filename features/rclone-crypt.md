@@ -25,6 +25,8 @@ Limitations:
 
 The **Remote Path** determines where the connection opens. If it is outside a separate **Overlays Path**, the initial listing stays in plaintext and entering the encrypted folder starts unlocking. An empty Overlays Path uses the saved profile's Remote Path as the scope. Quick Connect uses its actual landing path to decide whether it is inside that scope.
 
+Entries whose names do not decrypt stay out of the decrypted view, and since AeroFTP 4.2.9 their count is reported in the app, the CLI and MCP (`crypt_notice`). rclone crypt derives a key from any password, so when no entry decrypts at all, the notice also asks you to check that the password and salt were typed or pasted correctly from `rclone.conf`. See [AeroCrypt: entries that do not decrypt](/features/aerocrypt#entries-that-do-not-decrypt).
+
 ## Security model
 
 All cryptographic work happens locally in the Rust backend.
