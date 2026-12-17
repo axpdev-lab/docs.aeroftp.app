@@ -1,69 +1,63 @@
 ---
 title: Puter with AeroFTP
-description: Connect Puter cloud storage to AeroFTP with the built-in WebDAV preset, your username and password or auth token.
+description: Connect Puter cloud storage to AeroFTP with the built-in WebDAV preset, your Puter username and an API token.
 ---
 
 # Puter
 
 <ProviderPlanCard id="puter" />
 
-Puter is a cloud platform whose storage is reachable over WebDAV. AeroFTP includes a dedicated **Puter** preset with the endpoint pre-configured, so you only enter your username and password.
+Puter is a cloud platform whose storage is reachable over WebDAV. AeroFTP includes a dedicated **Puter** preset with the endpoint pre-configured, so you only enter your Puter username and an API token.
 
-The free plan gives you 25 MB of storage and needs no card. It is very limited: use it to try and evaluate Puter with a few small files, not for real storage. For backups or a photo library you need a paid Puter plan.
+The free plan gives you 200 MB of storage in total and needs no card. It is small: use it to try and evaluate Puter, not for a backup library. A paid Puter plan adds storage.
 
-<!-- Free plan (25 MB, no card required) as Puter publishes it on puter.com/pricing, checked 2026-11-14. Prices and other figures are left out on purpose. -->
+<!-- Free plan (200 MB, no card required) as Puter publishes it on puter.com/pricing, checked 2026-11-26 (app catalog, providerCatalog.ts). Prices and other figures are left out on purpose. -->
 
 ::: info Availability
-The Puter preset ships in AeroFTP 4.2.8. On earlier versions, use the generic **WebDAV** form with the server `https://dav.puter.com/<your-username>` and port 443.
+The Puter preset ships in AeroFTP 4.2.8. Since AeroFTP 4.2.9 it signs in with an API token instead of the account password, and this guide describes 4.2.9. On an earlier version, update to 4.2.9 first.
+:::
+
+::: warning Profiles saved in 4.2.8
+A Puter profile saved in AeroFTP 4.2.8 with the account password is refused by Puter. Open the profile, paste an API token into the **API token** field (see [Create an API token](#create-an-api-token)) and save. The sign-in error in 4.2.9 says so. Profiles that already used a token keep working.
 :::
 
 ## What You Need
 
 - a Puter account at [puter.com](https://puter.com)
-- your Puter username
-- your Puter password, or an auth token (see [Token auth](#token-auth))
+- your Puter **username** (not your email)
+- a Puter **API token**
+
+## Create an API token
+
+1. Sign in at [puter.com](https://puter.com).
+1. Open **Settings > Account > API Token** and create a token.
+1. Copy it: it is shown when created. Store it securely.
 
 ## How to Connect
 
 1. Open AeroFTP.
 1. Select **Puter** from the WebDAV providers.
-1. Enter your Puter **username** and **password**.
+1. Enter your Puter **username**, the one under Settings > Account > Username in Puter, not your email.
+1. Paste the token into **API token**.
 1. Connect and verify the directory listing.
 
-The server URL `https://dav.puter.com/{username}` is configured automatically: the `{username}` placeholder is replaced with the username you enter.
+The server URL `https://dav.puter.com/{username}` is configured automatically: the `{username}` placeholder is replaced with the username you enter. Your Puter password is not used.
 
 ## Connection Settings
 
 | Field | Value | Notes |
 | ----- | ----- | ----- |
 | Protocol | WebDAV | Built-in preset |
-| Server | `https://dav.puter.com/{username}` | Auto-configured from username |
+| Server | `https://dav.puter.com/{username}` | Auto-configured from the username |
 | Port | 443 | HTTPS |
-| Username | Your Puter username | |
-| Password | Your Puter password | With 2FA enabled, append the current 6-digit code. The code expires, so token auth is better for sustained sessions and sync (see below) |
-
-## Token auth
-
-Puter also accepts an auth token as the password. For token auth:
-
-1. Use the literal username `-token` (dash followed by "token", nothing before it).
-2. Paste the auth token as the **password**.
-3. Under **Advanced**, click **Edit**, then **Edit anyway**, and set **Endpoint URL** to `https://dav.puter.com/<your-username>` with your real account username.
-
-The preset fills `{username}` with the login name, so with the literal `-token` username the path would point at a user that does not exist; setting the Endpoint URL keeps the real username in the path. Token auth is recommended for sustained sessions and AeroSync, because it does not expire the way an appended 2FA code does.
-
-To create the auth token, sign in at [puter.com](https://puter.com), open the dashboard **Account** page and create an API token in the token section. The [Puter auth token tutorial](https://developer.puter.com/tutorials/puter-auth-token/) walks through it step by step. Store the token securely; it is shown when created.
+| Username | Your Puter username | Not your email: the username names your drive in the URL |
+| API token | A token from Settings > Account > API Token | Replaces the password |
 
 ## Features
 
 - **File operations**: upload, download, rename, move, and delete files and folders
 - **AeroSync**: supported with size + modification time compare mode
 - **Share links**: not available through WebDAV
-
-## Tips
-
-- The WebDAV endpoint includes your username in the path. AeroFTP fills this in automatically when you select the Puter preset.
-- With two-factor authentication enabled, append the current 6-digit 2FA code to your password when connecting. The saved code expires, so later requests can fail; use [token auth](#token-auth) for sessions and sync that must stay connected.
 
 ## Related Documentation
 

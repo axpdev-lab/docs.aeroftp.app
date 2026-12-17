@@ -54,8 +54,8 @@ const newestChecked = computed(() =>
     <p class="plan-table-note">
       Generated from the same data as the plan snapshot on each provider page, so
       the two can never disagree. Most recent verification in this table:
-      <strong>{{ newestChecked }}</strong>. Each row carries its own check date —
-      storage pricing moves, so confirm on the vendor page before committing
+      <strong>{{ newestChecked }}</strong>. Each row carries its own check date.
+      Storage pricing moves, so confirm on the vendor page before committing
       production data.
     </p>
 
@@ -73,7 +73,7 @@ const newestChecked = computed(() =>
         <tbody>
           <tr v-for="row in rows" :key="row.id">
             <td>
-              <a :href="`/providers/${row.id === 'proton' ? 'proton-drive' : row.id}`">{{ row.name }}</a>
+              <a :href="row.guide ?? `/providers/${row.id}`">{{ row.name }}</a>
             </td>
             <td class="plan-table__cat">{{ row.category }}</td>
             <td>

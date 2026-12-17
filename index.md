@@ -15,8 +15,8 @@ hero:
       text: View on GitHub
       link: https://github.com/axpdev-lab/aeroftp
     - theme: alt
-      text: New in 4.2.8
-      link: /releases/4.2.8
+      text: New in 4.2.9
+      link: /releases/4.2.9
 features:
   - icon:
       src: /icons/protocols.svg
@@ -61,19 +61,19 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
 
 <h2 align="center">Integrations</h2>
 
-<h3 align="center">63 storage backends, 75 connection methods</h3>
+<h3 align="center">70 storage backends, 78 connection methods</h3>
 
 <p align="center">AeroFTP organizes integrations on three tiers.</p>
 
 <p align="center">
-  <strong>8 transport protocols</strong> &middot; <strong>26 native integrations</strong> &middot; <strong>52 presets</strong><br>
-  <strong>61 providers</strong>. Add Services shows <strong>84 tiles</strong>, including the blank forms and AeroShare.
+  <strong>8 transport protocols</strong> &middot; <strong>26 native integrations</strong> &middot; <strong>54 presets</strong><br>
+  <strong>64 providers</strong>. Add Services shows <strong>87 tiles</strong>, including the blank forms and AeroShare.
 </p>
 
 <p align="center">
   <em>Transports:</em> FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift.<br>
   <em>Native providers:</em> a dedicated code path per company, so sharing, chunking and server-side copy stay first-class where that provider has them.<br>
-  <em>Presets:</em> the form arrives already filled in. A company on two protocols counts as two connection methods, which is why 61 providers reach 75.
+  <em>Presets:</em> the form arrives already filled in. A company on two protocols counts as two connection methods, which is why 64 providers reach 78.
 </p>
 
 <div class="provider-grid-wrapper">
@@ -123,41 +123,46 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/neon"><img src="/icons/providers/neon.png" width="36" alt="Neon Object Storage" /></a><br><sub>Neon Object Storage</sub></td>
   </tr>
   <tr>
+    <td align="center"><a href="/providers/aws-s3"><img src="/icons/providers/coritan.png" width="36" alt="Coritan" /></a><br><sub>Coritan</sub></td>
     <td align="center"><a href="/providers/minio"><img src="/icons/providers/minio.png" width="36" alt="MinIO" /></a><br><sub>MinIO</sub></td>
+    <td align="center"><a href="/protocols/swift"><img src="/icons/providers/openstack-swift.svg" width="36" alt="OpenStack Swift" /></a><br><sub>OpenStack Swift</sub></td>
     <td align="center"><a href="/providers/yandex-object-storage"><img src="/icons/providers/yandexcloud.png" width="36" alt="Yandex Object Storage" /></a><br><sub>Yandex Object Storage</sub></td>
     <td align="center"><a href="/providers/s3drive"><img src="/icons/providers/s3drive.png" width="36" alt="S3Drive" /></a><br><sub>S3Drive</sub></td>
     <td align="center"><a href="/providers/quotaless"><img src="/icons/providers/quotaless.png" width="36" alt="Quotaless" /></a><br><sub>Quotaless</sub></td>
     <td align="center"><a href="/providers/ibm-cloud-object-storage" title="IBM Cloud Object Storage"><img src="/icons/providers/ibm-cloud.png" width="36" alt="IBM COS" /></a><br><sub>IBM COS</sub></td>
     <td align="center"><a href="/providers/nextcloud"><img src="/icons/providers/nextcloud.png" width="36" alt="Nextcloud" /></a><br><sub>Nextcloud</sub></td>
     <td align="center"><a href="/providers/felicloud"><img src="/icons/providers/felicloud.png" width="36" alt="Felicloud" /></a><br><sub>Felicloud</sub></td>
-    <td align="center"><a href="/providers/tabdigital"><img src="/icons/providers/tabdigital.png" width="36" alt="TAB.DIGITAL" /></a><br><sub>TAB.DIGITAL</sub></td>
-    <td align="center"><a href="/providers/cloudme"><img src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
   </tr>
   <tr>
+    <td align="center"><a href="/providers/nextcloud"><img src="/icons/providers/murena.png" width="36" alt="Murena" /></a><br><sub>Murena</sub></td>
+    <td align="center"><a href="/providers/tabdigital"><img src="/icons/providers/tabdigital.png" width="36" alt="TAB.DIGITAL" /></a><br><sub>TAB.DIGITAL</sub></td>
+    <td align="center"><a href="/providers/cloudme"><img src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
     <td align="center"><a href="/providers/puter"><img src="/icons/providers/puter.png" width="36" alt="Puter" /></a><br><sub>Puter</sub></td>
     <td align="center"><a href="/providers/infinicloud"><img src="/icons/providers/infiniCloud.png" width="36" alt="InfiniCloud" /></a><br><sub>InfiniCloud</sub></td>
     <td align="center"><a href="/providers/jianguoyun"><img src="/icons/providers/jianguoyun.png" width="36" alt="Jianguoyun" /></a><br><sub>Jianguoyun</sub></td>
     <td align="center"><a href="/providers/seafile"><img src="/icons/providers/seafile.png" width="36" alt="Seafile" /></a><br><sub>Seafile</sub></td>
     <td align="center"><a href="/providers/drivehq"><img src="/icons/providers/drivehq.png" width="36" alt="DriveHQ" /></a><br><sub>DriveHQ</sub></td>
     <td align="center"><a href="/providers/mailru-cloud"><img src="/icons/providers/mailru-cloud.png" width="36" alt="Mail.ru Cloud" /></a><br><sub>Mail.ru Cloud</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="/providers/lifetimecloud"><img src="/icons/providers/lifetimecloud.png" width="36" alt="LifetimeCloud" /></a><br><sub>LifetimeCloud</sub></td>
     <td align="center"><a href="/providers/hetzner-storage-box"><img src="/icons/providers/hetzner.png" width="36" alt="Hetzner Storage Box" /></a><br><sub>Hetzner Storage Box</sub></td>
     <td align="center"><a href="/providers/github"><img src="/icons/providers/github.png" width="36" alt="GitHub" /></a><br><sub>GitHub</sub></td>
-  </tr>
-  <tr>
     <td align="center"><a href="/providers/gitlab"><img src="/icons/providers/gitlab.png" width="36" alt="GitLab" /></a><br><sub>GitLab</sub></td>
     <td align="center"><a href="/providers/sourceforge"><img src="/icons/providers/sourceforge.png" width="36" alt="SourceForge" /></a><br><sub>SourceForge</sub></td>
     <td align="center"><a href="/providers/immich"><img src="/icons/providers/immich.png" width="36" alt="Immich" /></a><br><sub>Immich</sub></td>
     <td align="center"><a href="/providers/pixelunion"><img src="/icons/providers/pixelunion.png" width="36" alt="PixelUnion" /></a><br><sub>PixelUnion</sub></td>
     <td align="center"><a href="/providers/imagekit"><img src="/icons/providers/imagekit.png" width="36" alt="ImageKit" /></a><br><sub>ImageKit</sub></td>
     <td align="center"><a href="/providers/uploadcare"><img src="/icons/providers/uploadcare.png" width="36" alt="Uploadcare" /></a><br><sub>Uploadcare</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="/providers/cloudinary"><img src="/icons/providers/cloudinary.png" width="36" alt="Cloudinary" /></a><br><sub>Cloudinary</sub></td>
   </tr>
 </table>
 </div>
 
 <p align="center">
-  <sub>+ FTP, FTPS, SFTP, WebDAV, Swift protocols</sub><br>
+  <sub>+ FTP, FTPS, SFTP, SCP, WebDAV, Swift protocols</sub><br>
   <sub>We reached out directly to providers to ensure quality integration.</sub><br>
   <sub>Special thanks to MEGA, Koofr, FileLu, Felicloud, Storj, pCloud, IDrive, Jottacloud, InfiniCLOUD, Jianguoyun and SourceForge for their responsive technical support.</sub>
 </p>

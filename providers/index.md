@@ -5,7 +5,7 @@ description: Provider-specific setup guides with endpoints, credentials, ports, 
 
 # Integrations
 
-AeroFTP connects through **75 connection methods** across **61 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 84 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
+AeroFTP connects through **78 connection methods** across **64 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 87 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
 
 For protocol-level technical reference, see [Technical Reference](/protocols/overview).
 
@@ -86,6 +86,7 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/quotaless.png" width="20" /> | Quotaless S3 | Quotaless via S3 endpoint | [Setup guide](/providers/quotaless) |
 | <img src="/icons/providers/s3drive.png" width="20" /> | S3Drive | Storj-backed S3 front-end | [Setup guide](/providers/s3drive) |
 | <img src="/icons/providers/tigris.png" width="20" /> | Tigris | Globally distributed S3 with a fixed endpoint | [Setup guide](/providers/tigris) |
+| <img src="/icons/providers/coritan.png" width="20" /> | Coritan Object Storage | 10 GB free with no card, six regions, path-style on port 7337 | [AWS S3 guide](/providers/aws-s3) |
 
 ## WebDAV (Nextcloud-as-a-Service & friends)
 
@@ -95,6 +96,7 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/nextcloud.png" width="20" /> | Nextcloud | Self-hosted, OCS API | [Setup guide](/providers/nextcloud) |
 | <img src="/icons/providers/felicloud.png" width="20" /> | Felicloud | Hosted Nextcloud, EU/GDPR | [Setup guide](/providers/felicloud) |
 | <img src="/icons/providers/tabdigital.png" width="20" /> | TAB.DIGITAL | Hosted Nextcloud-as-a-Service, EU/GDPR | [Setup guide](/providers/tabdigital) |
+| <img src="/icons/providers/murena.png" width="20" /> | Murena Workspace | Nextcloud-based, hosted in the EU, 1 GB free | [Nextcloud guide](/providers/nextcloud) |
 | <img src="/icons/providers/cloudme.png" width="20" /> | CloudMe | Swedish cloud | [Setup guide](/providers/cloudme) |
 | <img src="/icons/providers/infiniCloud.png" width="20" /> | InfiniCLOUD | Japanese cloud | [Setup guide](/providers/infinicloud) |
 | <img src="/icons/providers/jianguoyun.png" width="20" /> | Jianguoyun | Chinese cloud | [Setup guide](/providers/jianguoyun) |

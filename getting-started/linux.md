@@ -7,13 +7,13 @@ AeroFTP supports all major Linux distributions. Choose the format that best matc
 Download the `.deb` package from [GitHub Releases](https://github.com/axpdev-lab/aeroftp/releases) and install with `apt`:
 
 ```bash
-sudo apt install ./AeroFTP_4.2.8_amd64.deb
+sudo apt install ./AeroFTP_4.2.9_amd64.deb
 ```
 
 This method automatically resolves and installs any missing dependencies (including WebKitGTK 4.1). Alternatively, use `dpkg` directly:
 
 ```bash
-sudo dpkg -i AeroFTP_4.2.8_amd64.deb
+sudo dpkg -i AeroFTP_4.2.9_amd64.deb
 sudo apt-get install -f   # resolve any missing dependencies
 ```
 
@@ -31,18 +31,18 @@ From v4.2.9 on, the `.rpm` is signed with the project's OpenPGP key (fingerprint
 sudo rpm --import https://raw.githubusercontent.com/axpdev-lab/aeroftp/main/src-tauri/resources/RPM-GPG-KEY-aeroftp.asc
 ```
 
-Updates installed from inside the app import the key shipped in the package on their own.
+Updates installed from inside the app import the key shipped in the package on their own. The 4.2.8 updater does not: when updating from 4.2.8 on Fedora 45, run the import above once before Install & Restart, or install the 4.2.9 `.rpm` by hand.
 
 Download the `.rpm` package and install with DNF:
 
 ```bash
-sudo dnf install ./AeroFTP-4.2.8-1.x86_64.rpm
+sudo dnf install ./AeroFTP-4.2.9-1.x86_64.rpm
 ```
 
 Or with RPM directly:
 
 ```bash
-sudo rpm -i AeroFTP-4.2.8-1.x86_64.rpm
+sudo rpm -i AeroFTP-4.2.9-1.x86_64.rpm
 ```
 
 To uninstall:
@@ -56,8 +56,8 @@ sudo dnf remove aeroftp
 AppImage runs without a system-package installation on compatible Linux desktops. No root access is required to launch it.
 
 ```bash
-chmod +x AeroFTP_4.2.8_amd64.AppImage
-./AeroFTP_4.2.8_amd64.AppImage
+chmod +x AeroFTP_4.2.9_amd64.AppImage
+./AeroFTP_4.2.9_amd64.AppImage
 ```
 
 The AppImage bundles the application and many dependencies; compatible host graphics and system libraries are still required.
