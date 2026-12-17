@@ -33,7 +33,7 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | Filen | `filen://you%40example.com@gateway.filen.io/path` | `AEROFTP_PASSWORD` |
 | Internxt | `internxt://you%40example.com@drive.internxt.com/path` | `AEROFTP_PASSWORD` |
 | Jottacloud | `jottacloud://user@jfs.jottacloud.com/path` | `AEROFTP_PASSWORD` |
-| FileLu | `filelu://api-key@filelu.com/path` | `AEROFTP_PASSWORD` |
+| FileLu | `filelu://filelu.com/path` (the API key never goes in the URL) | `AEROFTP_PASSWORD` |
 | Koofr | `koofr://you%40example.com@app.koofr.net/path` | `AEROFTP_PASSWORD` |
 | OpenDrive | `opendrive://user@dev.opendrive.com/path` | `AEROFTP_PASSWORD` |
 | kDrive | `kdrive://DRIVE_ID/path` | `KDRIVE_TOKEN` |
