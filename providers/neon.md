@@ -23,7 +23,7 @@ The Neon Object Storage preset ships in AeroFTP 4.2.8. On earlier versions, use 
 
 - a Neon account and a project, at [console.neon.tech](https://console.neon.tech)
 - a bucket, created in the Neon Console **Storage** tab
-- **S3 credentials**: the access key ID and secret shown under **Storage → Connect → S3 credentials** in the Neon Console. The secret is shown once when the credentials are created
+- **S3 credentials**: the access key ID and secret shown under **Storage → Connect → S3 credentials** in the Neon Console. The secret can be shown again later: **Connect → Storage → Reveal credential**, or `neon credentials reveal <token_id>`
 - the **endpoint** for your branch, also under **Connect → Storage**; it looks like `https://<branch-id>.storage.<cell>.<region>.aws.neon.tech`
 
 The Neon CLI can also create the credentials: `neon credentials create --scope storage:read --scope storage:write`.
@@ -55,8 +55,8 @@ Every branch has its own endpoint host. When you connect to a different branch, 
 ## Features
 
 - **File operations**: upload, download, rename, move and delete, including multipart uploads for large files
-- **Server-side copy**: supported through the S3 API
-- **Share links**: presigned URLs, valid for a limited time
+- **Server-side copy**: supported through the S3 API. Copy and rename need credentials with both `storage:read` and `storage:write`
+- **Share links**: presigned URLs, valid for up to 7 days. A link stops working earlier if the credential that signed it is revoked or rotated
 - **AeroSync and AeroCloud**: supported
 - **Profiles from other tools**: an S3 profile for `*.aws.neon.tech` is recognized as Neon Object Storage on import
 
