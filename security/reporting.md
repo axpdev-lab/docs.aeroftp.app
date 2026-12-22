@@ -16,7 +16,7 @@ We will respond within 48 hours and work with you to address the issue.
 
 ## Scope and Recognition
 
-AeroFTP welcomes responsible disclosure. AeroFTP is a free, open-source community project with no funding, so it does not pay monetary rewards. Researchers who report valid issues are credited as reporters on the published advisory and listed in our Security Hall of Fame.
+AeroFTP welcomes responsible disclosure. AeroFTP is a free, open-source community project and does not pay monetary rewards. Researchers who report valid issues are credited as reporters on the published advisory and listed in our Security Hall of Fame.
 
 ### In Scope
 

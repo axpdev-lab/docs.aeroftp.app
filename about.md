@@ -40,6 +40,15 @@ A.P. looks after the architecture, Rust backend, React frontend, CLI, TUI and re
 
 E.K. contributes research, quality assurance and design across the interface and command line, including Wrappers/Overlays, the `aero` command alias, the Add Service table view, the TUI, user guides and Quick Connect. He has contributed since April 2026, including dozens of bug reports. See [TEAM.md](https://github.com/axpdev-lab/aeroftp/blob/main/TEAM.md) for contribution links and contact guidance.
 
+## Sponsors
+
+AeroFTP is sponsored by [Neon](https://neon.com) through the Neon Open Source Program. Sponsors have no say in the project's direction, as stated in its [governance document](https://github.com/axpdev-lab/aeroftp/blob/main/GOVERNANCE.md).
+
+<div class="sponsor-logo">
+  <span>Sponsored by</span>
+  <a href="https://neon.com" target="_blank" rel="noopener"><img class="logo-on-light" src="/icons/sponsors/neon-logo-light-color.svg" width="157" height="45" alt="Sponsored by Neon" /><img class="logo-on-dark" src="/icons/sponsors/neon-logo-dark-color.svg" width="157" height="45" alt="Sponsored by Neon" /></a>
+</div>
+
 ## License
 
 AeroFTP is released under the **GNU General Public License v3.0**.

@@ -253,6 +253,26 @@ table.provider-grid td img,
   display: none !important;
 }
 
+/* Sponsor logos: official light and dark files, clear space at least the height of the symbol */
+.sponsor-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 45px;
+  margin: 24px 0 45px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.sponsor-logo img {
+  max-width: none;
+}
+
+:root:not(.dark) .sponsor-logo img.logo-on-dark,
+.dark .sponsor-logo img.logo-on-light {
+  display: none;
+}
+
 /* Coritan's dark navy mark is drawn white on the dark theme, as in the app */
 .dark table.provider-grid td img[src$="/coritan.png"] {
   filter: brightness(0) invert(1);
