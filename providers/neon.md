@@ -23,7 +23,7 @@ The Neon Object Storage preset ships in AeroFTP 4.2.8. On earlier versions, use 
 
 - a Neon account and a project, at [console.neon.tech](https://console.neon.tech)
 - a bucket, created in the Neon Console **Storage** tab
-- **S3 credentials**: the access key ID and secret shown under **Storage → Connect → S3 credentials** in the Neon Console. The secret can be shown again later: **Connect → Storage → Reveal credential**, or `neon credentials reveal <token_id>`
+- **S3 credentials**: the access key ID and secret shown under **Storage → Connect → S3 credentials** in the Neon Console. The secret can be shown again later: **Connect → Storage → Reveal credential**, or `neon credentials reveal <token_id>`. A credential created before Neon added this function cannot be revealed (`409`): rotate it, then update the secret in every profile and client that uses it
 - the **endpoint** for your branch, also under **Connect → Storage**; it looks like `https://<branch-id>.storage.<cell>.<region>.aws.neon.tech`
 
 The Neon CLI can also create the credentials: `neon credentials create --scope storage:read --scope storage:write`.
