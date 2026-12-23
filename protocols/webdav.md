@@ -42,6 +42,9 @@ AeroFTP includes preconfigured presets that auto-fill the endpoint path and port
 | **Murena Workspace** | `/remote.php/dav/files/USERNAME/` | 443 | 1 GB | Nextcloud-based, hosted in the EU; sign in with an app password. File versions are not available on this service |
 | **Jianguoyun** | `/dav/` on `dav.jianguoyun.com` | 443 | 3 GB (monthly traffic cap) | App-specific password; see the [Jianguoyun guide](/providers/jianguoyun) |
 | **InfiniCLOUD** | Your personal WebDAV URL, e.g. `https://<node>.teracloud.jp` | 443 | 20 GB | App password from My Page > Apps Connection; see the [InfiniCLOUD guide](/providers/infinicloud) |
+| **Dosya** | `/webdav/<workspace>/All/` on `api.dosya.dev` | 443 | 5 GB | Email and API key; about 95 MiB per file, see the [Dosya guide](/providers/dosya) |
+| **GMX** | `/` (host: `storage-file-eu.gmx.com`) | 443 | 2 GB | App-specific password; see the [GMX guide](/providers/gmx) |
+| **mail.com** | `/` (host: `storage-file-us.mail.com`) | 443 | 2 GB | App-specific password; see the [mail.com guide](/providers/mailcom) |
 | **Custom** | Any path | Any | -- | For any WebDAV-compatible server or NAS |
 
 ### Nextcloud Setup

@@ -121,28 +121,38 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
   </tr>
   <tr>
     <td align="center"><a href="/providers/coritan"><img src="/icons/providers/coritan.png" width="36" alt="Coritan" /></a><br><sub>Coritan</sub></td>
+    <td align="center"><a href="/providers/dosya"><img class="logo-on-dark" src="/icons/providers/dosya-dark.png" width="36" alt="Dosya" /><img class="logo-on-light" src="/icons/providers/dosya.png" width="36" alt="Dosya" /></a><br><sub>Dosya</sub></td>
+    <td align="center"><a href="/providers/strg"><img src="/icons/providers/strg.png" width="36" alt="STRG" /></a><br><sub>STRG</sub></td>
+    <td align="center"><a href="/providers/telnyx"><img class="logo-on-dark" src="/icons/providers/telnyx-dark.png" width="36" alt="Telnyx" /><img class="logo-on-light" src="/icons/providers/telnyx.png" width="36" alt="Telnyx" /></a><br><sub>Telnyx</sub></td>
+    <td align="center"><a href="/providers/edge-storage"><img src="/icons/providers/edge-storage.png" width="36" alt="Edge Storage" /></a><br><sub>Edge Storage</sub></td>
+    <td align="center"><a href="/providers/altare"><img src="/icons/providers/altare.png" width="36" alt="Altare U3" /></a><br><sub>Altare U3</sub></td>
+    <td align="center"><a href="/providers/scaleway"><img class="logo-on-dark" src="/icons/providers/scaleway-dark.png" width="36" alt="Scaleway" /><img class="logo-on-light" src="/icons/providers/scaleway.png" width="36" alt="Scaleway" /></a><br><sub>Scaleway</sub></td>
     <td align="center"><a href="/providers/minio"><img src="/icons/providers/minio.png" width="36" alt="MinIO" /></a><br><sub>MinIO</sub></td>
     <td align="center"><a href="/protocols/swift"><img src="/icons/providers/openstack-swift.svg" width="36" alt="OpenStack Swift" /></a><br><sub>OpenStack Swift</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="/providers/yandex-object-storage"><img src="/icons/providers/yandexcloud.png" width="36" alt="Yandex Object Storage" /></a><br><sub>Yandex Object Storage</sub></td>
     <td align="center"><a href="/providers/s3drive"><img src="/icons/providers/s3drive.png" width="36" alt="S3Drive" /></a><br><sub>S3Drive</sub></td>
     <td align="center"><a href="/providers/quotaless"><img class="logo-on-dark" src="/icons/providers/quotaless.png" width="36" alt="Quotaless" /><img class="logo-on-light" src="/icons/providers/quotaless-light.png" width="36" alt="Quotaless" /></a><br><sub>Quotaless</sub></td>
     <td align="center"><a href="/providers/ibm-cloud-object-storage" title="IBM Cloud Object Storage"><img src="/icons/providers/ibm-cloud.png" width="36" alt="IBM COS" /></a><br><sub>IBM COS</sub></td>
     <td align="center"><a href="/providers/nextcloud"><img src="/icons/providers/nextcloud.png" width="36" alt="Nextcloud" /></a><br><sub>Nextcloud</sub></td>
     <td align="center"><a href="/providers/felicloud"><img src="/icons/providers/felicloud.png" width="36" alt="Felicloud" /></a><br><sub>Felicloud</sub></td>
-  </tr>
-  <tr>
     <td align="center"><a href="/providers/murena"><img src="/icons/providers/murena.png" width="36" alt="Murena" /></a><br><sub>Murena</sub></td>
     <td align="center"><a href="/providers/tabdigital"><img src="/icons/providers/tabdigital.png" width="36" alt="TAB.DIGITAL" /></a><br><sub>TAB.DIGITAL</sub></td>
     <td align="center"><a href="/providers/cloudme"><img class="logo-on-dark" src="/icons/providers/cloudme.png" width="36" alt="CloudMe" /><img class="logo-on-light" src="/icons/providers/cloudme-light.png" width="36" alt="CloudMe" /></a><br><sub>CloudMe</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="/providers/puter"><img src="/icons/providers/puter.png" width="36" alt="Puter" /></a><br><sub>Puter</sub></td>
     <td align="center"><a href="/providers/infinicloud"><img src="/icons/providers/infiniCloud.png" width="36" alt="InfiniCloud" /></a><br><sub>InfiniCloud</sub></td>
     <td align="center"><a href="/providers/jianguoyun"><img src="/icons/providers/jianguoyun.png" width="36" alt="Jianguoyun" /></a><br><sub>Jianguoyun</sub></td>
     <td align="center"><a href="/providers/seafile"><img src="/icons/providers/seafile.png" width="36" alt="Seafile" /></a><br><sub>Seafile</sub></td>
     <td align="center"><a href="/providers/drivehq"><img src="/icons/providers/drivehq.png" width="36" alt="DriveHQ" /></a><br><sub>DriveHQ</sub></td>
     <td align="center"><a href="/providers/mailru-cloud"><img src="/icons/providers/mailru-cloud.png" width="36" alt="Mail.ru Cloud" /></a><br><sub>Mail.ru Cloud</sub></td>
+    <td align="center"><a href="/providers/lifetimecloud"><img src="/icons/providers/lifetimecloud.png" width="36" alt="LifetimeCloud" /></a><br><sub>LifetimeCloud</sub></td>
+    <td align="center"><a href="/providers/gmx"><img src="/icons/providers/gmx.png" width="36" alt="GMX" /></a><br><sub>GMX</sub></td>
+    <td align="center"><a href="/providers/mailcom"><img src="/icons/providers/mailcom.png" width="36" alt="mail.com" /></a><br><sub>mail.com</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="/providers/lifetimecloud"><img src="/icons/providers/lifetimecloud.png" width="36" alt="LifetimeCloud" /></a><br><sub>LifetimeCloud</sub></td>
     <td align="center"><a href="/providers/hetzner-storage-box"><img src="/icons/providers/hetzner.png" width="36" alt="Hetzner Storage Box" /></a><br><sub>Hetzner Storage Box</sub></td>
     <td align="center"><a href="/providers/github"><img class="logo-on-dark" src="/icons/providers/github.png" width="36" alt="GitHub" /><img class="logo-on-light" src="/icons/providers/github-light.png" width="36" alt="GitHub" /></a><br><sub>GitHub</sub></td>
     <td align="center"><a href="/providers/gitlab"><img src="/icons/providers/gitlab.png" width="36" alt="GitLab" /></a><br><sub>GitLab</sub></td>
@@ -151,8 +161,6 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/pixelunion"><img src="/icons/providers/pixelunion.png" width="36" alt="PixelUnion" /></a><br><sub>PixelUnion</sub></td>
     <td align="center"><a href="/providers/imagekit"><img src="/icons/providers/imagekit.png" width="36" alt="ImageKit" /></a><br><sub>ImageKit</sub></td>
     <td align="center"><a href="/providers/uploadcare"><img src="/icons/providers/uploadcare.png" width="36" alt="Uploadcare" /></a><br><sub>Uploadcare</sub></td>
-  </tr>
-  <tr>
     <td align="center"><a href="/providers/cloudinary"><img src="/icons/providers/cloudinary.png" width="36" alt="Cloudinary" /></a><br><sub>Cloudinary</sub></td>
   </tr>
 </table>
