@@ -6,7 +6,7 @@ description: "Let external AI agents delegate file and server work to AeroAgent 
 
 AeroAgent can be orchestrated by external AI agents - Claude Code, Codex, Cursor, Devin, or any tool that can invoke CLI commands. The external agent uses `aeroftp-cli agent` to delegate file operations, server management, and multi-protocol tasks to AeroAgent, which resolves credentials from the encrypted vault without ever exposing them.
 
-This page describes AeroFTP 4.2.7. The body was checked on 26 October 2026 for 4.2.5. The MCP wire catalog is still 78 names at the 4.2.7 tag. The dated field report below remains historical evidence for v3.2.0, not validation of the current release.
+This page describes AeroFTP 4.3.0. The CLI agent has 39 tools and the MCP wire catalog has 78 names at the `v4.3.0` tag. The dated field report below remains historical evidence for v3.2.0, not validation of the current release.
 
 ## Quick Start for External Agents
 
@@ -18,7 +18,7 @@ aeroftp-cli ai-models --json
 aeroftp-cli profiles --json
 
 # One-shot agent command
-aeroftp-cli agent --provider xai --model grok-3-mini \
+aeroftp-cli agent --provider xai --model "<model-id>" \
   -m "List files on the Production server" \
   --auto-approve high --json
 
@@ -41,7 +41,7 @@ aeroftp-cli ai-models --json
     "id": "xai",
     "provider": "xai",
     "name": "xAI",
-    "model": "grok-3",
+    "model": "<model-id>",
     "source": "env",
     "enabled": true
   }
@@ -101,6 +101,10 @@ This mode exposes a remote-focused toolset directly to MCP clients such as Claud
 - async stdio transport, connection pooling, request cancellation, rate limiting, and audit logging
 
 This is the preferred integration path when the external client already speaks MCP and should not have to parse CLI output.
+
+## Reading the Result in a Script
+
+`aeroftp-cli agent -m ... --json` returns `status`, `response` and, since AeroFTP 4.3.0, `tools_refused`. When it is `true` the model has no tool support: the answer is text only and nothing was done on your files or servers, with exit code 0. The `agent/chat` result of `--orchestrate` carries the same field. Without `--model`, the agent uses the default model saved in the app: see [agent](/cli/commands#agent).
 
 ## Auto-Approval Levels
 

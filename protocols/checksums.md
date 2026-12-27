@@ -39,6 +39,7 @@ The server-side checksum query does not download a remote file to hash it. Expli
 | Jottacloud | - |  |
 | Drime | - |  |
 | FileLu | - |  |
+| Dosya (native API) | SHA-256 | Only for files uploaded in one request, up to 50 MiB. A file uploaded in parts has no digest. |
 | 4shared | - |  |
 | OpenDrive | - |  |
 | Google Photos | - |  |

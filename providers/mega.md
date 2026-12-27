@@ -48,6 +48,10 @@ Since v3.2.0, AeroFTP connects directly to MEGA's servers using the native JSON-
 | Session Resume (credential vault) | Yes | No |
 | External dependency | None | Requires MEGAcmd installed |
 
+Since AeroFTP 4.3.0 a refused sign-in says whether the password or the 2FA code is wrong, and the saved session is kept when a request fails.
+
+MEGA allows several files with the same name in one folder. AeroSync and AeroCloud leave them alone and name them among what they left out.
+
 ## MEGAcmd (Legacy)
 
 The MEGAcmd mode uses MEGA's official CLI tool as a bridge. It was the original MEGA backend in AeroFTP and remains available for users who already rely on MEGAcmd for other workflows.

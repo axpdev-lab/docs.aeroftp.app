@@ -122,6 +122,8 @@ aeroftp-cli tree --profile "My Nextcloud" / -d 3
 aeroftp-cli sync --profile "My Nextcloud" ./Documents/ /Documents/ --direction upload --dry-run --json
 ```
 
+Since AeroFTP 4.3.0, on Nextcloud and ownCloud a path that starts from your files (`/Documents`) also opens in the app, without the long address in front.
+
 Paths are relative to the saved WebDAV root. A root already ending in `/remote.php/dav/files/USERNAME/` should not be repeated in each path argument.
 
 ## Common Issues

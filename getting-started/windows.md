@@ -38,7 +38,18 @@ All your data (saved servers, AeroAgent chats, AeroVault, cache, logs) stays ins
 
 > **Command-line tools (since v4.0.8):** the portable ZIP also ships `aeroftp-cli.exe` and `aeroftp-dispatch.exe` next to `AeroFTP.exe`. They are not added to `PATH`: run `.\aeroftp-cli.exe --help` from the extracted folder, or add the folder to your `PATH`. The CLI shares the same portable `data\` folder, so the servers and vault you set up in the GUI are visible from the command line. See the [CLI installation guide](../cli/installation.md) for the full reference.
 
+## Moving from the setup .exe to the MSI
+
+Since AeroFTP 4.3.0 the MSI does not install while the setup (`.exe`) version is present. To change:
+
+1. Unmount AeroFTP drives and close every `aeroftp-cli` command.
+2. Uninstall the setup version from **Settings > Apps > Installed apps**.
+3. Answer **No** when the uninstaller asks whether to delete saved data. In 4.2.9 and earlier **Yes** is selected; since AeroFTP 4.3.0 the question starts on **No**.
+4. Install the MSI. Your servers and settings are still there.
+
 ## Updates and portable data
+
+An update does not start while `aeroftp-cli` is running or an AeroFTP drive is mounted, also a drive that mounts at sign-in. Since AeroFTP 4.3.0 the app says which one stops it before it starts. Coming from 4.2.8 or 4.2.9 on Windows 10, see [Updating from 4.2.8 or 4.2.9](/getting-started/installation#updating-from-4-2-8-or-4-2-9) first.
 
 The in-app updater identifies MSI, NSIS and portable installations and downloads the matching format. After verification, **Install & Restart** upgrades an installed copy or replaces the portable application in place. The portable helper also updates the adjacent CLI tools when they are not in use; an in-use CLI is retained and a warning is logged.
 
@@ -60,5 +71,7 @@ Installed MSI and NSIS copies can start automatically with Windows. Enable **Set
 ## Uninstalling
 
 Open **Settings > Apps > Installed apps**, find AeroFTP, and click **Uninstall**. Alternatively, use the Add/Remove Programs control panel.
+
+The uninstaller of the setup version asks whether to delete the saved data and the AI chat history. Since AeroFTP 4.3.0 **No** is selected for both, so pressing Enter keeps them. A last question covers only the cache and temporary files, which are safe to remove.
 
 > **Next step:** Follow the [Quick Start](quick-start.md) guide to connect to your first server.

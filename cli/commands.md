@@ -1,8 +1,8 @@
 # CLI Commands
 
-Command reference for AeroFTP 4.2.9. The command list below was checked against the 4.2.5 source on 26 October 2026. The coverage line was updated for 4.2.9. SCP, profile import, and the 4.2.7 preset additions stay as published. It shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
+Command reference for AeroFTP 4.3.0. The binary has 99 subcommands: this page covers the ones used most, and [`inventory`](#inventory-generated-command-catalog) prints the whole list of the version you run. The sections on transfers, trash, AeroCloud, checks and the agent were checked against the 4.3.0 source; the others stay as published for 4.2.9. The CLI shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
 
-> **Coverage**: 8 transport protocols (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift), 26 native provider integrations, and 54 presets. The total is 78 connection methods across 64 providers. See [Protocol Overview](/protocols/overview).
+> **Coverage**: 8 transport protocols (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift), 27 native provider integrations, and 65 presets. The total is 89 connection methods across 72 providers. See [Protocol Overview](/protocols/overview).
 
 ## Connection Methods
 
@@ -38,6 +38,7 @@ One table of URL schemes serves the CLI and the desktop app: `aeroftp-cli ls <ur
 | OpenDrive | `opendrive://user@dev.opendrive.com/path` | `AEROFTP_PASSWORD` |
 | kDrive | `kdrive://DRIVE_ID/path` | `KDRIVE_TOKEN` |
 | Drime | `drime:///path` | `DRIME_TOKEN` |
+| Dosya | `dosya:///path` (`?workspace=ws_...` when the key reaches more than one workspace) | `DOSYA_API_KEY` |
 | Immich | `immich://host:2283/path` (`?scheme=http` for a plain-HTTP server) | `IMMICH_API_KEY` |
 | ImageKit | `imagekit://IMAGEKIT_ID/path` | `IMAGEKIT_PRIVATE_KEY` |
 | Uploadcare | `uploadcare://PUBLIC_KEY/path` | `UPLOADCARE_SECRET_KEY` |
@@ -170,7 +171,14 @@ aeroftp-cli put sftp://user@host "./*.json" /data/
 
 # Recursive upload
 aeroftp-cli put sftp://user@host ./dist/ /var/www/dist/ -r
+
+# Recursive upload that resumes the files an earlier run left incomplete
+aeroftp-cli put sftp://user@host ./dist/ /var/www/dist/ -r --partial
 ```
+
+Quote a remote pattern, so that your shell does not expand it. Only the last part of the path is a pattern: `/data/*.csv` works, `/*/report.csv` does not. Since AeroFTP 4.3.0 a file whose name is exactly what you typed comes first, so `get "/data/what?.txt"` downloads `what?.txt` when it exists, and a note says how many other files match. `put` reads its local path the same way.
+
+Since AeroFTP 4.3.0 `put -r --partial` resumes each file on its own, and only from the same version of it. See [`--partial`](#global-flags) for what is checked before an upload continues.
 
 ### pget - Segmented Parallel Download (v3.6.5)
 
@@ -213,6 +221,8 @@ aeroftp-cli find sftp://user@host /var/www/ "*.php"
 aeroftp-cli df sftp://user@host
 aeroftp-cli tree sftp://user@host /var/www/ -d 2
 ```
+
+Since AeroFTP 4.3.0 the JSON of `df` and `about` carries `quota_known`. It is `true` when the total is known, from the server or from a total typed in the profile, and `false` when it is not. The other fields keep their values, so read `quota_known` before you treat a total of 0 as a full or empty account. In text mode an unknown total is shown as not reported.
 
 ### head / tail
 
@@ -272,7 +282,7 @@ aeroftp-cli check --profile "server" /local/ /remote/ --one-way
 aeroftp-cli check --profile "server" /local/ /remote/ --json
 ```
 
-The default comparison uses size. With `--checksum`, plain (non-crypt) paths request local SHA-256 and the provider's remote checksum. A pair is compared by content only when the remote checksum is also SHA-256; otherwise it falls back to size, including unsupported checksums and crypt overlays. The `check` JSON `details` array omits matching entries and has no per-entry `compare_method`. Use `reconcile --checksum --json` for `compare_method` (`checksum` or `size`) on matching and differing pairs. Exit `0` alone does not establish content integrity for pairs compared by size. For an explicit content check on a provider without a comparable server digest, compare `hashsum` results with local hashes per file.
+The default comparison uses size. With `--checksum`, plain (non-crypt) paths request local SHA-256 and the provider's remote checksum. A pair is compared by content only when the remote checksum is also SHA-256; otherwise it falls back to size, including unsupported checksums and crypt overlays. The `check` JSON `details` array omits matching entries and has no per-entry `compare_method`. Use `reconcile --checksum --json` for `compare_method` (`checksum` or `size`) on matching and differing pairs. Since AeroFTP 4.3.0 a `--checksum` run says how many files of the same size have no checksum both sides can compute: a note on stderr, and in the JSON the object `checksum` with `compared` and `unverifiable`. Exit `0` alone does not establish content integrity for pairs compared by size. For an explicit content check on a provider without a comparable server digest, compare `hashsum` results with local hashes per file.
 
 #### Output classes
 
@@ -343,7 +353,7 @@ aeroftp-cli about --profile "server"
 aeroftp-cli about --profile "server" --json
 ```
 
-Shows provider name, type, server software, protocol version, connection parameters, and storage quota (used/free/total) when available. Some object-storage providers do not expose quota via the upstream API, so `about` and `df` may return provider info without quota fields.
+Shows provider name, type, server software, protocol version, connection parameters, and storage quota (used/free/total) when available. Some object-storage providers do not expose quota via the upstream API, so `about` and `df` may return provider info without a total: check `quota_known`.
 
 ### dedupe
 
@@ -361,6 +371,8 @@ aeroftp-cli dedupe --profile "server" /data --dry-run --json
 ```
 
 Groups files by size first (fast pre-filter), then hashes to confirm. Modes: `skip` (report only), `newest`, `oldest`, `largest`, `smallest`, `rename` (rename with numeric suffix), `interactive` (prompt per group, TTY-only), `list` (list without action).
+
+The JSON counts what could not be done in `scan_errors`, `hash_errors` and `action_errors`. When any of them is not zero, `status` is `partial` and the exit code is 4 or higher.
 
 ### cleanup
 
@@ -384,6 +396,35 @@ aeroftp-cli cleanup --profile "b2" /backups/ --force --unfinished-min-age 3d
 ```
 
 JSON output adds `abandoned_uploads`, `abandoned_stale`, `abandoned_min_age_secs` and `abandoned_files`, plus `abandoned_cancelled` and `abandoned_cancel_errors` with `--force`. When B2 refuses to list unfinished uploads, the run reports a partial result (`"status": "partial"` in JSON) and exits with code 4, or the higher code of the error.
+
+### trash
+
+List, restore or permanently delete what is in the server-side trash, on Nextcloud over WebDAV, FileLu and Dosya through its native API. Every other backend exits with code 4: use the trash window of the app where the provider has one.
+
+```bash
+aeroftp-cli trash list --profile "My Dosya"
+
+# Restore or delete one item, by the id shown by `trash list`
+aeroftp-cli trash restore --profile "My Dosya" <id>
+aeroftp-cli trash delete --profile "My Dosya" <id>
+
+# Permanently delete every item: --force is required
+aeroftp-cli trash empty --profile "My Nextcloud" --force
+```
+
+FileLu and Dosya have no call that empties the trash at once, so `trash empty` deletes the items one by one. If one fails it stops and exits with code 5: run `trash list` to see what is left. Purging a trashed Dosya folder also purges what was trashed from inside it earlier. A Dosya restore whose answer is lost exits with code 5 too: look both in the original folder and in the trash.
+
+### checkpoints
+
+```bash
+# Interrupted uploads this computer can still resume
+aeroftp-cli checkpoints list --json
+
+# Drop every record of one endpoint, with the four values as `list` prints them
+aeroftp-cli checkpoints forget --provider <provider> --protocol <protocol> --host <host> --account <account>
+```
+
+Since AeroFTP 4.3.0 each row names the saved profiles that use the endpoint, in the `PROFILE` column and in `profileNames` in the JSON.
 
 ### alias-toggle
 
@@ -492,6 +533,28 @@ Other v4.2.1 corrections:
 - With `--delete`, a one-way sync also removes the destination directories its deletes left empty, deepest first, on every backend. The dry run lists them as `RMDIR (..., if empty after the deletes)`; the JSON result counts the removed ones in `dirs_deleted` and lists every folder kept after a refused removal, with the reason, under `dirs_kept`.
 - `--exclude` (repeatable, joined by the global `--exclude-global` and `--exclude-from`) is read by `sync`, `sync --watch`, `sync-doctor` and `reconcile` with the matcher the desktop app uses, **case-insensitively**. A bare name such as `node_modules` or `.git` matches any folder or file of that name, and an excluded folder takes everything under it with it; a pattern with `/` matches that run of folders anywhere in the tree, and a leading `/` anchors it at the sync root. An invalid pattern, or an `--exclude-from` file that cannot be read, is a usage error (exit 5): before v4.2.1 an invalid pattern was dropped silently. Patterns may now match *more* than before, so review exclude lists written under the old, narrower reading.
 - Ctrl+C stops a `sync` in any phase and ends it with exit 130 and `"status": "interrupted"`; `get -r`, `put -r` and `get` / `put` with a glob do the same. A second Ctrl+C force-exits.
+
+When a two-way sync finds on the server only the beginning of a local file, which is what an upload that broke off leaves, it does not download it over the whole file. Since AeroFTP 4.3.0 the local file is kept and named, also after you edit it, and a `--retries` attempt of the same run uploads it again. In a later run, upload the file again or settle the conflict for the local copy. Downloads with `--inplace` are not covered, because they write on the file itself.
+
+### aerocloud
+
+Read and change the [AeroCloud](/features/aerocloud) setup, and run its cycles, from the command line.
+
+```bash
+aeroftp-cli aerocloud show
+aeroftp-cli aerocloud set --local ~/Cloud --remote /cloud --profile "My NAS" --direction bidirectional --interval 300
+aeroftp-cli aerocloud enable
+aeroftp-cli aerocloud status --json
+aeroftp-cli aerocloud sync --dry-run
+
+# Folder pairs, each with its own profile and direction
+aeroftp-cli aerocloud pair add --name photos --local ~/Photos --remote /photos --profile "My S3" --direction send-only
+aeroftp-cli aerocloud pair list
+aeroftp-cli aerocloud pair sync                 # every pair that is on
+aeroftp-cli aerocloud pair sync --id <pair-id>  # this one, also when it is off
+```
+
+`--direction` takes `bidirectional`, `send-only` or `receive-only`. `--profile` takes the name of a saved profile or its id: use the id when two profiles share a name. `pair sync` exits with code 4 when a pair ended with an error or was left out because it was paused, turned off or moved meanwhile, and names it. A pair added here while the app is open waits for its next interval; one added in the app is synced at once.
 
 ### reconcile
 
@@ -714,7 +777,7 @@ Run AeroAgent from the CLI for natural-language workflows, vault-backed server a
 aeroftp-cli agent -m "List files on the Production server" --json
 
 # Explicit provider/model
-aeroftp-cli agent --provider xai --model grok-3-mini \
+aeroftp-cli agent --provider xai --model "<model-id>" \
   -m "Check disk usage on all saved servers" -y --json
 
 # Native MCP server over stdio
@@ -727,6 +790,12 @@ Current agent integrations:
 - `aeroftp-cli agent --mcp` / `aeroftp-cli mcp`: native Model Context Protocol server for Claude Desktop, Cursor, VS Code, and other MCP clients
 
 The MCP server exposes 78 wire tool names, including compatibility aliases (see [MCP Overview](/mcp/overview)), resource discovery for saved profiles/capabilities/connections, reusable prompts, connection pooling with auto-reset, per-profile request serialization, request cancellation, rate limiting, schema validation, and audit logging.
+
+The model comes from `--model`, otherwise from the default saved for that provider in the app (**Settings > AI**). With neither, the agent asks the provider for its list: it runs the only model there is, or prints the available ids and exits with code 5. Kilo Gateway alone falls back to its own free router, `kilo-auto/free`. For `custom`, `ollama` and `neon` only a model saved for the same server counts.
+
+`neon` reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`. A key from the environment never goes to an address saved in the app, so the token alone stops with exit code 5 and asks for the address. The same holds for `custom` with `CUSTOM_API_KEY`: save the key with its Base URL in the app instead.
+
+When the model does not support tools, the agent warns on stderr and `--json` reports `"tools_refused": true`. That answer is text only and did nothing on your files or servers. The exit code stays 0, so a script has to read the field.
 
 ### mcp (top-level shortcut)
 
@@ -798,6 +867,8 @@ aeroftp-cli profile-auth "Google Drive" --request-json-file ./auth-status.json -
 
 Profile maintenance also includes `profile-set-password`, `profile-duplicate`, `profile-convert-mode`, `profile-duplicate-mode`, `profile-export` and `profile-import`. Use their `--help` for the current flags. Since 4.2.6, `profile-import` takes `--on-existing skip|overwrite|duplicate`. The default is `skip`, which leaves an existing profile alone. `overwrite` replaces it. `duplicate` adds the file's copy beside it. A profile the file points at a different server is not overwritten, so its stored secrets stay put. Use `duplicate`, or delete the profile first.
 
+`profile-duplicate-mode` and `profile-convert-mode` move a profile to another connection mode of the same service, with `--mode api|webdav|s3|ftp|sftp|native|cli`. The modes of FileLu, Filen and Dosya each sign in with their own credential: a duplicate starts without one, and a conversion asks for the new secret, because it deletes the old one. When the profile has an encrypted folder, both carry its secrets to the new profile.
+
 ### profile-add: Proton Drive
 
 Since v4.2.4, a Proton profile can choose AeroFTP's native client or Proton's official CLI:
@@ -866,7 +937,7 @@ aeroftp-cli ai-models            # configured AI providers + models
 aeroftp-cli ai-models --json
 ```
 
-Lists every AI provider configured in the encrypted vault with its associated models. API keys are never printed. Useful for verifying which providers are wired up before invoking `agent --provider <id>`.
+Lists every AI provider configured in the encrypted vault with the model saved for it: empty in the JSON and `-` in the table when none is saved. API keys are never printed. Useful for verifying which providers are wired up before invoking `agent --provider <id>`.
 
 ### agent-bootstrap
 
@@ -893,7 +964,7 @@ aeroftp-cli agent-connect "AWS S3" --json
 
 Replaces the `connect &rarr; about &rarr; df &rarr; ls /` boilerplate sequence agents would otherwise have to issue. Returns a JSON envelope with four blocks: `connect`, `capabilities`, `quota`, `path`. Each block carries one of `ok` / `unsupported` / `unavailable` / `error`.
 
-**Live-connect allowlist**: FTP, FTPS, SFTP, WebDAV, S3, GitHub, GitLab. For protocols outside the allowlist (pCloud, Dropbox, OneDrive, Box, Filen, MEGA, Koofr, kDrive, Jottacloud, Drime, FileLu, Yandex, 4shared, Internxt, Swift, Azure, Google Drive, Zoho WorkDrive, Immich) the `connect` block returns `status: "unsupported"` but `capabilities`, `path`, and `profile` stay actionable, and the CLI exits 0 because the rest of the payload is still useful.
+**Live-connect allowlist**: FTP, FTPS, SFTP, WebDAV, S3, GitHub, GitLab. For protocols outside the allowlist (pCloud, Dropbox, OneDrive, Box, Filen, MEGA, Koofr, kDrive, Jottacloud, Drime, FileLu, Dosya, Yandex, 4shared, Internxt, Swift, Azure, Google Drive, Zoho WorkDrive, Immich) the `connect` block returns `status: "unsupported"` but `capabilities`, `path`, and `profile` stay actionable, and the CLI exits 0 because the rest of the payload is still useful.
 
 Exit codes: `0` ok or unsupported with valid capabilities, `1` connect attempted and failed, `2` profile lookup failed.
 
@@ -924,7 +995,7 @@ aeroftp-cli import rclone /path/to/rclone.conf
 aeroftp-cli import rclone --json
 ```
 
-Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandexdisk`, `zohoworkdrive`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`, `kdrive`. `kdrive` imports with the drive's numeric ID and a static Bearer API token (a token with a refresh token or an expiry is refused) and needs `root_folder_id = 1` in the remote, because without it rclone opens the Private folder; see the [kDrive guide](/providers/kdrive). Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Use the GUI import flow (Settings > Export/Import > Import from rclone) to store credentials in the encrypted vault.
+Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandexdisk`, `zohoworkdrive`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`, `kdrive`, `dosya`. `kdrive` imports with the drive's numeric ID and a static Bearer API token (a token with a refresh token or an expiry is refused) and needs `root_folder_id = 1` in the remote, because without it rclone opens the Private folder; see the [kDrive guide](/providers/kdrive). Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Use the GUI import flow (Settings > Export/Import > Import from rclone) to store credentials in the encrypted vault.
 
 Since v4.2.4, `protondrive` imports a native Proton profile and its complete cached session, without importing the account password. If the session is incomplete, [sign in](#proton-native-sign-in) after importing. See [Proton Drive sessions](/features/rclone#proton-drive-sessions) for export and shared-session limits.
 
@@ -1063,14 +1134,14 @@ aeroftp-cli cat github://token:PAT@owner/repo /README.md
 | `--multi-thread-cutoff <size>` | Minimum file size for a multi-stream download (default `250M`, env `AEROFTP_MULTI_THREAD_CUTOFF`) |
 | `--sftp-readahead <N>` | SFTP read-ahead window (2 to 1024). Default 32 when unset; `AEROFTP_SFTP_READAHEAD=off` (or `0`) restores one read per round trip; a bandwidth cap always uses the serial loop |
 | `--skip-restricted` | Recursive `put`: skip files or folders whose name the destination forbids, upload the rest and report each skip; the run ends `partial` (exit 4). By default the whole batch is refused before anything is uploaded |
-| `--partial` | Resume interrupted transfers when the provider supports partial files or remote offsets |
+| `--partial` | Resume interrupted transfers when the provider supports partial files or remote offsets. An upload continues only when a local record proves that this computer started uploading this version of the file to this destination, and the bytes checked on the server match the local ones: the first 64 KiB and the last 4 MiB of what is there. Otherwise the whole file is sent. A change between those two windows, made by something else after the interruption, is not detected. With `--inplace`, a download starts again from zero |
 | `--bucket <name>` | S3 bucket name |
 | `--region <region>` | S3/Azure region |
 | `--container <name>` | Azure container name |
 | `--include <pattern>` | Include only files matching glob (repeatable) |
 | `--exclude-global <pattern>` | Exclude files matching glob (repeatable) |
 | `--include-from <file>` | Read include patterns from file |
-| `--exclude-from <file>` | Read exclude patterns from file |
+| `--exclude-from <file>` | Read exclude patterns from file. A filter the CLI cannot read (an age or size that does not parse, an invalid pattern, a file that cannot be opened) ends any command with exit 5 before it connects |
 | `--min-size <size>` | Min file size filter (`100k`, `1M`, `1G`) |
 | `--max-size <size>` | Max file size filter |
 | `--min-age <duration>` | Skip files newer than (`7d`, `24h`) |
@@ -1154,7 +1225,7 @@ Respects `NO_COLOR`, `CLICOLOR`, and `CLICOLOR_FORCE` environment variables.
 | 2 | Not found |
 | 3 | Permission denied |
 | 4 | Transfer failed or partial |
-| 5 | Configuration / usage error |
+| 5 | Configuration / usage error, including a global filter that cannot be read, which ends any command before it connects. Also a single file larger than the provider accepts, or a full storage quota: the same upload would fail again |
 | 6 | Authentication failed |
 | 7 | Not supported by protocol |
 | 8 | Timeout or transfer-budget stop, with command-specific outcomes. A SITE reply timeout may follow an applied mutation: verify before retrying. Sync budget stops use `--max-transfer` (JSON `over_budget` counts skipped files; an exact-budget stop can return 8 with no such field, so inspect the configured limits) |

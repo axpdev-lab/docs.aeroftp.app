@@ -28,13 +28,13 @@ The desktop app verifies Sigstore bundles before installing any update:
 5. On success             →  Proceed to installation
 ```
 
-Verification uses the `sigstore` Rust crate (0.14.0 on `main` at `aa0e477`, 5 November 2026) with the production trust root. A bundle that does not verify is `VerificationFailed`: the caller deletes the artifact and the bundle and does not install. The identity is pinned to the exact workflow file and release tag:
+Verification uses the `sigstore` Rust crate (0.16 in AeroFTP 4.3.0) with the production trust root. A bundle that does not verify is `VerificationFailed`: the caller deletes the artifact and the bundle and does not install. The identity is pinned to the exact workflow file and release tag:
 
 ```
 https://github.com/axpdev-lab/aeroftp/.github/workflows/build.yml@refs/tags/v{VERSION}
 ```
 
-`{VERSION}` is the release number, so the tag is `v{VERSION}`, as in `v4.2.9`. The updater appends the GitHub release tag, which already includes that `v`. An artifact signed by a different workflow, a different repository, or a fork will be rejected.
+`{VERSION}` is the release number, so the tag is `v{VERSION}`, as in `v4.3.0`. The updater appends the GitHub release tag, which already includes that `v`. An artifact signed by a different workflow, a different repository, or a fork will be rejected.
 
 ## Linux Privileged Install Hardening
 
@@ -54,7 +54,7 @@ From v4.2.9 on, the `.rpm` also carries an OpenPGP signature made with the proje
 Users can independently verify any release artifact using Cosign:
 
 ```bash
-VERSION=4.2.9
+VERSION=4.3.0
 cosign verify-blob \
   --bundle "AeroFTP_${VERSION}_amd64.deb.sigstore.json" \
   --certificate-identity "https://github.com/axpdev-lab/aeroftp/.github/workflows/build.yml@refs/tags/v${VERSION}" \

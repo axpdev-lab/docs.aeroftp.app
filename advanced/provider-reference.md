@@ -1,8 +1,8 @@
 # Provider Reference
 
-Technical reference for the storage protocols and providers documented on this page, grouped by connection type. This page is a selection, not the catalogue: Blomp, GitLab, native Backblaze B2, Immich and Drime are supported too and have their own pages.
+Technical reference for the storage protocols and providers documented on this page, grouped by connection type. This page is a selection, not the catalogue: Blomp, GitLab, native Backblaze B2, Dosya, Immich and Drime are supported too and have their own pages.
 
-AeroFTP v4.2.9 supports **8 transport protocols**, **26 native provider integrations** and **54 pre-configured presets**, reaching **64 providers** over **78 connection methods**. Add Services shows **87 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.2.9/docs/PROVIDER-INVENTORY.json) at the `v4.2.9` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
+AeroFTP v4.3.0 supports **8 transport protocols**, **27 native provider integrations** and **65 pre-configured presets**, reaching **72 providers** over **89 connection methods**. Add Services shows **98 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.0/docs/PROVIDER-INVENTORY.json) at the `v4.3.0` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
 
 ## Server Protocols
 
@@ -10,10 +10,10 @@ Direct server connections using standard protocols.
 
 | Protocol | Rust Crate | Auth Method | Default Port | TLS |
 |----------|-----------|-------------|-------------|-----|
-| FTP | suppaftp 12.2.1 | Username/Password | 21 | Optional (FTPS) |
-| FTPS | suppaftp 12.2.1 | Username/Password | 21 / 990 | Explicit / Implicit |
-| SFTP | russh 0.66.1 | Password / Key / Agent | 22 | SSH (built-in) |
-| SCP | russh 0.66.1 | Password / Key | 22 | SSH (built-in) |
+| FTP | suppaftp 13.1.0 | Username/Password | 21 | Optional (FTPS) |
+| FTPS | suppaftp 13.1.0 | Username/Password | 21 / 990 | Explicit / Implicit |
+| SFTP | russh 0.67.1 | Password / Key / Agent | 22 | SSH (built-in) |
+| SCP | russh 0.67.1 | Password / Key | 22 | SSH (built-in) |
 | WebDAV | reqwest 0.13 | Username/Password | 443 | HTTPS |
 | S3-Compatible | reqwest 0.13 | Access Key + Secret (HMAC-SHA256) | 443 | HTTPS |
 
@@ -304,14 +304,14 @@ All protocols implement a unified `StorageProvider` trait. Its core operations i
 
 | Crate | Version | Used By |
 |-------|---------|---------|
-| suppaftp | 12.2.1 (pinned fork) | FTP, FTPS |
-| russh | 0.66.1 | SFTP and SCP |
-| ssh2 | 0.9 (vendored OpenSSL) | SFTP upload backend (some embedded servers) |
+| suppaftp | 13.1.0 (pinned fork) | FTP, FTPS |
+| russh | 0.67.1 | SFTP, SCP and the terminal's SSH shell |
+| ssh2 | 0.9 (vendored OpenSSL) | Transport of [AeroRsync](/features/aerorsync) delta sessions |
 | reqwest | 0.13 | All HTTP-based protocols |
 | quick-xml | 0.42 (v4.2.1) | WebDAV, Azure Blob, S3 |
 | tokio-util | 0.7 | Streaming I/O |
 | secrecy | 0.10 | All credential handling |
 
 ::: info FTP dependency
-AeroFTP v4.2.7 uses suppaftp 12.2.1 pinned to a reviewed fork revision in `src-tauri/Cargo.toml`. The FTP control-reply bound and implicit-FTPS protected data connections are retained. For exact dependency revisions, use the release's `Cargo.lock` and manifest.
+AeroFTP v4.3.0 uses suppaftp 13.1.0 pinned to a reviewed fork revision in `src-tauri/Cargo.toml`. The FTP control-reply bound and implicit-FTPS protected data connections are retained. For exact dependency revisions, use the release's `Cargo.lock` and manifest.
 :::

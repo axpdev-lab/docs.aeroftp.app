@@ -112,8 +112,29 @@ The bottom bar displays real-time connection and application state:
 - **Protocol badge**: Shows the active protocol (FTP, SFTP, S3, Google Drive, etc.)
 - **Host information**: Server hostname and port
 - **Remote path**: Current directory path on the remote server
-- **Storage quota**: Used/total storage when supported by the provider (e.g., Google Drive, Dropbox)
+- **Storage quota**: Used/total storage when supported by the provider (e.g., Google Drive, Dropbox). Since AeroFTP 4.3.0 an unknown limit no longer shows a full bar, and a read that fails keeps the last figure. Where the server gives no total, type one in the profile
 - **AI status widget**: Compact indicator showing AeroAgent state -- Ready, Thinking, Running tool, or Error
+
+## Transfer Queue
+
+The queue lists uploads, downloads and copies made by the server, which carry a **SERVER COPY** badge. Since AeroFTP 4.3.0:
+
+- The elapsed time of the running transfers is at the bottom center, as `hh:mm:ss`. It counts from the first transfer of the current group. Clearing the finished rows does not move the start.
+- Each AeroFTP account has its own queue.
+- A queued transfer starts only on the server and login it was queued for. **Retry** is offered only where the transfer can start again.
+- After a restart, a transfer that came from a quick connection does not start by itself: connect to the same server with the same login, then resume it, or start it again from the file panels.
+
+**Copy** and **Paste** are in the right-click menu of every remote server. When the server can copy by itself the data does not pass through this computer; otherwise AeroFTP downloads and uploads it. A copy shows its progress and can be stopped. Paste is disabled where the server cannot take the file, for example on a read-only share.
+
+## Start Folder
+
+A profile can name the folder it opens. Since AeroFTP 4.3.0 a start folder that does not open stops the connection and is named, instead of opening the root. Correct the folder in the profile, or clear it to start from the root.
+
+## Closing AeroFTP
+
+When **Close to tray instead of quitting** is on, the window's close button hides AeroFTP and background work goes on. When it is off, the close button does what **File > Quit AeroFTP** does: since AeroFTP 4.3.0 both ask before they drop a transfer that is running or a connection form with unsaved changes. While the app is locked, quitting with an unsaved form is refused and the lock screen says why.
+
+Closing a connection form with unsaved changes asks first too: save, discard and close, or keep editing.
 
 ## AeroTools Panel
 
@@ -174,6 +195,7 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | `Ctrl+Shift+A` | Ask AeroAgent (from Monaco editor) |
 | `Ctrl+L` | Connect to URL (in the AeroAgent chat it clears the chat instead: starts a new conversation and cancels a running stream) |
 | `Ctrl+F` | Search in AeroAgent chat |
+| `Ctrl+Z`, `Ctrl+Shift+Z`, `Ctrl+Y` | Undo and redo in a text field |
 | `F2` | Rename selected file inline |
 | `F5` | Refresh file listing |
 | `V` | Cycle AeroPlayer visualizer modes (when player is active) |

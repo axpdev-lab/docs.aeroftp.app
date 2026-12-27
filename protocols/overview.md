@@ -1,12 +1,12 @@
 # Protocol Overview
 
-> Verified against AeroFTP v4.2.9, tag `v4.2.9`, inventory [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.2.9/docs/PROVIDER-INVENTORY.json). Provider plan figures are snapshots; confirm current terms with the provider.
+> Verified against AeroFTP v4.3.0, tag `v4.3.0`, inventory [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.0/docs/PROVIDER-INVENTORY.json). Provider plan figures are snapshots; confirm current terms with the provider.
 
-The total is **78 connection methods** across **64 providers**. One company on two protocols counts twice. Add Services shows **87 tiles**: that screen also includes the blank forms and the AeroShare tile. The three lines under the total are not a sum of it.
+The total is **89 connection methods** across **72 providers**. One company on two protocols counts twice. Add Services shows **98 tiles**: that screen also includes the blank forms and the AeroShare tile. The three lines under the total are not a sum of it.
 
 1. **8 transport protocols** - FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift. Native wire-level support, implemented in Rust with full streaming.
-2. **26 native provider integrations** - dedicated OAuth2 / API key / SDK code paths per provider (Backblaze B2, Box, Cloudinary, Drime Cloud, Dropbox, FileLu, Filen, 4shared, GitHub, GitLab, Google Drive, ImageKit, Immich, Internxt, Jottacloud, kDrive, Koofr, MEGA, OneDrive, OpenDrive, pCloud, Proton Drive, Twake Drive, Uploadcare, Yandex Disk, Zoho WorkDrive). Available sharing, server-side copy, chunking and sync capabilities depend on the backend and selected connection mode.
-3. **54 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, Swift services such as Blomp, SourceForge, etc.).
+2. **27 native provider integrations** - dedicated OAuth2 / API key / SDK code paths per provider (Backblaze B2, Box, Cloudinary, Dosya, Drime Cloud, Dropbox, FileLu, Filen, 4shared, GitHub, GitLab, Google Drive, ImageKit, Immich, Internxt, Jottacloud, kDrive, Koofr, MEGA, OneDrive, OpenDrive, pCloud, Proton Drive, Twake Drive, Uploadcare, Yandex Disk, Zoho WorkDrive). Available sharing, server-side copy, chunking and sync capabilities depend on the backend and selected connection mode.
+3. **65 pre-configured presets** - server URL, port, base path, password-generation deep-link auto-filled for compatible services on top of the protocols above. Visible in the Discover catalog (S3-compatible endpoints, WebDAV-compatible servers, Swift services such as Blomp, SourceForge, etc.).
 
 Each transport page opens with a short introduction: what the protocol is, when it was first published, who designed it, and how a transfer works.
 
@@ -58,6 +58,7 @@ Authentication via passwords, API keys, session tokens or personal access tokens
 | [Jottacloud](/providers/jottacloud) | Personal Login Token (auto-refresh 60s pre-expiry) | HTTPS | 5 GB |
 | [Drime Cloud](/providers/drime) | API Token (Bearer) | HTTPS | 20 GB |
 | [FileLu](/providers/filelu) | API Key | HTTPS | 1 GB |
+| [Dosya](/providers/dosya) | API Key | HTTPS | 5 GB |
 | [OpenDrive](/providers/opendrive) | Session Auth (user/pass) | HTTPS | 5 GB |
 
 ### Native Provider Integrations (Developer Platforms)
@@ -92,7 +93,7 @@ Each native provider has a dedicated implementation. Consult its page and runtim
 **OAuth2 PKCE flow:** Google Drive, Dropbox, OneDrive, Box, pCloud, Zoho WorkDrive, Koofr, Yandex Disk, Internxt, Twake Drive.
 **Yandex Disk:** accepts an OAuth access token; the optional browser flow uses the shared PKCE implementation with your configured client ID and secret.
 **OAuth 1.0 (HMAC-SHA1):** 4shared (RFC 5849).
-**Direct auth (API key / token / session):** MEGA, Filen, kDrive, Jottacloud, Drime Cloud, FileLu, OpenDrive.
+**Direct auth (API key / token / session):** MEGA, Filen, kDrive, Jottacloud, Drime Cloud, FileLu, Dosya, OpenDrive.
 **Developer platforms:** GitHub, GitLab, Immich.
 
 **SourceForge** uses an existing FTP/SFTP transport preset rather than a native provider integration.
@@ -108,7 +109,7 @@ Highlights:
 
 ## WebDAV Presets
 
-AeroFTP includes WebDAV presets for hosted and self-hosted services (Nextcloud, Seafile, CloudMe, Jianguoyun, InfiniCLOUD, Murena Workspace and others). A preset fills in the endpoint path and port, so you provide the server name where needed and your credentials. The list with endpoints is on the [WebDAV page](/protocols/webdav#presets), and each service has its own guide under [Integrations](/providers/) (for example [Jianguoyun](/providers/jianguoyun) and [InfiniCLOUD](/providers/infinicloud)).
+AeroFTP includes WebDAV presets for hosted and self-hosted services (Nextcloud, Seafile, CloudMe, Jianguoyun, InfiniCLOUD, Murena Workspace, Dosya, GMX, mail.com and others). A preset fills in the endpoint path and port, so you provide the server name where needed and your credentials. The list with endpoints is on the [WebDAV page](/protocols/webdav#presets), and each service has its own guide under [Integrations](/providers/) (for example [Jianguoyun](/providers/jianguoyun) and [InfiniCLOUD](/providers/infinicloud)).
 
 ## S3-Compatible Presets
 
@@ -131,9 +132,12 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Koofr | Yes | Yes | No | Yes |
 | MEGA | Yes | Yes | Yes | No |
 | kDrive | Yes | Yes | Yes | Yes |
-| Jottacloud | Yes | Yes | Yes | No |
+| Jottacloud | Yes | Yes | Yes | Yes |
 | Internxt | Yes | No | No | No |
-| FileLu | Yes | Yes | Yes | No |
+| FileLu | Yes | Yes | Yes | One by one, with [`trash empty`](/cli/commands#trash) in the CLI |
+| Dosya (native API) | Yes | Yes | Yes | Yes |
+| S3 (buckets with versioning) | Yes | Yes | Yes | Yes |
+| Nextcloud (WebDAV) | Yes | Yes | Yes | Yes |
 | Yandex Disk | Yes | Yes | Yes | Yes |
 | OpenDrive | Yes | Yes | Yes | Yes |
 | All others | No | No | No | No |
@@ -151,8 +155,9 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Koofr | Yes | Yes | Yes |
 | kDrive | Yes | Yes | Yes |
 | Drime Cloud | Yes | Yes | Yes |
-| S3-Compatible | Yes (if bucket versioning enabled) | Yes | Yes |
+| S3-Compatible | Yes (if bucket versioning enabled; not on Altare U3, Filebase, MEGA S4 and Neon, which have no versions) | Yes | Yes |
 | FileLu | Yes | Yes | Yes |
+| Dosya (native API) | Yes | Yes | Yes |
 | All others | No | No | No |
 
 ### Share Links
@@ -171,6 +176,7 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Jottacloud | Yes | No | No |
 | Drime Cloud | Yes | No | No |
 | FileLu | Yes | No | Yes |
+| Dosya (native API) | Yes | Yes | Yes |
 | Yandex Disk | Yes | No | No |
 | OpenDrive | Yes | Yes (expiring) | No |
 | S3-Compatible | Pre-signed URLs | Yes (time-limited) | No |

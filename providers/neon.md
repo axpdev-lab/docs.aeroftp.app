@@ -58,6 +58,7 @@ Every branch has its own endpoint host. When you connect to a different branch, 
 - **Server-side copy**: supported through the S3 API. Copy and rename need credentials with both `storage:read` and `storage:write`
 - **Share links**: presigned URLs, valid for up to 7 days. A link stops working earlier if the credential that signed it is revoked or rotated
 - **AeroSync and AeroCloud**: supported
+- **No file versions**: Neon keeps none, so a delete is permanent, and AeroFTP says so before it deletes
 - **Profiles from other tools**: an S3 profile for `*.aws.neon.tech` is recognized as Neon Object Storage on import
 
 ## Troubleshooting

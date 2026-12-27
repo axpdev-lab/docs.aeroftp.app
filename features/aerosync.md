@@ -68,6 +68,34 @@ Remote sync shows each file's current phase and result, with completion, skipped
 
 Local mirror shows the current path and processed/total file count. While it is running, the dialog keeps that tab mounted. Closing a busy run asks whether to stop it.
 
+## Files changed while a sync runs
+
+A comparison is a photograph of both sides, and a long sync acts on it minutes or hours later. Since AeroFTP 4.3.0 the destination is checked again when a file's turn comes, and once more right before it is replaced or deleted. A file you saved in the meantime is kept: its row ends as failed with the reason, and the next comparison decides about it. The same holds after **Stop** and **Resume**, because the journal records what the comparison saw.
+
+An upload that broke off can leave only the beginning of a file on the server, with a newer date than yours. When the server copy is newer but shorter, and equal to the start of the local file, a two-way sync does not download it over the whole one: the local file is kept and named until you upload it again, or settle the conflict for the local copy.
+
+### Files left out
+
+These are never synced in either direction, and nothing is deleted on the other side because of them:
+
+- symbolic links that the scan does not follow
+- paths that could not be read
+- names the server holds more than once in the same folder, which Google Drive and MEGA allow
+
+The Compare tab and the result list them. When there are many, the first 80 are shown with a button for the rest.
+
+## Resuming uploads
+
+Since AeroFTP 4.3.0 an upload continues where it stopped only when all of this is true:
+
+- a record on this computer says that it started uploading this version of the file to this destination
+- the bytes checked on the server are the ones of the local file: the first 64 KiB and the last 4 MiB of what is already there
+- neither copy changed right before the upload continues
+
+Otherwise the whole file is sent. Records written by earlier versions do not carry this proof, so uploads interrupted before the update start again once. A change in the middle of the remote part, made by another program after the interruption, is not detected.
+
+On servers that take a file in parts, such as S3, the parts already confirmed are kept and only the missing ones are sent. **Settings > Transfers** lists the interrupted uploads with the name of the saved profile.
+
 ## Exclusions and folder removal
 
 Exclude patterns are shared by Compare, Plan, Local mirror, templates and the CLI. A bare directory name such as `node_modules` excludes that directory's subtree; matching is case-insensitive. Invalid patterns are reported. Review old exclude lists if they were written for earlier, narrower matching rules. See [CLI sync](/cli/commands#sync).

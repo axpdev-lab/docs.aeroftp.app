@@ -46,6 +46,12 @@ The exact fields depend on the mode:
 - WebDAV mode: username, password, WebDAV endpoint
 - FTP or FTPS mode: hostname, username, password, and port
 
+Each mode has its own credential. When you convert a saved profile to another mode, AeroFTP asks for the new one.
+
+## Trash
+
+In API mode, deleted files go to the FileLu trash, where you can restore them or delete them for good. FileLu has no call that empties the trash at once: [`trash empty`](/cli/commands#trash) in the CLI deletes the items one by one.
+
 ## Related Documentation
 
 - [S3-Compatible Storage](/protocols/s3)

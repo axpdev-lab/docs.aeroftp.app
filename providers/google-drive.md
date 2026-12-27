@@ -73,6 +73,10 @@ Google Docs, Sheets, Slides, and other Workspace files appear in the file list w
 
 If your Google account has access to Shared Drives (formerly Team Drives), they appear alongside your personal My Drive. Shared Drives have their own storage quota and ownership model -- files belong to the organization, not individual users.
 
+### Files with the Same Name
+
+Google Drive allows several files with the same name in one folder. Since AeroFTP 4.3.0 AeroSync and AeroCloud leave them alone, and name them among what they left out: rename them on Google Drive to sync them.
+
 ## Features
 
 ### Starring Files

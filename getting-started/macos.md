@@ -34,6 +34,10 @@ Every release ships two native builds. Pick the one that matches your Mac:
 
 If you are unsure which Mac you have, open the Apple menu > About This Mac and check the Chip / Processor line.
 
+## Updating from 4.2.8 or 4.2.9
+
+The updater of these two versions most likely cannot verify 4.3.0 on macOS. Download the `.dmg` from GitHub Releases and install it by hand: see [Updating from 4.2.8 or 4.2.9](/getting-started/installation#updating-from-4-2-8-or-4-2-9).
+
 ## Launch on Startup
 
 To start AeroFTP automatically when you log in, enable **Settings > General > Launch on Startup** inside the app. This registers a macOS Launch Agent.

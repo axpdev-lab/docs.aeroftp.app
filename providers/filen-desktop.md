@@ -46,7 +46,7 @@ The Discover preset ships inline setup steps so the credential fields render wit
 
 1. Open Filen Desktop and sign in with your Filen account.
 2. Go to **Settings** > **Network Drive** > **S3**.
-3. Choose an **access key** and **secret key** for the bridge. These are local credentials, separate from your Filen account.
+3. Choose an **access key** and **secret key** for the bridge. These are local credentials, separate from your Filen account. The keys AeroFTP generates for you use only letters and digits, the characters Filen Desktop accepts.
 4. Toggle **Enabled** and pick port **1700** (default) or a custom one.
 5. Region must stay `filen` and bucket must stay `filen`.
 6. Keep Filen Desktop running while you connect from AeroFTP.

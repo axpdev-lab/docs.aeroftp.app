@@ -5,7 +5,7 @@ description: Provider-specific setup guides with endpoints, credentials, ports, 
 
 # Integrations
 
-AeroFTP connects through **78 connection methods** across **64 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 87 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
+AeroFTP connects through **89 connection methods** across **72 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 98 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
 
 For protocol-level technical reference, see [Technical Reference](/protocols/overview).
 

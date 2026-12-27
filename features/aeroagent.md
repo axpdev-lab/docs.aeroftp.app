@@ -4,7 +4,7 @@ description: "An AI assistant for file management, code editing and server opera
 
 # AeroAgent
 
-AeroAgent is AeroFTP's assistant for natural-language file management, code editing and server operations. In AeroFTP 4.2.7 it supports built-in provider presets, local models and custom endpoints. GUI AeroAgent, the CLI agent and the native MCP server share backend components but expose different tool catalogs and runtime capabilities. Query [`aeroftp-cli inventory --json`](/cli/commands#inventory-generated-command-catalog) for CLI/MCP inventory and use the GUI's tool settings for desktop tools.
+AeroAgent is AeroFTP's assistant for natural-language file management, code editing and server operations. In AeroFTP 4.3.0 it supports built-in provider presets, local models and custom endpoints. GUI AeroAgent, the CLI agent and the native MCP server share backend components but expose different tool catalogs and runtime capabilities. Query [`aeroftp-cli inventory --json`](/cli/commands#inventory-generated-command-catalog) for CLI/MCP inventory and use the GUI's tool settings for desktop tools.
 
 ## Welcome Screen
 
@@ -98,7 +98,7 @@ The settings panel includes seven tabs:
 
 ## AI Providers
 
-Configure providers in **Settings > AI > Providers**, or use the Provider Marketplace. Presets include OpenAI, Amazon Bedrock, Anthropic, Gemini, xAI, OpenRouter, Ollama, Mistral, Groq, Perplexity, Cohere, Together AI, AI21, Cerebras, SambaNova, Fireworks, Kimi, Alibaba Model Studio, DeepSeek, NVIDIA NIM, Z.AI, Yi, Hyperbolic, Novita, Kilo Gateway and custom compatible endpoints.
+Configure providers in **Settings > AI > Providers**, or use the Provider Marketplace. Presets include OpenAI, Amazon Bedrock, Anthropic, Gemini, xAI, OpenRouter, Ollama, Mistral, Groq, Perplexity, Cohere, Together AI, AI21, Cerebras, SambaNova, Fireworks, Kimi, Alibaba Model Studio, DeepSeek, NVIDIA NIM, Z.AI, Neon AI Gateway, Hyperbolic, Novita, Kilo Gateway and custom compatible endpoints.
 
 Streaming, tool calling, images and reasoning depend on the selected model and API, not just the provider name. Model lists and pricing can change independently of an AeroFTP release; use discovery and the model settings instead of assuming an older model example represents the provider's current features. Reasoning continuations preserve provider-native state where supported, with provider/model/endpoint scope checks.
 
@@ -109,11 +109,12 @@ For local AI models, AeroAgent includes Ollama-specific features:
 - **Model auto-detection** via `GET /api/tags` with a "Detect" button in AI Settings
 - **Pull model from UI** with NDJSON streaming progress bar
 - **GPU monitoring** via `ollama_list_running` showing VRAM usage
+- **Tools** with the models that support them, since AeroFTP 4.3.0. See [Ollama](/advanced/ai-providers#ollama) for the context window and the waiting time
 - **8 model family profiles** with `detectOllamaModelFamily()` for optimized prompting
 
 ## Tool Reference
 
-The GUI tool registry includes local and remote file tools, coding workflows and semantic GUI control. Additional plugin, macro and connected MCP tools appear only when configured and available. Progressive tool loading starts with a small core and loads relevant definitions through search; discovering a tool does not approve it.
+The GUI tool registry has 86 tools: 30 safe, 43 medium and 13 high. It includes local and remote file tools, coding workflows and semantic GUI control. Additional plugin, macro and connected MCP tools appear only when configured and available. Progressive tool loading starts with a small core and loads relevant definitions through search; discovering a tool does not approve it.
 
 | Area | Desktop tools and behavior |
 | --- | --- |
@@ -181,6 +182,10 @@ AeroAgent supports multi-step workflows with mode-specific step limits: 10 by de
 An `executedToolSignaturesRef` deduplication mechanism prevents models (particularly Llama and other open-source models) from repeating identical tool calls within a multi-step execution run.
 
 ### Error Recovery
+
+Since AeroFTP 4.3.0 a tool call that failed is repeated automatically only when the tool changes nothing. For every other tool the model is told that the call may have run already, so that it checks before it tries again. A tool call that arrives incomplete does not run, and a plan stops after a step that failed in part.
+
+**Stop** names the tools that were still running, because one of them may still finish. A lock or a change of account ends the running turn, its approvals and its context.
 
 8 strategies with automatic analysis: not-found suggests `rag_search`, permission-denied suggests listing parent, rate limits (429/503) retry with exponential backoff, timeouts suggest smaller scope, connection loss prompts reconnection, and large files suggest chunked approaches.
 

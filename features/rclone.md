@@ -90,6 +90,7 @@ Before v4.2.1, keys rclone writes in plain text (S3, Azure Blob, Swift and B2 ke
 | `cloudinary` | Cloudinary | Cloud name + API key + secret (as written) | Remotes on a regional `upload_prefix` are skipped with the reason |
 | `imagekit` | ImageKit | URL endpoint + public key + private key (as written) | Export needs the public key, which a profile created in AeroFTP does not hold |
 | `kdrive` | kDrive | API token + Drive ID (vault stored) | Static Bearer token only; the remote must set `root_folder_id = 1`, because without it rclone opens the Private folder and the import refuses it; also exported by AeroFTP, with `root_folder_id = 1` |
+| `dosya` | Dosya (native API) | API key (vault stored) | Workspace kept; also exported by AeroFTP since 4.3.0 |
 
 The table covers server protocols and native cloud backends, including Proton Drive's session bridge. The CLI import (`aeroftp-cli import rclone`) reads the same list; `kdrive` there needs the drive's API token and `root_folder_id = 1` in the remote, because without it rclone opens the Private folder.
 

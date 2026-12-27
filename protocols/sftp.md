@@ -2,7 +2,7 @@
 
 > SFTP is a file protocol that runs as a subsystem inside one SSH connection. It is not FTP, and it is not the legacy [SCP](/protocols/scp) protocol. The IETF Secure Shell working group drafted it from 2001. The version almost every client implements is version 3, and it was never published as an RFC. The protocol grew out of Tatu Ylönen's SSH (1995) and the later secsh drafts. OpenSSH made version 3 the common dialect.
 >
-> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP 4.2.9 uses `russh` 0.66.1 and `russh-sftp` 4.0.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
+> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP 4.3.0 uses `russh` 0.67.1 and `russh-sftp` 4.0.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
 
 SFTP is the recommended protocol for a Linux server, a Unix host, or a NAS that runs an SSH daemon. Commands and data share one encrypted connection, so there is no second port to open in the firewall.
 
@@ -84,6 +84,8 @@ This is critical for NAS devices that use symlinks extensively:
 
 Without symlink resolution, directories would appear as files and could not be browsed. AeroFTP handles this transparently.
 
+Since AeroFTP 4.3.0 a link to a file shows the size and the date of the file it points to, so the first sync after the update may transfer such files once more. AeroCloud does not follow links to folders on the server.
+
 ## File Permissions
 
 AeroFTP displays full Unix file permissions in the **PERMS** column of the file list:
@@ -92,7 +94,7 @@ AeroFTP displays full Unix file permissions in the **PERMS** column of the file 
 - The PERMS column is sortable and responsive -- it hides on narrow viewports to save space.
 - Permission values are read directly from the SFTP server's file attributes.
 
-> **Note**: AeroFTP displays permissions but does not currently provide a GUI to change them. Use the AeroAgent `shell_execute` tool or an SSH terminal for `chmod` operations.
+> **Note**: AeroFTP displays permissions but does not currently provide a GUI to change them. Use the AeroAgent `shell_execute` tool or the [SSH shell](/features/terminal#open-the-ssh-shell-of-a-server) of the server, one click away on the **SSH** button, for `chmod` operations.
 
 ## Large File Transfers
 
@@ -100,7 +102,7 @@ SFTP transfers are fully streaming -- files are read and written in chunks witho
 
 - **Downloads**: Data is streamed from the server and written to disk in chunks.
 - **Uploads**: Data is read from disk and streamed to the server.
-- **Resume**: If a transfer is interrupted, AeroFTP can resume from the last byte by seeking to the appropriate offset in the remote file.
+- **Resume**: If a transfer is interrupted, AeroFTP can continue where it stopped. An upload continues only when the part on the server is provably the beginning of the same file: see [Resuming uploads](/features/aerosync#resuming-uploads).
 
 ## CLI Usage
 

@@ -36,6 +36,13 @@ Saved server operations resolve their secrets inside the Rust backend from the e
 
 The CLI's automatic approval tiers and MCP's safe/medium/destructive policy are separate from the desktop Safe/Normal/Expert/Extreme modes. Use the documentation for the actual entry point instead of treating their names as interchangeable.
 
+Since AeroFTP 4.3.0:
+
+- AeroAgent is bound to the AeroFTP account in use. Its tools, approvals, context and running turn end with a lock or a change of account.
+- Passwords, tokens and keys are removed from what the model receives, also from the error of a failed connection and from temporary download links.
+- An API key is sent only to the address it was saved with.
+- A locked encrypted folder refuses writes from AeroAgent, as it does from the panels.
+
 ## Additional controls and boundaries
 
 The implementation includes tool allowlists, path checks, content and output bounds, shell restrictions, duplicate-call protection, cancellation and error limits. Those controls apply to the paths that implement them; they do not turn a shell command or third-party plugin into a general operating-system sandbox.

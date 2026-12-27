@@ -66,6 +66,7 @@ Now you have all the necessary parameters to configure the connection in AeroFTP
 - **S3-compatible**: Full S3 API support for standard object operations.
 - **High Performance**: Optimized for massive transfers with zero-knowledge encryption.
 - **Server-side copy**: Move and copy files without downloading.
+- **No file versions**: MEGA S4 keeps none, so a delete is permanent, and AeroFTP says so before it deletes.
 
 ## Related Documentation
 
