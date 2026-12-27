@@ -55,7 +55,7 @@ For Ollama, the **Detect** button queries `GET /api/tags` to list locally instal
 
 1. the limit you set on the model
 2. the general value, if you changed it
-3. for Claude and Gemini reached directly at Anthropic and Google, the maximum of the model when AeroFTP knows it, up to 32,000 tokens (65,536 on Gemini 2.5)
+3. for Claude and Gemini reached directly at Anthropic and Google, the maximum of the model when AeroFTP knows it, up to 32,000 tokens
 4. the general default
 
 No reply goes past the maximum of the model, when AeroFTP knows it.

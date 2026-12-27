@@ -94,7 +94,7 @@ Since AeroFTP 4.3.0 an upload continues where it stopped only when all of this i
 
 Otherwise the whole file is sent. Records written by earlier versions do not carry this proof, so uploads interrupted before the update start again once. A change in the middle of the remote part, made by another program after the interruption, is not detected.
 
-On servers that take a file in parts, such as S3, the parts already confirmed are kept and only the missing ones are sent. **Settings > Transfers** lists the interrupted uploads with the name of the saved profile.
+On servers that take a file in parts, such as S3, the parts already confirmed are kept and only the missing ones are sent. **Settings > Transfers** lists the interrupted transfers in parts, with the name of the saved profile for S3 destinations.
 
 ## Exclusions and folder removal
 

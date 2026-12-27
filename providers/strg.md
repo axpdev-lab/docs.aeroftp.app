@@ -48,7 +48,7 @@ The STRG preset ships in AeroFTP 4.3.0. On earlier versions, use the generic **S
 ## Features
 
 - **File operations**: upload, download, rename, move, copy and delete
-- **Trash**: STRG keeps earlier versions of every object, always. A deleted file can be restored from **Tools > Trash** in AeroFTP
+- **Trash**: STRG keeps earlier versions of every object, always. A deleted file can be restored with the **View Trash** button of the remote panel
 - **Share links**: presigned URLs, valid for a limited time
 - **AeroSync**: supported
 

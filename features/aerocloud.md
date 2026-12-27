@@ -34,7 +34,7 @@ AeroCloud supports the sync surface exposed by the desktop wizard. The maturity 
 | Internxt | OAuth 2.0 PKCE | Beta | End-to-end encryption adds sync overhead. |
 | FileLu | API key / saved profile | Beta | Region latency can vary; sync uses hash comparison. |
 
-The wizard also offers Backblaze B2 (native API), ImageKit, Uploadcare and Cloudinary. Google Drive, Jottacloud and 4shared are wired in the sync backend but stay out of the wizard until a saved profile passes the live connect check the wizard list is built from (`AEROCLOUD_OFFERED` in `src/components/AeroCloudProtocols.tsx`); Proton Drive and Twake Drive have not been through that check yet. OpenStack Swift, SCP and the native Dosya provider are not offered. For Dosya, use its S3 or WebDAV profile.
+The wizard also offers Backblaze B2 (native API), ImageKit, Uploadcare and Cloudinary. Google Drive, Jottacloud and 4shared are wired in the sync backend but stay out of the wizard until a saved profile passes the live connect check the wizard list is built from (`AEROCLOUD_OFFERED` in `src/components/AeroCloudProtocols.tsx`); Proton Drive and Twake Drive have not been through that check yet. OpenStack Swift, SCP and the native Dosya provider are not offered. For Dosya, use its S3 or WebDAV profile. Its SFTP profile is offered too, for files up to 352 MiB.
 
 ### How To Read The Matrix
 

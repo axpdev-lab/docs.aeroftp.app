@@ -24,7 +24,7 @@ A server that offers file transfer only, without a shell, refuses the session. D
 
 ## Commands Sent to the Terminal
 
-**Run** on a code block, and opening a local script from the file panel, send one command to the terminal. If you have already typed something on the line, nothing is sent and a message says so: at the prompt, press `Ctrl+C` to clear the line and try again. If a program is running, wait for it to end first.
+**Run in Terminal** on a code block, and opening a local script from the file panel, send one command to the terminal. If you have already typed something on the line, nothing is sent and a message says so: at the prompt, press `Ctrl+C` to clear the line and try again. If a program is running, wait for it to end first.
 
 ## Theme Auto-Sync
 

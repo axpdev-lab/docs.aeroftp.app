@@ -222,7 +222,7 @@ aeroftp-cli df sftp://user@host
 aeroftp-cli tree sftp://user@host /var/www/ -d 2
 ```
 
-Since AeroFTP 4.3.0 the JSON of `df` and `about` carries `quota_known`. It is `true` when the total is known, from the server or from a total typed in the profile, and `false` when it is not. The other fields keep their values, so read `quota_known` before you treat a total of 0 as a full or empty account. In text mode an unknown total is shown as not reported.
+Since AeroFTP 4.3.0 the JSON of `df` carries `quota_known`: `true` when the total is known, from the server or from a total typed in the profile, `false` when it is not. The other fields keep their values, so read `quota_known` before you treat a total of 0 as a full or empty account. `about` has the field too, with two differences: it counts only the total of the server, and leaves out all the quota fields when the provider gives no storage figures.
 
 ### head / tail
 
@@ -353,7 +353,7 @@ aeroftp-cli about --profile "server"
 aeroftp-cli about --profile "server" --json
 ```
 
-Shows provider name, type, server software, protocol version, connection parameters, and storage quota (used/free/total) when available. Some object-storage providers do not expose quota via the upstream API, so `about` and `df` may return provider info without a total: check `quota_known`.
+Shows provider name, type, server software, protocol version, connection parameters, and storage quota (used/free/total) when available. Some object-storage providers do not expose quota via the upstream API, so `about` may return provider info without quota fields, or with `quota_known` set to `false`.
 
 ### dedupe
 
@@ -424,7 +424,7 @@ aeroftp-cli checkpoints list --json
 aeroftp-cli checkpoints forget --provider <provider> --protocol <protocol> --host <host> --account <account>
 ```
 
-Since AeroFTP 4.3.0 each row names the saved profiles that use the endpoint, in the `PROFILE` column and in `profileNames` in the JSON.
+Since AeroFTP 4.3.0 the rows of S3 destinations, which are stored as hashes, name the saved profiles that use them, in the `PROFILE` column and in `profileNames` in the JSON. For the other rows the column is empty and `profileNames` is empty or `null`.
 
 ### alias-toggle
 
@@ -554,7 +554,7 @@ aeroftp-cli aerocloud pair sync                 # every pair that is on
 aeroftp-cli aerocloud pair sync --id <pair-id>  # this one, also when it is off
 ```
 
-`--direction` takes `bidirectional`, `send-only` or `receive-only`. `--profile` takes the name of a saved profile or its id: use the id when two profiles share a name. `pair sync` exits with code 4 when a pair ended with an error or was left out because it was paused, turned off or moved meanwhile, and names it. A pair added here while the app is open waits for its next interval; one added in the app is synced at once.
+`--direction` takes `bidirectional`, `send-only` or `receive-only`. `--profile` takes the name of a saved profile or its id: use the id when two profiles share a name. `pair sync` exits with code 4 when a pair ended with an error, or was left out because it was paused or moved meanwhile, and names it. A pair turned off or removed while it waited its turn is named too, but does not change the exit code. A pair added here while the app is open waits for its next interval; one added in the app is synced at once.
 
 ### reconcile
 
@@ -964,7 +964,7 @@ aeroftp-cli agent-connect "AWS S3" --json
 
 Replaces the `connect &rarr; about &rarr; df &rarr; ls /` boilerplate sequence agents would otherwise have to issue. Returns a JSON envelope with four blocks: `connect`, `capabilities`, `quota`, `path`. Each block carries one of `ok` / `unsupported` / `unavailable` / `error`.
 
-**Live-connect allowlist**: FTP, FTPS, SFTP, WebDAV, S3, GitHub, GitLab. For protocols outside the allowlist (pCloud, Dropbox, OneDrive, Box, Filen, MEGA, Koofr, kDrive, Jottacloud, Drime, FileLu, Dosya, Yandex, 4shared, Internxt, Swift, Azure, Google Drive, Zoho WorkDrive, Immich) the `connect` block returns `status: "unsupported"` but `capabilities`, `path`, and `profile` stay actionable, and the CLI exits 0 because the rest of the payload is still useful.
+**Live-connect allowlist**: FTP, FTPS, SFTP, SCP, WebDAV, S3, GitHub, GitLab. For protocols outside the allowlist (pCloud, Dropbox, OneDrive, Box, Filen, MEGA, Koofr, kDrive, Jottacloud, Drime, FileLu, Dosya, Yandex, 4shared, Internxt, Swift, Azure, Google Drive, Zoho WorkDrive, Immich) the `connect` block returns `status: "unsupported"` but `capabilities`, `path`, and `profile` stay actionable, and the CLI exits 0 because the rest of the payload is still useful.
 
 Exit codes: `0` ok or unsupported with valid capabilities, `1` connect attempted and failed, `2` profile lookup failed.
 

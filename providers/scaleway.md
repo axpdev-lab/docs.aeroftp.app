@@ -49,7 +49,7 @@ The Scaleway Object Storage preset ships in AeroFTP 4.3.0. On earlier versions, 
 ## Features
 
 - **File operations**: upload, download, rename, move, copy and delete
-- **Trash**: on a bucket with versioning enabled, deleted files can be restored from **Tools > Trash**. Without versioning a delete is permanent, and AeroFTP says so before it deletes
+- **Trash**: on a bucket with versioning enabled, deleted files can be restored with the **View Trash** button of the remote panel. Without versioning a delete is permanent
 - **Large files**: Scaleway accepts at most 1,000 parts per upload. AeroFTP sizes the parts to stay within that limit
 - **Share links**: presigned URLs, valid for a limited time
 - **AeroSync**: supported

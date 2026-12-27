@@ -183,11 +183,11 @@ An `executedToolSignaturesRef` deduplication mechanism prevents models (particul
 
 ### Error Recovery
 
-Since AeroFTP 4.3.0 a tool call that failed is repeated automatically only when the tool changes nothing. For every other tool the model is told that the call may have run already, so that it checks before it tries again. A tool call that arrives incomplete does not run, and a plan stops after a step that failed in part.
+Since AeroFTP 4.3.0 a tool call that ends with a rate limit, a timeout or a 502 or 503 answer is repeated automatically only when the tool changes nothing. For every other tool the model is told that the call may have run already, so that it checks before it tries again. A tool call that arrives incomplete does not run, and a plan stops after a step that failed in part.
 
 **Stop** names the tools that were still running, because one of them may still finish. A lock or a change of account ends the running turn, its approvals and its context.
 
-8 strategies with automatic analysis: not-found suggests `rag_search`, permission-denied suggests listing parent, rate limits (429/503) retry with exponential backoff, timeouts suggest smaller scope, connection loss prompts reconnection, and large files suggest chunked approaches.
+8 strategies with automatic analysis: not-found suggests `rag_search`, permission-denied suggests listing parent, rate limits and timeouts retry with exponential backoff when the tool changes nothing, connection loss prompts reconnection, and large files suggest chunked approaches.
 
 ## Context Intelligence
 

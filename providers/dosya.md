@@ -41,12 +41,12 @@ Start with the **native API**: it is the only one with the trash, file versions,
 
 1. Open AeroFTP and select **Dosya** from the cloud providers.
 1. Paste the **API Key**.
-1. Fill in **Workspace ID** (`ws_...`) only if the key reaches more than one workspace. If it is needed and missing, AeroFTP lists the workspaces to choose from.
+1. Fill in **Workspace ID (optional)** (`ws_...`) only if the key reaches more than one workspace. If it is needed and missing, AeroFTP lists the workspaces to choose from.
 1. Connect and save the profile.
 
 A key anchored to a folder does not work here. Use it over WebDAV or S3.
 
-Deleted files go to the Dosya trash. Open **Tools > Trash** to restore them, delete them for good or empty the trash. Deleting a folder from the trash for good also deletes the files that were trashed from inside it earlier.
+Deleted files go to the Dosya trash. Use the **View Trash** button of the remote panel to restore them, delete them for good or empty the trash. Deleting a folder from the trash for good also deletes the files that were trashed from inside it earlier.
 
 Dosya does not store empty files, so an empty file is refused.
 
@@ -75,7 +75,7 @@ Buckets are workspaces, so they cannot be created or deleted over S3. Renaming a
 1. In Dosya, enable WebDAV on the API key.
 1. Select **Dosya (WebDAV)** from the WebDAV providers.
 1. Put your workspace in the **WebDAV URL**: `https://api.dosya.dev/webdav/<workspace>/All/`.
-1. Enter your account **email** and paste the **API key**, not the account password.
+1. Enter your account **Email** and paste the **API key**, not the account password.
 1. Connect and save the profile.
 
 Only `All` can be written to. The other folders of the workspace (Documents, Videos, Images, Shared, Deleted) are read-only views and refuse uploads.
@@ -84,7 +84,7 @@ Only `All` can be written to. The other folders of the workspace (Documents, Vid
 
 1. In Dosya, allow SFTP on the API key. The key needs the **Read-only** or **Full** scope, no anchor folder and no IP allowlist.
 1. Select **Dosya (SFTP)** from the SFTP presets.
-1. Enter your account **email**, with the same capital letters as in Dosya, and paste the **API key**.
+1. Enter your **Account email**, with the same capital letters as in Dosya, and paste the key in **API Key**.
 1. On the first connection, compare the fingerprint with the one below, then accept it.
 1. Save the profile.
 

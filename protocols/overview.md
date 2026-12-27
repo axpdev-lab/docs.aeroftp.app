@@ -155,7 +155,7 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Koofr | Yes | Yes | Yes |
 | kDrive | Yes | Yes | Yes |
 | Drime Cloud | Yes | Yes | Yes |
-| S3-Compatible | Yes (if bucket versioning enabled; not on Altare U3, Filebase, MEGA S4 and Neon, which have no versions) | Yes | Yes |
+| S3-Compatible | Yes (if bucket versioning enabled; not on Fastly Object Storage, Filebase, MEGA S4 and Neon; Altare U3 has no versions either) | Yes | Yes |
 | FileLu | Yes | Yes | Yes |
 | Dosya (native API) | Yes | Yes | Yes |
 | All others | No | No | No |

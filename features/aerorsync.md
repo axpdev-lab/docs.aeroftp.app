@@ -8,7 +8,7 @@ description: "AeroFTP's own implementation of the rsync protocol in Rust: delta 
 
 > **Status**: Production since v3.6.1, the first cross-OS file manager to speak native rsync protocol 31 in pure Rust. No `rsync.exe` bundle. No WSL requirement. Verified byte-identical against a stock `rsync --server` in CI.
 
-Since AeroFTP 4.3.0 it is up to twice as fast when only the changed parts of a file travel, checks the size of every file it rebuilds, and falls back to ordinary SFTP when a delta session cannot be used.
+Since AeroFTP 4.3.0 it is up to twice as fast when only the changed parts of a file travel: with 10% of a 50 MiB file changed, over loopback, the median upload went from 724 to 375 ms and the median download from 470 to 248 ms. With 20 ms of latency the same download gained less, from 1026 to 946 ms. It also checks the size of every file it rebuilds, and falls back to ordinary SFTP when a delta session cannot be used.
 
 AeroRsync **does not replace rsync**. It *talks to* rsync: on the far end there is still a standard `rsync --server`. What it removes is the dependency on the rsync binary **on your machine**.
 

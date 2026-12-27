@@ -48,7 +48,7 @@ The Altare U3 preset ships in AeroFTP 4.3.0. Version 4.2.9 connects with the gen
 
 - **File operations**: upload, download, rename, move, copy and delete
 - **Copy and rename**: Altare has no server-side copy, so AeroFTP downloads and uploads the file again. Large files take the time of a full transfer
-- **Deletes are permanent**: Altare U3 has no object versioning, so there is no trash to restore from. AeroFTP says so before it deletes
+- **Deletes are permanent**: Altare U3 has no object versioning, so there is no trash to restore from
 - **Share links**: presigned URLs, valid for up to 7 days
 - **AeroSync**: supported
 

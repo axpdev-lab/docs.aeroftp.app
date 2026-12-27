@@ -117,14 +117,14 @@ The bottom bar displays real-time connection and application state:
 
 ## Transfer Queue
 
-The queue lists uploads, downloads and copies made by the server, which carry a **SERVER COPY** badge. Since AeroFTP 4.3.0:
+The queue lists uploads and downloads. Since AeroFTP 4.3.0:
 
 - The elapsed time of the running transfers is at the bottom center, as `hh:mm:ss`. It counts from the first transfer of the current group. Clearing the finished rows does not move the start.
 - Each AeroFTP account has its own queue.
 - A queued transfer starts only on the server and login it was queued for. **Retry** is offered only where the transfer can start again.
 - After a restart, a transfer that came from a quick connection does not start by itself: connect to the same server with the same login, then resume it, or start it again from the file panels.
 
-**Copy** and **Paste** are in the right-click menu of every remote server. When the server can copy by itself the data does not pass through this computer; otherwise AeroFTP downloads and uploads it. A copy shows its progress and can be stopped. Paste is disabled where the server cannot take the file, for example on a read-only share.
+**Copy** and **Paste** are in the right-click menu of every remote server. When the server can copy by itself the data does not pass through this computer; otherwise AeroFTP downloads and uploads it. A copy made by the server shows its progress in the transfer card, with a **SERVER COPY** badge, and can be stopped. Paste is disabled where the server cannot take the file, for example on a read-only share.
 
 ## Start Folder
 
@@ -195,7 +195,7 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | `Ctrl+Shift+A` | Ask AeroAgent (from Monaco editor) |
 | `Ctrl+L` | Connect to URL (in the AeroAgent chat it clears the chat instead: starts a new conversation and cancels a running stream) |
 | `Ctrl+F` | Search in AeroAgent chat |
-| `Ctrl+Z`, `Ctrl+Shift+Z`, `Ctrl+Y` | Undo and redo in a text field |
+| `Ctrl+Z`, `Ctrl+Shift+Z`, `Ctrl+Y` | Undo and redo in a text field (`Cmd+Z` and `Cmd+Shift+Z` on macOS) |
 | `F2` | Rename selected file inline |
 | `F5` | Refresh file listing |
 | `V` | Cycle AeroPlayer visualizer modes (when player is active) |
