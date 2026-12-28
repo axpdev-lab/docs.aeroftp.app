@@ -50,7 +50,7 @@ Direct server connections using standard protocols.
 | Feature | Details |
 |---------|---------|
 | API | RFC 4918 |
-| XML parser | quick-xml 0.42 (event-based) |
+| XML parser | quick-xml 0.43 (event-based) |
 | Upload | Streaming `PUT` |
 | Presets | Nextcloud, Seafile, CloudMe, Mail.ru Cloud (v4.2.1), custom |
 | Special | Root boundary enforcement (`initial_path`) |
@@ -261,7 +261,7 @@ Cloud storage services using API keys, bearer tokens, or session-based authentic
 | Feature | Details |
 |---------|---------|
 | Auth | Shared Access Signature (SAS) or Connection String |
-| XML parser | quick-xml 0.42 (event-based) |
+| XML parser | quick-xml 0.43 (event-based) |
 | Upload | Block blobs (PUT) |
 | Pagination | `NextMarker` loop |
 | Special | Container-level access |
@@ -308,7 +308,7 @@ All protocols implement a unified `StorageProvider` trait. Its core operations i
 | russh | 0.67.1 | SFTP, SCP and the terminal's SSH shell |
 | ssh2 | 0.9 (vendored OpenSSL) | Transport of [AeroRsync](/features/aerorsync) delta sessions |
 | reqwest | 0.13 | All HTTP-based protocols |
-| quick-xml | 0.42 (v4.2.1) | WebDAV, Azure Blob, S3 |
+| quick-xml | 0.43 | WebDAV, Azure Blob, S3 |
 | tokio-util | 0.7 | Streaming I/O |
 | secrecy | 0.10 | All credential handling |
 
