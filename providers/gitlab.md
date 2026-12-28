@@ -24,7 +24,7 @@ AeroFTP authenticates via the `PRIVATE-TOKEN` header (not Bearer), following Git
 ## Features
 
 - **Browse repositories as filesystem**: Navigate projects and files like a directory tree.
-- **File operations**: Upload, download, rename, move, and delete files (each operation creates a commit).
+- **File operations**: Upload, download, rename, move, and delete files (each operation creates a commit, with the message you type).
 - **Self-hosted support**: Connect to any GitLab instance by changing the API URL.
 - **Branch awareness**: Browse and operate on any branch in the repository.
 - **Pagination**: Handles large repositories using GitLab's `x-next-page` header pagination.

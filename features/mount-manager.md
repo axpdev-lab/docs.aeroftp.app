@@ -29,7 +29,7 @@ Each row in AeroMount represents a complete mount configuration that survives ac
 | **Remote base path** | Subtree of the remote that becomes the root of the mount. `/` mounts the entire account. |
 | **Local mountpoint** | Local directory (Linux / macOS) or a drive letter (Windows). The default is `~/aeroftp-mounts/<slug>`. |
 | **Metadata cache (seconds)** | Directory-listing cache TTL. Default `30`; raise it for higher latency providers, lower it for collaborative folders that change often. |
-| **Mount read-only** | Mount the share as read-only at the FUSE level. |
+| **Mount read-only** | Mount the share as read-only. On Windows it takes effect since AeroFTP 4.3.0; earlier versions still accepted changes there. |
 | **Allow other system users** | Linux only -> add `allow_other` so other system users can read the mount. |
 | **Mount automatically on startup** | When enabled, the mount is attached on system login (see [Phase B](#phase-b-autostart)). |
 
@@ -53,12 +53,16 @@ The toggle round-trips both ways. Switching from sidecar to vault re-encrypts th
 When **Auto-start** is enabled on a mount, AeroFTP installs the right OS-level hook so the mount is attached on every system login:
 
 - **Linux** -> a `systemd --user` unit named after the mount, enabled with `systemctl --user enable --now aeroftp-mount-<id>.service`. The unit runs `aeroftp-cli mount --profile <name>` with the mount's stored options.
-- **Windows** -> a Task Scheduler entry with the **At log on** trigger, running `aeroftp-cli.exe mount` in the user session. The task is registered under the AeroFTP folder so it shows up in Task Scheduler grouped with the rest of the app's tasks.
+- **Windows** -> a Task Scheduler entry that starts when you sign in and runs `aeroftp-cli.exe mount` in your session. Since AeroFTP 4.3.0 it is created without administrator rights, starts also on battery, and has no time limit: Windows used to stop it after 72 hours. For a mount saved with an earlier version, turn **Mount automatically on startup** off and on again to create the new entry.
 - **macOS** -> autostart is not wired to a `launchd` agent in v4.2.5; mounts can still be triggered from the GUI or from `aeroftp-cli` manually until LaunchAgent support lands in a future release.
 
 Unattended mount autostart is unavailable while the credential vault uses a master password, because the daemon cannot answer the password prompt. Unlock and mount manually in that configuration.
 
 Toggling Auto-start off removes the corresponding unit / task. The user-mode placement keeps the autostart entry isolated from system-level services and avoids any need for `sudo` / Administrator elevation during install.
+
+Since AeroFTP 4.3.0 saved mounts belong to the AeroFTP account that saved them. Another account on the same computer does not see them.
+
+> **Before an update on Windows**, unmount AeroFTP drives, also the ones that start at sign-in. The update does not start while a drive is mounted, and says so.
 
 ## Phase C - Open Mount in File Manager
 
@@ -97,6 +101,17 @@ Because the CLI shares the same Rust backend as the GUI, opening a mount from Ae
 | **Windows** | WebDAV bridge | Drive letter (`Z:`, `Y:`, etc.) or UNC path |
 
 The mount picker lists every saved profile and filters only by the search text, so a saved SCP profile is included. On Linux and macOS, `aeroftp-cli mount` connects that profile and runs the FUSE session. There is no SCP exclusion on that path. GitHub and Drime Cloud remain a poor fit for a folder mount because they are not a hierarchical filesystem. [AeroCloud setup](/features/aerocloud#supported-integrations) is a separate list, and SCP is not in that wizard yet.
+
+## What a mounted drive can do on Windows
+
+The Windows drive goes through a WebDAV bridge and the WebDAV client of Windows. In AeroFTP 4.3.0:
+
+- **Works:** listing, opening and reading files, renaming, creating a folder and deleting.
+- **Does not work:** copying a new file to the drive. Windows shows an error and an empty file with that name stays on the server. Upload with the file panel, AeroSync or `aeroftp-cli put` instead.
+- **Do not rely on saving an open document on the drive.** Whether it works depends on how the program writes the file.
+- **Read-only drives:** nothing changes on the server, but Windows may give a program that deletes a file no error.
+- **Dates from an FTP server without MLSD** are read as UTC, because such a listing has no time zone. On a server that lists in another zone the shown time is off by that zone.
+- **A drive mounted at sign-in** leaves its console window open, and AeroMount shows it as not mounted, so it cannot be unmounted from the app. Seen on Windows 11.
 
 ## Troubleshooting
 

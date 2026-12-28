@@ -33,3 +33,7 @@ Since AeroFTP 4.2.9, **OpenStack Swift** has its own card in **Add Service**, ne
 | Plain HTTP object storage | Off | Shown only when the auth URL is not Blomp's |
 
 AeroFTP reads the root of the auth URL to pick the sign-in flow. A root that names a Keystone version, or that cannot be read, starts with **Keystone v2** (`POST /v2.0/tokens`, with the tenant name `storage`); any other root starts with **TempAuth v1** (`GET /auth/v1.0`). If the first flow fails, the other is tried before an error is shown. Keystone v3 is not supported. The container is found from the account: AeroFTP uses the first container the account listing returns, and there is no setting to choose another, so an account with several containers opens only that one. When the account listing is refused or empty, as on Blomp, AeroFTP uses the container named after the user.
+
+## Storage Figures
+
+Since AeroFTP 4.3.0 the total comes from the quota the server declares, first the one of the container and then the one of the account. Without either, the total is shown as unknown instead of an invented limit. On a server other than Blomp you can type the total in the profile. Blomp keeps its 40 GB.

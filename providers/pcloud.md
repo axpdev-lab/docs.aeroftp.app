@@ -38,7 +38,9 @@ When creating a pCloud account, you choose a data center region:
 | **United States** | `api.pcloud.com` | Default |
 | **European Union** | `eapi.pcloud.com` | GDPR-compliant |
 
-AeroFTP auto-detects your data center based on the OAuth response. If detection fails, you can set the region manually.
+AeroFTP auto-detects your data center based on the OAuth response. If detection fails, you can set the region manually. Since AeroFTP 4.3.0 two accounts in different regions work side by side.
+
+Over WebDAV, pCloud can ask you to approve a new sign-in by email. While AeroFTP is still connecting it says so: open the message and approve it.
 
 ## Features
 

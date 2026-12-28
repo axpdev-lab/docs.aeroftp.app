@@ -22,6 +22,10 @@ OAuth tokens are stored encrypted in the Universal Credential Vault.
 - **Full File Operations**: Upload, download, rename, move, and delete files and folders.
 - **Privacy-First**: Internxt is headquartered in the EU (Spain) and complies with GDPR. No tracking, no data mining.
 
+## Limitations
+
+- **Files stored in several parts cannot be downloaded.** AeroFTP 4.3.0 stops with the reason and leaves the local file as it was. Earlier versions saved only the first part and reported the download as done: if you downloaded large files from Internxt with one of them, compare their size with the one on Internxt.
+
 ## Tips
 
 - Internxt's 1 GB free tier includes full E2E encryption at no additional cost.

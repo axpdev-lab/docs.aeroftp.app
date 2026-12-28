@@ -34,7 +34,7 @@ AeroCloud supports the sync surface exposed by the desktop wizard. The maturity 
 | Internxt | OAuth 2.0 PKCE | Beta | End-to-end encryption adds sync overhead. |
 | FileLu | API key / saved profile | Beta | Region latency can vary; sync uses hash comparison. |
 
-The wizard also offers Backblaze B2 (native API), ImageKit, Uploadcare and Cloudinary. Google Drive, Jottacloud and 4shared are wired in the sync backend but stay out of the wizard until a saved profile passes the live connect check the wizard list is built from (`AEROCLOUD_OFFERED` in `src/components/AeroCloudProtocols.tsx`); Proton Drive and Twake Drive have not been through that check yet. OpenStack Swift and SCP are not offered.
+The wizard also offers Backblaze B2 (native API), ImageKit, Uploadcare and Cloudinary. Google Drive, Jottacloud and 4shared are wired in the sync backend but stay out of the wizard until a saved profile passes the live connect check the wizard list is built from (`AEROCLOUD_OFFERED` in `src/components/AeroCloudProtocols.tsx`); Proton Drive and Twake Drive have not been through that check yet. OpenStack Swift, SCP and the native Dosya provider are not offered. For Dosya, use its S3 or WebDAV profile. Its SFTP profile is offered too, for files up to 352 MiB.
 
 ### How To Read The Matrix
 
@@ -54,6 +54,31 @@ When background sync is active:
 - **Transfer progress** is visible from the tray menu
 - **Filesystem watcher** (inotify on Linux) detects local changes in real time
 - All transfers use the same **circuit breaker** and **retry policies** as interactive transfers
+
+### The AeroCloud panel
+
+The panel shows the last sync, what it did, and the conflicts and errors that wait for you. They stay in view after a restart. Its buttons:
+
+- **Sync Now** runs every folder pair that is on, and names at the end the ones that failed.
+- **Pause** and **Disable** act at once on a sync already running: its deletes are held back, the transfers in progress finish, and the status reads as stopping until then.
+- **Resume** starts the background sync again.
+- **Manage pairs** and **Add pair** keep more than one folder in sync, each pair with its own server and direction. A pair you add or turn on is synced at once. Turning a pair off and on again counts as a new setup, so the first sync after it deletes nothing.
+
+The periodic full scan counts from the last one made, also across restarts, so it runs on a computer that is switched off every day.
+
+### Files left for later
+
+AeroCloud never guesses about these, and says how many there are and why, in the panel and in the activity log:
+
+- symbolic links, and links to folders on the server, which it does not follow
+- paths it could not read
+- names the server holds more than once in the same folder, which Google Drive and MEGA allow
+
+They stay as they are on both sides. A file you save while a sync is running is kept too, and the next sync decides about it: see [Files changed while a sync runs](/features/aerosync#files-changed-while-a-sync-runs).
+
+### Several accounts on one computer
+
+AeroCloud belongs to the AeroFTP account that set it up. While another account is in use it shows as paused, and nothing is synced. After the update to 4.3.0, sign in to the account that set it up and press **Resume** if it is paused.
 
 ## Setup Wizard
 
@@ -92,9 +117,17 @@ AeroCloud provides native sync status badges in your operating system's file man
 
 AeroCloud communicates with GNOME-based file managers through the **GIO emblem** system. A Unix domain socket IPC server listens for status queries and responds with emblem names (`emblem-default`, `emblem-synchronizing`, `emblem-important`).
 
-### Windows (Cloud Filter API)
+### Windows Explorer Icons
 
-On Windows 10 1709+, AeroCloud uses the **Cloud Filter API** (`CfSetInSyncState`, `CfRegisterSyncRoot`) to display native Explorer sync badges. No COM DLL or shell extension is required - the badges appear automatically in the file list and Details pane.
+Since AeroFTP 4.3.0, Explorer shows the state of an AeroCloud folder **only in the Microsoft Store version of AeroFTP**. Windows gives these icons to applications installed as a package, so the `.msi`, the setup `.exe` and the portable ZIP sync the same way but show no icons.
+
+With the Store version:
+
+- an **AeroCloud** entry appears in the navigation pane of Explorer
+- each file is marked as in sync, pending, or left out of the sync
+- files are always complete on your disk: AeroCloud does not keep online-only placeholders
+
+Turn AeroCloud off before you uninstall the Store version: that removes the marks from the folder. The icons have not been tried on a Windows installation without OneDrive.
 
 ### macOS (FinderSync)
 

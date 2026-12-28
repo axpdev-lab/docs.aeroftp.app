@@ -5,7 +5,7 @@ description: Provider-specific setup guides with endpoints, credentials, ports, 
 
 # Integrations
 
-AeroFTP connects through **78 connection methods** across **64 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 87 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
+AeroFTP connects through **89 connection methods** across **72 providers**: cloud storage, developer platforms, and self-hosted services. Add Services shows 98 tiles. Each guide covers provider-specific setup with exact endpoints, credential paths, and recommended defaults. The split is on the [protocol overview](/protocols/overview).
 
 For protocol-level technical reference, see [Technical Reference](/protocols/overview).
 
@@ -58,6 +58,7 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/drime.png" width="20" /> | Drime | API | [Setup guide](/providers/drime) |
 | <img src="/icons/providers/filelu.png" width="20" /> | FileLu | API | [Setup guide](/providers/filelu) |
 | <img src="/icons/providers/opendrive.png" width="20" /> | OpenDrive | API | [Setup guide](/providers/opendrive) |
+| <img class="logo-on-dark" src="/icons/providers/dosya-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/dosya.png" width="20" /> | Dosya | API | [Setup guide](/providers/dosya) |
 | <img src="/icons/providers/YandexDisk.png" width="20" /> | Yandex Disk | OAuth | [Setup guide](/providers/yandex) |
 | <img src="/icons/providers/4shared.png" width="20" /> | 4shared | OAuth | [Setup guide](/providers/4shared) |
 | <img src="/icons/providers/backblaze.png" width="20" /> | Backblaze B2 (native) | API | [Setup guide](/providers/backblaze-b2) |
@@ -88,6 +89,12 @@ Each provider guide now starts with a **Plan snapshot** that separates storage q
 | <img src="/icons/providers/coritan.png" width="20" /> | Coritan Object Storage | 10 GB free with no card, six regions, path-style on port 7337 | [Setup guide](/providers/coritan) |
 | <img src="/icons/providers/fastly.png" width="20" /> | Fastly Object Storage | Regional endpoints, 5 GB free allowance | [Setup guide](/providers/fastly-object-storage) |
 | <img src="/icons/providers/neon.png" width="20" /> | Neon Object Storage | Per-branch endpoints, 5 GB free per project | [Setup guide](/providers/neon) |
+| <img class="logo-on-dark" src="/icons/providers/dosya-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/dosya.png" width="20" /> | Dosya (S3) | 5 GB free with no card, workspaces as buckets | [Setup guide](/providers/dosya) |
+| <img src="/icons/providers/strg.png" width="20" /> | STRG | 10 GB free, card required, Amsterdam and Virginia | [Setup guide](/providers/strg) |
+| <img class="logo-on-dark" src="/icons/providers/telnyx-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/telnyx.png" width="20" /> | Telnyx Cloud Storage | 10 GB free in the US regions, signs in with the Telnyx API key | [Setup guide](/providers/telnyx) |
+| <img src="/icons/providers/edge-storage.png" width="20" /> | Edge Storage | One endpoint, 5 GB free, card required | [Setup guide](/providers/edge-storage) |
+| <img src="/icons/providers/altare.png" width="20" /> | Altare U3 | 10 GB free with no card, free egress | [Setup guide](/providers/altare) |
+| <img class="logo-on-dark" src="/icons/providers/scaleway-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/scaleway.png" width="20" /> | Scaleway Object Storage | Four EU regions, 90-day trial | [Setup guide](/providers/scaleway) |
 
 ## Other Object Storage
 
@@ -119,12 +126,16 @@ These services store objects too, but through their own APIs, not S3.
 | <img src="/icons/providers/filelu.png" width="20" /> | FileLu WebDAV | FileLu via WebDAV | [Setup guide](/providers/filelu) |
 | <img src="/icons/providers/puter.png" width="20" /> | Puter | Username and API token, 200 MB free | [Setup guide](/providers/puter) |
 | <img src="/icons/providers/lifetimecloud.png" width="20" /> | LifetimeCloud | Username and WebDAV token, 1 GB free | [Setup guide](/providers/lifetimecloud) |
+| <img class="logo-on-dark" src="/icons/providers/dosya-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/dosya.png" width="20" /> | Dosya (WebDAV) | Email and API key, 5 GB free | [Setup guide](/providers/dosya) |
+| <img src="/icons/providers/gmx.png" width="20" /> | GMX | App password, 2 GB free | [Setup guide](/providers/gmx) |
+| <img src="/icons/providers/mailcom.png" width="20" /> | mail.com | App password, 2 GB free | [Setup guide](/providers/mailcom) |
 
 ## SFTP Presets
 
 | | Provider | Notes | Guide |
 | --- | --- | --- | --- |
 | <img src="/icons/providers/hetzner.png" width="20" /> | Hetzner Storage Box | Backup storage, port 23 | [Setup guide](/providers/hetzner-storage-box) |
+| <img class="logo-on-dark" src="/icons/providers/dosya-dark.png" width="20" /><img class="logo-on-light" src="/icons/providers/dosya.png" width="20" /> | Dosya (SFTP) | Email and API key, port 2222 | [Setup guide](/providers/dosya) |
 
 ## Local Bridges
 

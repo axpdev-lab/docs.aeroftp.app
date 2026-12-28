@@ -2,7 +2,7 @@
 
 > FTP is a two-connection file protocol. Commands travel on a control channel, and the file bytes travel on a separate data channel. Abhay Bhushan published it as RFC 114 on 16 April 1971. The current base is RFC 959 (October 1985), written by Jon Postel and Joyce Reynolds. Explicit FTPS is RFC 4217 (2005), by Paul Ford-Hutchinson. Implicit FTPS on port 990 is a convention from the 1990s, not that RFC.
 >
-> The client logs in on port 21, asks the server for a passive data port, and transfers one file on that second connection. FTPS wraps the same commands in TLS. AeroFTP uses `suppaftp` 12.2.1 and passive mode only. The modes are None, Explicit TLS, Explicit TLS if available, and Implicit TLS. If an explicit TLS upgrade fails, the connection stops. Plain FTP requires choosing None.
+> The client logs in on port 21, asks the server for a passive data port, and transfers one file on that second connection. FTPS wraps the same commands in TLS. AeroFTP uses `suppaftp` 13.1.0 and passive mode only. The modes are None, Explicit TLS, Explicit TLS if available, and Implicit TLS. If an explicit TLS upgrade fails, the connection stops. Plain FTP requires choosing None.
 
 FTP remains the default protocol for a lot of web hosting, embedded devices, and older enterprise systems. AeroFTP's client detects server features and can resume a transfer.
 
@@ -71,6 +71,18 @@ When AeroFTP connects to an FTP server, it sends the `FEAT` command to discover 
 - **UTF8**: Enables UTF-8 filename encoding, which AeroFTP activates automatically when supported.
 
 If the server does not support `FEAT` (very old servers), AeroFTP falls back to `LIST` and parses the Unix-style or Windows-style directory output heuristically.
+
+## Listings with rows that cannot be read
+
+`LIST` has no standard format, so a server may send a row that AeroFTP cannot read. Since AeroFTP 4.3.0 such a row is not treated as a missing file:
+
+- A sync copies as usual and holds its deletions back. The comparison of the AeroSync window refuses the incomplete scan with the reason.
+- An upload is refused when the row may be that file, or a folder above it, also when **overwrite** was chosen. If the file is no longer on the server, list the folder again and retry.
+- A recursive delete of such a folder is refused before the first file.
+
+The check has limits. It lives in one process, so `ls` and then `put` in two runs of the CLI do not share it. An agent or a batch script that lists a folder under one name and uploads under another name of the same folder is not stopped.
+
+On a server reached over IPv6, AeroFTP uses the extended passive mode (`EPSV`).
 
 ## Passive Mode
 

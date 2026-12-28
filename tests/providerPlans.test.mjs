@@ -77,3 +77,13 @@ test('TRIAL is only a time-limited trial', () => {
     }
   }
 })
+
+test('each provider added in 4.3.0 has a plan entry and a guide that shows it', () => {
+  for (const id of ['dosya', 'strg', 'telnyx', 'edge-storage', 'altare', 'scaleway', 'gmx', 'mailcom']) {
+    const plan = providerPlans[id]
+    assert.ok(plan, `${id}: the plan card finds its entry`)
+    assert.equal(plan.id, id)
+    const guide = readFileSync(new URL(`../providers/${id}.md`, import.meta.url), 'utf8')
+    assert.ok(guide.includes(`<ProviderPlanCard id="${id}" />`), `${id}: the guide shows its card`)
+  }
+})

@@ -30,4 +30,5 @@ Azure Blob is the enterprise object store on Microsoft Azure. AeroFTP connects w
 - For the best performance, choose a storage account in a region close to your location.
 - If you get `AuthenticationFailed` errors, verify that the access key has not been rotated. Azure allows two keys for zero-downtime rotation.
 - Azure Blob does not have a native trash/recycle bin. Deleted blobs are gone unless soft delete is enabled on the storage account.
+- Azure does not report an account limit. Type the total in the profile to see how full it is.
 - For AeroSync, use **size + modification time** compare mode. Azure provides `Content-MD5` headers when set during upload.

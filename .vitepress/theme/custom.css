@@ -215,7 +215,7 @@
 
 .provider-grid-wrapper {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: hidden;
   margin: 1.5rem auto;
 }
 
@@ -224,27 +224,44 @@ table.provider-grid,
   display: table !important;
   width: 100% !important;
   margin: 0 auto 1.5rem auto !important;
-  table-layout: fixed;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
 }
 
 table.provider-grid td,
 .vp-doc table.provider-grid td {
+  width: 16.6667%;
   text-align: center !important;
   vertical-align: top !important;
-  padding: 10px 4px !important;
+  padding: 12px 6px !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  box-sizing: border-box !important;
 }
 
 table.provider-grid td a,
 .vp-doc table.provider-grid td a {
-  display: inline-block !important;
-  text-align: center !important;
-  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 36px !important;
+  margin: 0 auto 6px auto !important;
+}
+
+table.provider-grid td br,
+.vp-doc table.provider-grid td br {
+  display: none !important;
 }
 
 table.provider-grid td img,
 .vp-doc table.provider-grid td img {
   display: block !important;
-  margin: 0 auto 6px auto !important;
+  height: 36px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
 }
 
 /* Logos drawn in white have a coloured twin for the light theme */
@@ -281,9 +298,66 @@ table.provider-grid td img,
 table.provider-grid td sub,
 .vp-doc table.provider-grid td sub {
   display: block !important;
+  position: static !important;
+  vertical-align: baseline !important;
   text-align: center !important;
-  font-size: 0.75rem !important;
-  line-height: 1.2 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.3 !important;
+  min-height: 2.6em !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+@media (max-width: 640px) {
+  .provider-grid-wrapper {
+    overflow-x: visible;
+  }
+
+  table.provider-grid,
+  .vp-doc table.provider-grid {
+    display: block !important;
+    width: 100% !important;
+    border-collapse: separate !important;
+  }
+
+  table.provider-grid tbody,
+  .vp-doc table.provider-grid tbody {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    width: 100% !important;
+    border-top: 1px solid var(--vp-c-divider) !important;
+    border-left: 1px solid var(--vp-c-divider) !important;
+  }
+
+  table.provider-grid tr,
+  .vp-doc table.provider-grid tr {
+    display: contents !important;
+  }
+
+  table.provider-grid td,
+  .vp-doc table.provider-grid td {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 12px 6px !important;
+    border: 0 !important;
+    border-right: 1px solid var(--vp-c-divider) !important;
+    border-bottom: 1px solid var(--vp-c-divider) !important;
+    background-color: var(--vp-c-bg) !important;
+  }
+
+  table.provider-grid td sub,
+  .vp-doc table.provider-grid td sub {
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+  }
 }
 
 .dark .vp-doc table th {

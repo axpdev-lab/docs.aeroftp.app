@@ -1,6 +1,6 @@
 # AI Provider Reference
 
-AeroFTP v4.2.7 defines 26 AI provider types, including custom endpoints. Most adapters use an OpenAI-compatible API; Anthropic and Gemini have native formats. A configured provider type does not guarantee that every model supports tools, vision or thinking.
+AeroFTP v4.3.0 defines 26 AI provider types, including custom endpoints. Most adapters use an OpenAI-compatible API; Anthropic and Gemini have native formats. A configured provider type does not guarantee that every model supports tools, vision or thinking.
 
 ## Provider Overview
 
@@ -26,14 +26,16 @@ AeroFTP v4.2.7 defines 26 AI provider types, including custom endpoints. Most ad
 | 18 | Fireworks AI | `fireworks` | `https://api.fireworks.ai/inference/v1` | API Key |
 | 19 | NVIDIA NIM | `nvidia` | `https://integrate.api.nvidia.com/v1` | API Key |
 | 20 | Z.AI | `zai` | `https://api.z.ai/api/paas/v4` | API Key |
-| 21 | Hyperbolic | `hyperbolic` | `https://api.hyperbolic.xyz/v1` | API Key |
+| 21 | Hyperbolic | `hyperbolic` | `https://api.hyperbolic.ai/inference/v1` | API Key |
 | 22 | Novita | `novita` | `https://api.novita.ai/v3/openai` | API Key |
-| 23 | Yi | `yi` | `https://api.lingyiwanwu.com/v1` | API Key |
+| 23 | Neon AI Gateway | `neon` | Your branch's gateway address | Gateway token |
 | 24 | Kilo Gateway | `kilo` | `https://api.kilo.ai/api/gateway` | API Key |
 | 25 | Amazon Bedrock | `bedrock` | `https://bedrock-runtime.<region>.amazonaws.com/openai/v1` | Bedrock API key |
 | 26 | Custom | `custom` | User-defined | User-defined |
 
 For Amazon Bedrock, replace `<region>` with your AWS Region and keep the `/openai/v1` suffix, for example `https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1` (the shipped preset). Use a Bedrock API key and a model/API supported in that Region. See the [official AWS endpoint guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-responses-api.html); this is not an OpenAI API key or the plain regional host without its API path.
+
+Yi is no longer offered since AeroFTP 4.3.0, because its service does not answer any more. A Yi provider saved earlier still loads, so you can read its settings and remove it. A Hyperbolic provider saved earlier keeps its old address: change it to the one in the table.
 
 ## Model capabilities
 
@@ -41,9 +43,24 @@ Tools, vision, thinking, structured output and sampling controls depend on the s
 
 ## Models
 
-AeroFTP does not ship with hardcoded default models. Use the **Models** button in AI Settings to fetch available models from each provider dynamically.
+AeroFTP does not ship with hardcoded default models. Use the **Models** button in AI Settings to read the list from the provider itself. The picker has a filter, and leaves out the models that cannot run AeroAgent (images, voice, embeddings, no tool calls) when the provider or the name says so. **Also show models not suited to AeroAgent** brings them back.
+
+Amazon Bedrock has no such list: add the model ID by hand.
 
 For Ollama, the **Detect** button queries `GET /api/tags` to list locally installed models. You can also **pull** new models directly from the UI via `POST /api/pull` with streaming progress.
+
+## Reply Length and Waiting Time
+
+**Max Response Length** limits one reply. The limit is chosen in this order:
+
+1. the limit you set on the model
+2. the general value, if you changed it
+3. for Claude and Gemini reached directly at Anthropic and Google, the maximum of the model when AeroFTP knows it, up to 32,000 tokens
+4. the general default
+
+No reply goes past the maximum of the model, when AeroFTP knows it.
+
+**Streaming Timeout** counts silence, not the length of the reply: a reply that keeps arriving is not stopped. It goes from 30 to 600 seconds. Until you change it, Ollama gets 600 seconds, because a model on the CPU can take minutes before its first word.
 
 ## Provider-Specific Notes
 
@@ -64,9 +81,17 @@ For Ollama, the **Detect** button queries `GET /api/tags` to list locally instal
 ### Ollama
 
 - Runs locally, no API key required
+- **Tools, vision and thinking**: read from Ollama for each installed model since AeroFTP 4.3.0. A model that supports tools can use AeroAgent's
+- **Context window**: sized on the conversation, up to what the model allows
 - **Model families**: 8 detected profiles (llama, mistral, phi, gemma, qwen, deepseek, codellama, vicuna) with family-specific prompt styles
 - **GPU monitoring**: `ollama_list_running` shows active models and VRAM usage
 - **Model pull**: Download models from the Ollama registry with streaming progress bar
+
+### Neon AI Gateway
+
+- Reaches the models Neon serves for your project, with one token
+- Enter the gateway address of your branch, shown in the Neon Console, as the **Base URL**, and the gateway token as the API key
+- The command line reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`: see [agent](/cli/commands#agent)
 
 ### OpenRouter
 

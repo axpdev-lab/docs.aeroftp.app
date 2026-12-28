@@ -1,7 +1,7 @@
 # AeroFTP
 
 > AeroFTP is a multi-protocol file manager for Windows, macOS and Linux.
-> It connects to 64 providers over 78 connection methods, via FTP, FTPS, SFTP, WebDAV, S3, Azure Blob, OpenStack Swift, OAuth2 and native APIs.
+> It connects to 72 providers over 89 connection methods, via FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift, OAuth2 and native APIs.
 
 ## Core capabilities
 
@@ -16,11 +16,11 @@
 
 ## Supported protocols
 
-FTP, FTPS, SFTP, WebDAV, S3-compatible, Azure Blob, OpenStack Swift, Google Drive, Google Photos, Dropbox, OneDrive, MEGA, Box, pCloud, Filen, Internxt, Zoho WorkDrive, kDrive, Jottacloud, Drime, Koofr, OpenDrive, Yandex Disk, 4shared, FileLu, GitHub, GitLab, SourceForge, Immich
+FTP, FTPS, SFTP, SCP, WebDAV, S3-compatible, Azure Blob, OpenStack Swift, Dosya, Google Drive, Google Photos, Dropbox, OneDrive, MEGA, Box, pCloud, Filen, Internxt, Zoho WorkDrive, kDrive, Jottacloud, Drime, Koofr, OpenDrive, Yandex Disk, 4shared, FileLu, GitHub, GitLab, SourceForge, Immich
 
 ## Cloud providers with setup guides
 
-AWS S3, Backblaze B2, Cloudflare R2, Wasabi, DigitalOcean Spaces, Storj, IDrive e2, MinIO, Oracle Cloud, Alibaba OSS, Tencent COS, Yandex Object Storage, Google Cloud Storage, MEGA S4, Hetzner Storage Box, Nextcloud, Felicloud, CloudMe, DriveHQ, Jianguoyun, InfiniCLOUD, Seafile, Quotaless, PixelUnion, Fastly Object Storage, Neon Object Storage, Coritan Object Storage, Blomp, Puter, LifetimeCloud, Murena Workspace
+AWS S3, Backblaze B2, Cloudflare R2, Wasabi, DigitalOcean Spaces, Storj, IDrive e2, MinIO, Oracle Cloud, Alibaba OSS, Tencent COS, Yandex Object Storage, Google Cloud Storage, MEGA S4, Hetzner Storage Box, Nextcloud, Felicloud, CloudMe, DriveHQ, Jianguoyun, InfiniCLOUD, Seafile, Quotaless, PixelUnion, Fastly Object Storage, Neon Object Storage, Coritan Object Storage, Dosya, STRG, Telnyx Cloud Storage, Edge Storage, Altare U3, Scaleway Object Storage, Blomp, Puter, LifetimeCloud, Murena Workspace, GMX, mail.com
 
 ## Security
 

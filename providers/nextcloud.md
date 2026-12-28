@@ -48,6 +48,8 @@ AeroFTP detects Nextcloud capabilities from the connection and server responses,
 
 Replacing a file uses the provider's guarded replacement path rather than assuming that an overwriting WebDAV `MOVE` preserves the old destination until success. See [WebDAV](/protocols/webdav) for the transport behavior and [DAG engine](/architecture/dag-transfer-engine) for the selected runner.
 
+Since AeroFTP 4.3.0 you can type a path that starts from your files, such as `/Documents`, in the address bar: the long `/remote.php/dav/files/USERNAME/` part is not needed.
+
 ## Troubleshooting
 
 | Problem | Cause | Solution |

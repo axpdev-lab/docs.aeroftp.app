@@ -6,7 +6,7 @@ description: "Browse, create and extract archives, local or remote, with optiona
 
 <ArchiveFormatCard />
 
-AeroFTP includes a full archive management system for browsing, creating, and extracting compressed archives. Local archives and remote archives both work. A remote archive is downloaded first, which the 8 transport protocols (including SCP) and the 26 native integrations can do. The system handles seven archive formats with optional AES-256 encryption for ZIP and 7z.
+AeroFTP includes a full archive management system for browsing, creating, and extracting compressed archives. Local archives and remote archives both work. A remote archive is downloaded first, which the 8 transport protocols (including SCP) and the 27 native integrations can do. The system handles seven archive formats with optional AES-256 encryption for ZIP and 7z.
 
 ## Supported Formats
 

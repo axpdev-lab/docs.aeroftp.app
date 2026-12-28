@@ -30,6 +30,8 @@ The **Remote Path** determines where a connection opens. With a separate **Overl
 
 ### Entries that do not decrypt
 
+Since AeroFTP 4.3.0 a locked encrypted folder refuses writes, from the panels, from AeroAgent and from the commands that write directly to the server, and a connection that cannot close its encrypted folder is dropped.
+
 A file in the encrypted folder whose name does not decrypt (a file that was never encrypted, or one encrypted with another password) is not shown in the decrypted view. Since AeroFTP 4.2.9 you are told about it instead of it disappearing silently: the app shows a notice, the CLI prints one warning per profile per run with the count of such entries, and the MCP server reports it as `crypt_notice`, an observation from when the connection unlocked the overlay, not a live count. The notice counts only entries directly in the bound folder; a name that cannot decrypt inside a nested folder is not counted. The notice only informs; the folder still opens.
 
 ## The AECR format (v3)

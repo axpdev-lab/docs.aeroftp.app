@@ -27,6 +27,8 @@ For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
 2. Enter your server URL and API key.
 3. Click **Connect**.
 
+The form shows the newest Immich version AeroFTP was tried on: 4.0 for AeroFTP 4.3.0.
+
 ## Features
 
 - **Albums as folders**: Each Immich album appears as a directory. Create new albums with "New Folder" from root.
@@ -36,6 +38,7 @@ For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
 - **Delete**: Sends items to Immich's soft trash (recoverable from Immich web UI).
 - **Share links**: Generate shareable URLs for albums and individual files.
 - **Search**: Find files by name from root or within specific albums.
+- **Photo sizes**: shown in the list since AeroFTP 4.3.0. A photo whose details Immich has not read yet shows a size of zero.
 - **Checksum**: SHA-1 from the asset metadata when Immich provides it.
 - **CLI**: Full support via `aeroftp-cli --profile "MyImmich"` for scripting and automation.
 
@@ -44,7 +47,9 @@ For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
 - **No rename**: Immich does not support renaming assets via API.
 - **No move**: Moving files between albums is not supported.
 - **No nested albums**: Albums are flat (one level only).
-- **No storage quota**: The API does not expose storage usage.
+- **No storage quota**: The API does not expose storage usage. You can type a total in the profile.
+- **Two photos with the same name**: Immich allows them in one album. Opening, sharing or deleting one of them is refused with the reason, because the name does not say which photo is meant.
+- **Copies**: when Immich does not make a copy you asked for, AeroFTP reports it as refused.
 
 These operations are automatically disabled in AeroFTP's UI when connected to Immich.
 

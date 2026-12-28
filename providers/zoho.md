@@ -36,7 +36,7 @@ Zoho operates in 8 regions. The OAuth flow auto-detects your region:
 - **File Versioning**: View the version history of files, download specific versions, and restore (promote) a previous version to current.
 - **Trash Management**: Deleted files go to the WorkDrive trash. The Trash Manager lets you restore or permanently delete items.
 - **Share Links**: Create shareable links with configurable access levels.
-- **Storage Quota**: Team storage usage displayed in the status bar.
+- **Storage Quota**: Storage usage displayed in the status bar. When Zoho gives no limit, the total is shown as unknown.
 
 ## Tips
 
