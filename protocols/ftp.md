@@ -72,6 +72,18 @@ When AeroFTP connects to an FTP server, it sends the `FEAT` command to discover 
 
 If the server does not support `FEAT` (very old servers), AeroFTP falls back to `LIST` and parses the Unix-style or Windows-style directory output heuristically.
 
+## Listings with rows that cannot be read
+
+`LIST` has no standard format, so a server may send a row that AeroFTP cannot read. Since AeroFTP 4.3.0 such a row is not treated as a missing file:
+
+- A sync copies as usual and holds its deletions back. The comparison of the AeroSync window refuses the incomplete scan with the reason.
+- An upload is refused when the row may be that file, or a folder above it, also when **overwrite** was chosen. If the file is no longer on the server, list the folder again and retry.
+- A recursive delete of such a folder is refused before the first file.
+
+The check has limits. It lives in one process, so `ls` and then `put` in two runs of the CLI do not share it. An agent or a batch script that lists a folder under one name and uploads under another name of the same folder is not stopped.
+
+On a server reached over IPv6, AeroFTP uses the extended passive mode (`EPSV`).
+
 ## Passive Mode
 
 All AeroFTP FTP connections use **passive mode** (PASV) exclusively. In passive mode, the client initiates both the control and data connections to the server, which works reliably behind NAT routers and firewalls.

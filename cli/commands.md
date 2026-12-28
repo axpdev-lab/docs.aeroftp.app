@@ -659,7 +659,7 @@ aeroftp-cli --profile "NAS" mount /mnt/nas --cache-ttl 60
 aeroftp-cli --profile "server" mount Z:
 ```
 
-Full read-write: ls, cat, cp, vim, grep, mkdir, rm, touch, mv, df. File managers (Nautilus, Dolphin, Explorer) browse the mount natively. Linux/macOS use FUSE, Windows uses a WebDAV bridge mapped as network drive. Unmount: `fusermount -u /mnt/cloud` or Ctrl+C.
+On Linux and macOS the mount is full read-write: ls, cat, cp, vim, grep, mkdir, rm, touch, mv, df. On Windows reading, renaming, creating a folder and deleting work, but copying a new file to the drive fails: see [Mount manager](/features/mount-manager#what-a-mounted-drive-can-do-on-windows). File managers (Nautilus, Dolphin, Explorer) browse the mount natively. Linux/macOS use FUSE, Windows uses a WebDAV bridge mapped as network drive. Unmount: `fusermount -u /mnt/cloud` or Ctrl+C.
 
 ### ncdu
 

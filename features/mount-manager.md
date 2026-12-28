@@ -29,7 +29,7 @@ Each row in AeroMount represents a complete mount configuration that survives ac
 | **Remote base path** | Subtree of the remote that becomes the root of the mount. `/` mounts the entire account. |
 | **Local mountpoint** | Local directory (Linux / macOS) or a drive letter (Windows). The default is `~/aeroftp-mounts/<slug>`. |
 | **Metadata cache (seconds)** | Directory-listing cache TTL. Default `30`; raise it for higher latency providers, lower it for collaborative folders that change often. |
-| **Mount read-only** | Mount the share as read-only at the FUSE level. |
+| **Mount read-only** | Mount the share as read-only. On Windows it takes effect since AeroFTP 4.3.0; earlier versions still accepted changes there. |
 | **Allow other system users** | Linux only -> add `allow_other` so other system users can read the mount. |
 | **Mount automatically on startup** | When enabled, the mount is attached on system login (see [Phase B](#phase-b-autostart)). |
 
@@ -101,6 +101,17 @@ Because the CLI shares the same Rust backend as the GUI, opening a mount from Ae
 | **Windows** | WebDAV bridge | Drive letter (`Z:`, `Y:`, etc.) or UNC path |
 
 The mount picker lists every saved profile and filters only by the search text, so a saved SCP profile is included. On Linux and macOS, `aeroftp-cli mount` connects that profile and runs the FUSE session. There is no SCP exclusion on that path. GitHub and Drime Cloud remain a poor fit for a folder mount because they are not a hierarchical filesystem. [AeroCloud setup](/features/aerocloud#supported-integrations) is a separate list, and SCP is not in that wizard yet.
+
+## What a mounted drive can do on Windows
+
+The Windows drive goes through a WebDAV bridge and the WebDAV client of Windows. In AeroFTP 4.3.0:
+
+- **Works:** listing, opening and reading files, renaming, creating a folder and deleting.
+- **Does not work:** copying a new file to the drive. Windows shows an error and an empty file with that name stays on the server. Upload with the file panel, AeroSync or `aeroftp-cli put` instead.
+- **Do not rely on saving an open document on the drive.** Whether it works depends on how the program writes the file.
+- **Read-only drives:** nothing changes on the server, but Windows may give a program that deletes a file no error.
+- **Dates from an FTP server without MLSD** are read as UTC, because such a listing has no time zone. On a server that lists in another zone the shown time is off by that zone.
+- **A drive mounted at sign-in** leaves its console window open, and AeroMount shows it as not mounted, so it cannot be unmounted from the app. Seen on Windows 11.
 
 ## Troubleshooting
 
