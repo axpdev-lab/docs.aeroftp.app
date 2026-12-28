@@ -13,17 +13,23 @@ AeroFTP is distributed as a `.dmg` disk image for macOS 12 (Monterey) and later.
 
 ## Gatekeeper Warning
 
-AeroFTP is not signed with an Apple Developer certificate. On first launch, macOS Gatekeeper will block the application. To allow it:
+AeroFTP is not signed with an Apple Developer certificate, so macOS Gatekeeper blocks it on first launch. After you move AeroFTP to Applications, run this command once in Terminal, then open the app:
 
-1. Open **System Settings > Privacy & Security**
-2. Scroll down to the Security section
-3. You will see a message: *"AeroFTP was blocked from use because it is not from an identified developer"*
-4. Click **"Open Anyway"**
-5. Confirm by clicking **Open** in the dialog
+```bash
+sudo xattr -rd com.apple.quarantine /Applications/AeroFTP.app
+```
 
-Alternatively, you can right-click (or Control-click) the app in Finder and select **Open** from the context menu. This bypasses Gatekeeper for that specific launch.
+It removes the mark macOS puts on downloaded apps, for AeroFTP only.
 
-> **Tip:** You only need to do this once. After the first launch, macOS will remember your choice.
+If you prefer not to use Terminal:
+
+1. Try to open AeroFTP once, and close the message that says it was blocked
+2. Open **System Settings > Privacy & Security** and scroll down to the Security section
+3. Click **Open Anyway** next to the message about AeroFTP, and confirm
+
+::: tip
+You need this again after each `.dmg` you download and install by hand.
+:::
 
 ## Apple Silicon vs Intel
 
