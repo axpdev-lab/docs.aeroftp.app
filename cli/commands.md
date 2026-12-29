@@ -1,6 +1,6 @@
 # CLI Commands
 
-Command reference for AeroFTP 4.3.0. The binary has 99 subcommands: this page covers the ones used most, and [`inventory`](#inventory-generated-command-catalog) prints the whole list of the version you run. The sections on transfers, trash, AeroCloud, checks and the agent were checked against the 4.3.0 source; the others stay as published for 4.2.9. The CLI shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
+Command reference for AeroFTP 4.3.1. The binary has 99 subcommands: this page covers the ones used most, and [`inventory`](#inventory-generated-command-catalog) prints the whole list of the version you run. The sections on transfers, trash, AeroCloud, checks and the agent were checked against the 4.3.0 source; the others stay as published for 4.2.9. The CLI shares the same Rust backend as the desktop app, with direct URL support for core protocols, saved-profile access for GUI-authorized providers, structured JSON output, and Unix pipeline compatibility.
 
 > **Coverage**: 8 transport protocols (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure Blob, OpenStack Swift), 27 native provider integrations, and 65 presets. The total is 89 connection methods across 72 providers. See [Protocol Overview](/protocols/overview).
 

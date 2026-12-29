@@ -1,17 +1,17 @@
 ---
 title: About AeroFTP
-description: AeroFTP 4.3.0, the Axpdev Lab team, its architecture, distribution channels and documentation sources.
+description: AeroFTP 4.3.1, the Axpdev Lab team, its architecture, distribution channels and documentation sources.
 ---
 
 # About & Credits
 
-## AeroFTP 4.3.0
+## AeroFTP 4.3.1
 
-AeroFTP is a free, open-source desktop file manager built with Rust, Tauri 2, React and TypeScript. This documentation targets **v4.3.0** and is published with that release. Its publication date is recorded on [GitHub Releases](https://github.com/axpdev-lab/aeroftp/releases).
+AeroFTP is a free, open-source desktop file manager built with Rust, Tauri 2, React and TypeScript. This documentation targets **v4.3.1** and is published with that release. Its publication date is recorded on [GitHub Releases](https://github.com/axpdev-lab/aeroftp/releases).
 
 The desktop app, `aeroftp-cli` and the bundled MCP server share backend components. Available operations still depend on the provider, connection mode and command path: a shared backend does not make every operation or concurrency setting available on every surface.
 
-See [what changed in 4.3.0](/releases/4.3.0), the [protocol overview](/protocols/overview), [provider setup guides](/providers/), [CLI reference](/cli/commands) and [MCP catalog](/mcp/overview).
+See [what changed in 4.3.1](/releases/4.3.1) and [in 4.3.0](/releases/4.3.0), the [protocol overview](/protocols/overview), [provider setup guides](/providers/), [CLI reference](/cli/commands) and [MCP catalog](/mcp/overview).
 
 ## Links
 

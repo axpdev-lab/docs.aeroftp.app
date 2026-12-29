@@ -5,8 +5,8 @@ AeroFTP is distributed as a `.dmg` disk image for macOS 12 (Monterey) and later.
 ## Installing
 
 1. Download the right `.dmg` for your Mac from [GitHub Releases](https://github.com/axpdev-lab/aeroftp/releases):
-   - Apple Silicon (M1/M2/M3/M4): `AeroFTP_<version>_aarch64-beta.dmg`
-   - Intel: `AeroFTP_<version>_x64-beta.dmg`
+   - Apple Silicon (M1/M2/M3/M4): `AeroFTP_<version>_aarch64.dmg`
+   - Intel: `AeroFTP_<version>_x64.dmg`
 2. Open the `.dmg` file
 3. Drag **AeroFTP** into your **Applications** folder
 4. Eject the disk image
@@ -35,14 +35,14 @@ You need this again after each `.dmg` you download and install by hand.
 
 Every release ships two native builds. Pick the one that matches your Mac:
 
-- **Apple Silicon (M1/M2/M3/M4):** download `AeroFTP_<version>_aarch64-beta.dmg`. It runs natively on arm64, no Rosetta 2 required.
-- **Intel:** download `AeroFTP_<version>_x64-beta.dmg`.
+- **Apple Silicon (M1/M2/M3/M4):** download `AeroFTP_<version>_aarch64.dmg`. It runs natively on arm64, no Rosetta 2 required.
+- **Intel:** download `AeroFTP_<version>_x64.dmg`.
 
 If you are unsure which Mac you have, open the Apple menu > About This Mac and check the Chip / Processor line.
 
 ## Updating from 4.2.8 or 4.2.9
 
-The updater of these two versions most likely cannot verify 4.3.0 on macOS. Download the `.dmg` from GitHub Releases and install it by hand: see [Updating from 4.2.8 or 4.2.9](/getting-started/installation#updating-from-4-2-8-or-4-2-9).
+The updater of these two versions most likely cannot verify a new version on macOS. Download the `.dmg` from GitHub Releases and install it by hand: see [Updating from 4.2.8 or 4.2.9](/getting-started/installation#updating-from-4-2-8-or-4-2-9).
 
 ## Launch on Startup
 

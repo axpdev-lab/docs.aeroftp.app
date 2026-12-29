@@ -21,7 +21,7 @@ The four Dosya methods ship in AeroFTP 4.3.0. On earlier versions, use the gener
 
 | | Native API | S3 | WebDAV | SFTP |
 | --- | --- | --- | --- | --- |
-| Status in the app | Beta | Stable | Stable | Stable |
+| Status in the app | Stable (Beta in 4.3.0) | Stable | Stable | Stable |
 | Sign in with | API key | S3 credentials | Email and API key | Email and API key |
 | Largest upload | No limit set by AeroFTP | Large files go up in parts | About 95 MiB per file | 352 MiB per file, no resume |
 | Browse and restore the trash | Yes | No | No | No |

@@ -65,7 +65,7 @@ AeroFTP includes a built-in update checker that runs every 24 hours. When a new 
 
 ### Updating from 4.2.8 or 4.2.9
 
-On **Windows 10**, and most likely on **macOS**, AeroFTP 4.2.8 and 4.2.9 cannot install 4.3.0 by themselves. The service they use to verify an update now requires TLS 1.3, which their updater cannot use on those systems. Download 4.3.0 from the [GitHub release](https://github.com/axpdev-lab/aeroftp/releases/tag/v4.3.0) and install it over the current version: your servers and settings stay. From 4.3.0 on, the app can verify updates again on Windows 10 and macOS.
+On **Windows 10**, and most likely on **macOS**, AeroFTP 4.2.8 and 4.2.9 cannot install a new version by themselves. The service they use to verify an update now requires TLS 1.3, which their updater cannot use on those systems. Download 4.3.1 from the [GitHub release](https://github.com/axpdev-lab/aeroftp/releases/tag/v4.3.1) and install it over the current version: your servers and settings stay. Skip 4.3.0: on Windows it [closes when AeroAgent is opened](/releases/4.3.1). From 4.3.0 on, the app can verify updates again on Windows 10 and macOS.
 
 After the update, interrupted uploads start again from zero, once. With several accounts, AeroCloud may be paused: sign in to the account that set it up and press **Resume**.
 
