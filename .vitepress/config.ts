@@ -65,7 +65,7 @@ export default defineConfig({
     logo: '/logo.svg',
     siteTitle: 'AeroFTP',
     nav: [
-      { text: '4.3.0', link: '/releases/4.3.0' },
+      { text: '4.3.1', link: '/releases/4.3.1' },
       { text: 'Guide', link: '/getting-started/installation' },
       { text: 'Reference', link: '/protocols/overview' },
       { text: 'Setup Guides', link: '/providers/' },

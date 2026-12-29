@@ -15,8 +15,8 @@ hero:
       text: View on GitHub
       link: https://github.com/axpdev-lab/aeroftp
     - theme: alt
-      text: New in 4.3.0
-      link: /releases/4.3.0
+      text: New in 4.3.1
+      link: /releases/4.3.1
 features:
   - icon:
       src: /icons/protocols.svg

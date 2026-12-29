@@ -54,7 +54,7 @@ From v4.2.9 on, the `.rpm` also carries an OpenPGP signature made with the proje
 Users can independently verify any release artifact using Cosign:
 
 ```bash
-VERSION=4.3.0
+VERSION=4.3.1
 cosign verify-blob \
   --bundle "AeroFTP_${VERSION}_amd64.deb.sigstore.json" \
   --certificate-identity "https://github.com/axpdev-lab/aeroftp/.github/workflows/build.yml@refs/tags/v${VERSION}" \
