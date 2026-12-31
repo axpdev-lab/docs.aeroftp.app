@@ -45,11 +45,11 @@ AeroFTP does not send encryption passwords to any external service. For objects 
 ```bash
 # encrypt and upload a file in the rclone crypt format
 AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
-  rclone-crypt put ./report.pdf _ /encrypted
+  rclone-crypt put ./report.pdf _ /encrypted --password-form clear
 
 # verify a local directory against an encrypted rclone remote
 AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
-  cryptcheck _ ./local /encrypted
+  cryptcheck _ ./local /encrypted --password-form clear
 ```
 
 Pass the password through the environment (`AEROFTP_RCLONE_CRYPT_PASSWORD`; the optional salt is `AEROFTP_RCLONE_CRYPT_SALT` for `put` and `AEROFTP_RCLONE_CRYPT_PASSWORD2` for `cryptcheck`), so it stays out of the command line. The matching flags exist too. The GUI provides the full browse, download and upload surface for rclone crypt remotes in the dual panel; the CLI focuses on the write (`put`) and integrity (`cryptcheck`) paths, and `--filename-encryption standard|off|obfuscate` matches rclone's modes. See [CLI Commands](/cli/commands) for the full flags.
@@ -62,7 +62,9 @@ AEROFTP_RCLONE_CRYPT_PASSWORD='<obscured value>' aeroftp-cli --profile "S3" \
   rclone-crypt put ./report.pdf _ /encrypted --password-form obscured
 ```
 
-`auto` works out the form from the value, and stops with an error when the value reads two ways. This happens when a value of 22 characters or more would reveal to a very short text, for example the obscured empty salt that rclone writes in `rclone.conf`: pass `--salt-form obscured` for it.
+State the form whenever you know it: `clear` for a value you type, `obscured` for one copied from `rclone.conf`. `auto` is only a guess. A long typed password that also happens to be a valid obscured value is read as obscured without an error, and the files are then encrypted with a different key from the one your password gives in rclone.
+
+`auto` stops with an error only when a value of 22 characters or more would reveal to a very short text, for example the obscured empty salt that rclone writes in `rclone.conf`: pass `--salt-form obscured` for it.
 
 `--password-form obscured` refuses a password that reveals to two characters or fewer. If your rclone password has one or two characters, give it in plain text with `--password-form clear`. An empty password is not accepted.
 
