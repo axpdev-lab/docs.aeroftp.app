@@ -30,9 +30,9 @@ AeroFTP supports three authentication methods for GitHub, each suited to differe
 One-click browser authentication via the AeroFTP GitHub App at [github.com/apps/aeroftp](https://github.com/apps/aeroftp). This is the easiest method -- no tokens to manage, no expiration dates to track.
 
 - Click **Authorize with GitHub** in the connection dialog.
-- Your browser opens to GitHub's authorization page.
-- Grant the AeroFTP GitHub App access to your repositories.
-- The authorization code is captured automatically.
+- Your browser opens to GitHub's device page, and AeroFTP shows a device code.
+- Enter the code on GitHub and grant the AeroFTP GitHub App access to your repositories.
+- Confirm in AeroFTP to complete the sign-in.
 
 Commits are attributed to your GitHub username and avatar. The app requests only the minimum permissions needed: repository contents (read/write) and metadata (read).
 
@@ -73,7 +73,7 @@ AeroFTP automatically detects the branch protection level and selects the approp
 | Mode | Description |
 | ---- | ----------- |
 | **DirectWrite** | Branch accepts commits directly -- pushes go straight to the target branch. This is the default for unprotected branches. |
-| **BranchWorkflow** | Protected branch detected -- AeroFTP auto-creates an `aeroftp/{user}/{base}` working branch and commits there. You can then create a pull request from GitHub's web interface. |
+| **BranchWorkflow** | Protected branch that refuses the direct commit -- AeroFTP tries the target branch first, in case your account may bypass the protection, then auto-creates an `aeroftp/{user}/{base}-{id}` working branch and commits there. You can then create a pull request from GitHub's web interface. |
 | **ReadOnly** | Token lacks write access -- browse and download only. No commit operations are available. |
 
 Write mode detection happens automatically on connection. If you switch branches, the write mode is re-evaluated for the new branch.
@@ -147,7 +147,7 @@ aeroftp-cli rm --profile "My GitHub Repo" /old-file.txt
 aeroftp-cli tree --profile "My GitHub Repo" /src/ -d 3
 
 # Search for files
-aeroftp-cli find --profile "My GitHub Repo" / -n "*.tsx"
+aeroftp-cli find --profile "My GitHub Repo" / --name "*.tsx"
 ```
 
 ### URL Mode
@@ -178,7 +178,7 @@ The `@branch` suffix selects a specific branch. Without it, the repository's def
 
 ## Limitations
 
-- **API rate limits apply** -- heavy operations on large repositories may require pacing. AeroFTP does not currently implement rate limit backoff for GitHub.
+- **API rate limits apply** -- heavy operations on large repositories may require pacing. On a secondary rate limit AeroFTP waits as long as GitHub asks, up to 2 minutes, and retries once.
 - **Files larger than 100 MiB** must be uploaded as release assets, not repository files. This is a GitHub limitation, not an AeroFTP limitation.
 - **Binary files** are stored as-is in Git (no LFS integration). Large binary files will bloat the repository.
 - **Branch protection rules** are respected -- AeroFTP cannot bypass required reviews, status checks, or signed commit requirements.

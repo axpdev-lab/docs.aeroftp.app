@@ -12,7 +12,7 @@ AeroMount is reachable from three places:
 - **My Servers** toolbar (AeroMount button)
 - The **address bar** of any connected remote, via the mount glyph next to the path
 
-> AeroMount wraps `aeroftp-cli mount` (FUSE on Linux / macOS, WebDAV bridge on Windows) and `aeroftp-cli daemon` for autostart. Every mount you save in the GUI works identically from the CLI; no GUI is required to attach a mount.
+> AeroMount wraps `aeroftp-cli mount` (FUSE on Linux / macOS, WebDAV bridge on Windows) and, for autostart, a `systemd --user` unit on Linux or a Task Scheduler entry on Windows. Every mount you save in the GUI works identically from the CLI; no GUI is required to attach a mount.
 
 ![AeroMount dialog](/images/mount-manager.png)
 
@@ -30,12 +30,12 @@ Each row in AeroMount represents a complete mount configuration that survives ac
 | **Local mountpoint** | Local directory (Linux / macOS) or a drive letter (Windows). The default is `~/aeroftp-mounts/<slug>`. |
 | **Metadata cache (seconds)** | Directory-listing cache TTL. Default `30`; raise it for higher latency providers, lower it for collaborative folders that change often. |
 | **Mount read-only** | Mount the share as read-only. On Windows it takes effect since AeroFTP 4.3.0; earlier versions still accepted changes there. |
-| **Allow other system users** | Linux only -> add `allow_other` so other system users can read the mount. |
+| **Allow other system users** | Linux and macOS -> add `allow_other` so other system users can read the mount. |
 | **Mount automatically on startup** | When enabled, the mount is attached on system login (see [Phase B](#phase-b-autostart)). |
 
 Per-row actions on saved mounts: **Mount** (green play), **Edit** (pencil), **Delete** (red trash). When a mount is active the play button switches to a stop button, and an **Open in file manager** glyph appears.
 
-On Windows, an inline **Pick free drive letter** helper scans the system for the first unused drive letter so the **Local mountpoint** field always has a working default.
+On Windows, an inline **Auto** button scans the system for the first unused drive letter so the **Local mountpoint** field always has a working default.
 
 ## Where Mount Configs Are Stored
 
@@ -50,15 +50,15 @@ The toggle round-trips both ways. Switching from sidecar to vault re-encrypts th
 
 ## Phase B - Autostart
 
-When **Auto-start** is enabled on a mount, AeroFTP installs the right OS-level hook so the mount is attached on every system login:
+When **Mount automatically on startup** is enabled on a mount, AeroFTP installs the right OS-level hook so the mount is attached on every system login:
 
 - **Linux** -> a `systemd --user` unit named after the mount, enabled with `systemctl --user enable --now aeroftp-mount-<id>.service`. The unit runs `aeroftp-cli mount --profile <name>` with the mount's stored options.
 - **Windows** -> a Task Scheduler entry that starts when you sign in and runs `aeroftp-cli.exe mount` in your session. Since AeroFTP 4.3.0 it is created without administrator rights, starts also on battery, and has no time limit: Windows used to stop it after 72 hours. For a mount saved with an earlier version, turn **Mount automatically on startup** off and on again to create the new entry.
-- **macOS** -> autostart is not wired to a `launchd` agent in v4.2.5; mounts can still be triggered from the GUI or from `aeroftp-cli` manually until LaunchAgent support lands in a future release.
+- **macOS** -> autostart is not supported. Start mounts from the GUI or with `aeroftp-cli`.
 
 Unattended mount autostart is unavailable while the credential vault uses a master password, because the daemon cannot answer the password prompt. Unlock and mount manually in that configuration.
 
-Toggling Auto-start off removes the corresponding unit / task. The user-mode placement keeps the autostart entry isolated from system-level services and avoids any need for `sudo` / Administrator elevation during install.
+Turning it off removes the corresponding unit / task. The user-mode placement keeps the autostart entry isolated from system-level services and avoids any need for `sudo` / Administrator elevation during install.
 
 Since AeroFTP 4.3.0 saved mounts belong to the AeroFTP account that saved them. Another account on the same computer does not see them.
 
@@ -117,7 +117,7 @@ The Windows drive goes through a WebDAV bridge and the WebDAV client of Windows.
 
 **Mountpoint busy on Linux** -> a previous run did not unmount cleanly. Run `fusermount -u <mountpoint>` (or `umount -l <mountpoint>` if FUSE is wedged) and try again.
 
-**Drive letter already taken on Windows** -> use the **Pick free drive letter** helper or pick a letter manually. AeroMount refuses to clobber an existing assignment.
+**Drive letter already taken on Windows** -> use the **Auto** button or pick a letter manually. AeroMount refuses to clobber an existing assignment.
 
 **Auto-start unit does not fire on Linux** -> confirm `systemctl --user is-enabled aeroftp-mount-<id>.service`. Lingering must be enabled (`loginctl enable-linger <user>`) for the mount to come up before login on headless boxes.
 
@@ -126,6 +126,6 @@ The Windows drive goes through a WebDAV bridge and the WebDAV client of Windows.
 ## See Also
 
 - [CLI: `mount`](/cli/commands#mount) - the underlying command, runnable on its own
-- [CLI: `daemon`](/cli/commands#daemon) - the persistent service that hosts auto-started mounts
+- [CLI: `daemon`](/cli/commands#daemon) - the background service for persistent mounts, jobs, and watch
 - [AeroCloud](/features/aerocloud) - background sync alternative when you do not need a live filesystem
 - [Credential isolation](/credential-isolation) - how the vault keeps mount configs free of secrets

@@ -13,7 +13,7 @@ The MSI installer is the recommended way to install AeroFTP on Windows:
 
 The MSI installer:
 
-- Registers file associations (`.aerovault` encrypted containers)
+- Registers file associations (`.aerovault`, `.aerozip`, `.aeroftp`, `.aeroftp-keystore`, `.aeroftp-script`)
 - Adds a Start Menu shortcut
 - Supports standard Add/Remove Programs uninstallation
 
@@ -66,7 +66,7 @@ Windows can show this warning again for another downloaded build. The applicatio
 
 ## Launch on Startup
 
-Installed MSI and NSIS copies can start automatically with Windows. Enable **Settings > General > Launch on Startup**. This adds an entry under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. The setting is hidden in portable mode, and saving unrelated settings does not change startup registration.
+Installed MSI and NSIS copies can start automatically with Windows. Enable **Settings > General > Launch on system startup**. This adds an entry under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. The setting is hidden in portable mode, and saving unrelated settings does not change startup registration.
 
 ## Uninstalling
 

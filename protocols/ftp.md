@@ -67,8 +67,8 @@ When AeroFTP connects to an FTP server, it sends the `FEAT` command to discover 
 
 - **MLSD** (Machine Listing of a Directory): Returns structured, machine-parseable directory listings with precise file metadata -- size, modification time, type, and permissions. AeroFTP prefers MLSD over the older `LIST` command whenever available.
 - **MLST** (Machine Listing of a Single File): Retrieves metadata for a single file without listing the entire directory. Used for efficient file existence checks and stat operations.
-- **REST STREAM**: Indicates support for transfer resumption (see below).
-- **UTF8**: Enables UTF-8 filename encoding, which AeroFTP activates automatically when supported.
+- **MFMT**: Sets the modification time of an uploaded file.
+- **HASH** (or the older `XMD5`, `XSHA1`, `XCRC`): Lets the server compute a [checksum](/protocols/checksums) on its side.
 
 If the server does not support `FEAT` (very old servers), AeroFTP falls back to `LIST` and parses the Unix-style or Windows-style directory output heuristically.
 
@@ -94,12 +94,14 @@ AeroFTP does not support **active mode** (PORT), where the server connects back 
 
 ## Transfer Resumption
 
-AeroFTP supports resuming interrupted transfers using the FTP `REST` (Restart) command. If a download or upload is interrupted by a network error:
+AeroFTP can resume an interrupted transfer in both directions. If a download or upload is interrupted by a network error:
 
 - **Downloads**: AeroFTP sends `REST <offset>` before `RETR` to skip bytes already received, then appends to the partial local file.
-- **Uploads**: AeroFTP queries the server for the partial file size and resumes with `REST <offset>` before `STOR`.
+- **Uploads**: AeroFTP queries the server for the partial file size and appends the rest with `APPE`, only when its own record says it started that upload and the first 64 KiB and the last 4 MiB of the part on the server match the local file. A smaller part is compared whole. A change between those two ranges is not detected. If a check fails, the upload starts again. See [Resuming uploads](/features/aerosync#resuming-uploads).
 
-Resume is only available if the server advertises `REST STREAM` via `FEAT`. Most modern FTP servers support this.
+If the server refuses `REST`, the download starts again from the first byte. AeroFTP tries the command itself and does not rely on `REST STREAM` in the `FEAT` reply.
+
+Downloads above 250 MiB can be split over several connections, up to 16.
 
 ## Server Compatibility
 
@@ -136,6 +138,6 @@ Review the dry-run before executing a sync. Keep certificate verification enable
 | Directory listing works but transfers fail | Passive port range blocked by firewall | Open the server's passive port range in your firewall |
 | `530 Login authentication failed` | Wrong credentials or IP-restricted access | Verify credentials; check if the server restricts login by IP |
 | `SSL/TLS handshake failed` | Server does not support the requested TLS mode | Check the server's supported TLS mode and configure trust for its certificate while keeping verification enabled |
-| Garbled filenames | Server using Latin-1 encoding | AeroFTP sends `OPTS UTF8 ON` automatically; if the server ignores it, filenames may display incorrectly |
+| Garbled filenames | Server sending names in Latin-1 or another legacy encoding | AeroFTP reads names as UTF-8. Configure the server to send UTF-8 names |
 | Connection timeout | Server behind a strict NAT or offline | Verify the server is reachable with `ping` or `telnet host 21` |
 | Explicit TLS upgrade failed | Server rejected AUTH TLS | The connection stops. Choose None only when you want plaintext FTP |

@@ -23,15 +23,15 @@ description: Connect Uploadcare to AeroFTP using public + secret API key authent
 
 1. Sign up at [uploadcare.com](https://uploadcare.com) and create a project.
 2. In the dashboard, open **API Keys** and copy both the **Public Key** and the **Secret Key**.
-3. In AeroFTP, open **Discover Services** and pick **Uploadcare** from the **Photo & Media** tier.
+3. In AeroFTP, open **Discover Services** and pick **Uploadcare** under **Media Services**.
 4. Enter the public + secret key pair.
 5. Click **Connect**. AeroFTP lists the project's stored files using the cursor-based pagination flow.
 
 ## Features
 
 - **Cursor-based listing**: Native pagination through Uploadcare's REST API. AeroFTP transparently follows the cursor across pages; long lists scroll smoothly.
-- **Store-once mapping to directories**: Uploadcare uses a flat UUID model. AeroFTP layers a directory abstraction on top so you can browse and organize as folders. Files retain their original UUIDs in the Properties dialog.
-- **Upload**: Two-stage commit through `/base/` (multipart) followed by `/files/{uuid}/storage/` to flag the file as stored. Streaming progress with `.aerotmp` atomic semantics.
+- **Flat listing**: Uploadcare uses a flat UUID model, so all files appear at `/` and folders cannot be created. Files retain their original UUIDs in the Properties dialog.
+- **Upload**: Through `/base/`, or `/multipart/start/` and `/multipart/complete/` for larger files in the transfer queue, with `UPLOADCARE_STORE=1` so the file is stored at once.
 - **Download**: Direct `https://ucarecdn.com/<uuid>/` URLs with optional transformation paths.
 - **Delete**: Soft delete via REST. Files removed from listing but recoverable through the Uploadcare dashboard during the retention window.
 - **EU data residency**: All data physically stored in EU regions (GDPR-compliant by default).
@@ -48,7 +48,7 @@ aeroftp-cli sync --profile "MyUploadcare" ./media /
 ## Tips
 
 - The public key is safe to embed in client-side code (signed upload widgets, etc.). The secret key must remain server-side. AeroFTP keeps both in the encrypted vault.
-- Uploadcare's CDN supports image transformations via path segments (`/-/preview/300x300/`, etc.). Append them to share links as needed.
+- Uploadcare's CDN supports image transformations via path segments (`/-/preview/300x300/`, etc.). Add them to the file URL yourself: AeroFTP does not create Uploadcare share links.
 - Free tier includes 1 GB of stored media, 5 GB/month traffic, 1,000 operations/month, and a 500 MB max file size; check the dashboard for current pricing before production use.
 - Activity Log surfaces the project public-key hostname in the clear (e.g. `Authenticated as api.uploadcare.com/<project>`); the secret key remains masked.
 

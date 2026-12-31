@@ -15,7 +15,7 @@ npm run security:report -- --json    # adds machine-readable JSON
 npm run security:report -- --open    # opens the report in the default browser
 ```
 
-Each report committed to `main` as `docs/security/security-report-latest.html` is published on this site as a dated page, listed under [Published reports](#published-reports). The newest is the 4.2.9 report of 17 December 2026. A report is the state of its commit, not of the `main` you read today.
+Each report committed to `main` as `docs/security/security-report-latest.html` is a candidate for a dated page under [Published reports](#published-reports). The newest page there is the 4.2.9 report of 17 December 2026; the newer 4.3.0 report of 28 December 2026 (0 open, 39 suppressed) is [in the repository](https://github.com/axpdev-lab/aeroftp/blob/v4.3.1/docs/security/security-report-latest.md). A report is the state of its commit, not of the `main` you read today.
 
 ## Sources
 
@@ -31,7 +31,7 @@ The three sources do not fully overlap. `osv-scanner` is the broadest because it
 
 Every accepted advisory lives in [`src-tauri/.cargo/audit.toml`](https://github.com/axpdev-lab/aeroftp/blob/main/src-tauri/.cargo/audit.toml) with an inline rationale. That file on `main` is the list to read. A reviewer can accept an entry or object to that entry. An advisory is not ignored without a written justification in the file.
 
-On `main` at `8f549098a` (6 December 2026) the ignore list has 29 IDs. The newest review note inside the file is 6 December 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the `unic` set and glib, the Tauri origin-confusion advisory (GHSA-7gmj-67g7-phm9), `instant`, lru 0.7.8, the two remaining iroh unmaintained crates, the unmaintained zbus 5 and zbus 4 lines, chrono, the nine heapless unsound IDs, the curve25519-dalek backend note, the libsqlite3-sys CVE, and the unpatched `crypto-bigint` 0.5.5 copy.
+In v4.3.1 the ignore list has 31 IDs. The newest review note inside the file is 27 December 2026. This page does not copy those rationales. Groups the file still documents include the Marvin RSA advisory (RUSTSEC-2023-0071), the `unic` set and glib, the Tauri origin-confusion advisory (GHSA-7gmj-67g7-phm9), `instant`, lru 0.7.8, the two remaining iroh unmaintained crates, the unmaintained zbus 5 and zbus 4 lines, chrono, the nine heapless unsound IDs, the curve25519-dalek backend note, the libsqlite3-sys CVE, the unpatched `crypto-bigint` 0.5.5 copy, the tao X11 null dereference (RUSTSEC-2026-0717) and the zbus denial of service (RUSTSEC-2026-0724).
 
 Two statements from the May 2026 copy of this page are not true of that file:
 
@@ -46,7 +46,7 @@ Two statements from the May 2026 copy of this page are not true of that file:
 
 ## Published reports
 
-Every report committed to `main`, newest first. Each page is the HTML file the script wrote, unchanged; the commit is the one that generated it.
+The hosted reports, newest first. Each page is the HTML file the script wrote, unchanged; the commit is the one that generated it.
 
 In a report, "No vulnerabilities found" on the `cargo audit` line means no open finding: `cargo audit` reads `src-tauri/.cargo/audit.toml` and does not count the advisories ignored there. Those suppressed findings, such as the Marvin RSA advisory (RUSTSEC-2023-0071), are listed in the same report, and their rationale is in `audit.toml`. The link inside each archived report is relative to the app repository and does not resolve on this site, so use the Exceptions column of the table below.
 

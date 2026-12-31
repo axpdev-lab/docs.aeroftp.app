@@ -17,7 +17,7 @@ description: Connect to Immich or PixelUnion in AeroFTP using the native REST AP
 | --- | --- |
 | Server URL | Your Immich instance URL (e.g. `https://photos.example.com`) |
 | API Key | Generated in Immich > User Settings > API Keys |
-| Port | 443 (automatic) |
+| Port | Taken from the server URL: 443 for `https://` when none is written. Add it if yours differs, for example `http://192.168.1.5:2283` |
 
 For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
 

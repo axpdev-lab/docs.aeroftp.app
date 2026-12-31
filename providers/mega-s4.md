@@ -12,7 +12,7 @@ Follow the steps in this order to correctly configure your environment.
 2. Go to **Settings** (gear icon in the top right or via the profile menu).
 3. In the left sidebar, expand the **Object storage** section and click on **Endpoints**.
 
-Here you will find the list of available **Endpoints** (e.g., `s3.eu-central-1.s4.mega.io`). Take note of the endpoint closest to your geographical location; you will need it for configuration.
+Here you will find the list of available **Endpoints** (e.g., `s3.eu-amsterdam-1.megas4.com`). Take note of the endpoint closest to your geographical location; you will need it for configuration.
 
 ![S4 Settings](/images/providers/mega-s4/01_settings_s4.png)
 
@@ -55,16 +55,16 @@ Now that you have a bucket ready, you need to generate security keys to allow Ae
 Now you have all the necessary parameters to configure the connection in AeroFTP. Create a new profile and fill in the fields as follows:
 
 - **Protocol**: S3 (S3 Compatible)
-- **Endpoint**: The URL noted in step 1 (e.g., `s3.eu-central-1.s4.mega.io`)
+- **Endpoint**: The URL noted in step 1 (e.g., `s3.eu-amsterdam-1.megas4.com`)
 - **Access Key**: The key generated in step 3.
 - **Secret Key**: The secret key generated in step 3.
-- **Region**: You can leave this empty or enter the region portion of the endpoint (e.g., `eu-central-1`).
+- **Region**: The region portion of the endpoint (e.g., `eu-amsterdam-1`). With the built-in MEGA S4 preset you pick it from a list and the endpoint follows.
 - **Bucket**: The name of the bucket created in step 2 (e.g., `my-bucket`).
 
 ## Features
 
 - **S3-compatible**: Full S3 API support for standard object operations.
-- **High Performance**: Optimized for massive transfers with zero-knowledge encryption.
+- **Encryption**: HTTPS in transit. S4 objects are not end-to-end encrypted by AeroFTP, unlike files on the [MEGA cloud drive](/providers/mega).
 - **Server-side copy**: Move and copy files without downloading.
 - **No file versions**: MEGA S4 keeps none, so a delete is permanent.
 

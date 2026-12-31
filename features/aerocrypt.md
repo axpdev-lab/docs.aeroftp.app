@@ -13,7 +13,7 @@ AeroCrypt is an **overlay**, not a container. One local file maps to one remote 
 ::: info AeroVault vs AeroCrypt: two different things
 **AeroVault is to Cryptomator what AeroCrypt is to rclone crypt.** AeroVault is a sealed encrypted **container** (a single `.aerovault` vault you open); AeroCrypt is a transparent per-file **overlay** that encrypts each remote object in place and is browsed like a normal server.
 
-They **share the same audited crypto core** (one implementation, one audit pass, extracted from the AeroVault v3 engine in v4.0.5): AES-256-GCM-SIV content, AES-256-KW key wrapping, AES-256-SIV filenames, and the Argon2id (128 MiB, t=4, p=4) KDF.
+They **use the same cryptographic primitives and parameters** (AeroCrypt's core was extracted from the AeroVault v3 engine in v4.0.5; AeroVault now runs on the published `aerovault` crate): AES-256-GCM-SIV content, AES-256-KW key wrapping, AES-256-SIV filenames, and the Argon2id (128 MiB, t=4, p=4) KDF.
 
 They **do not share their shape**: AeroVault seals many files into one container with the full wrapper stack (small-file packing, content-defined chunking, deduplication, per-chunk zstd, and the v4 error-correction extension); AeroCrypt encrypts object by object with no container and no cross-file dedup. Different on-disk formats too: `AEROVAULT3` container plus manifest, versus the per-object `AECR` format plus a `.aerocrypt.tsv` marker.
 :::
@@ -60,7 +60,7 @@ A five-reviewer pre-release audit of the native overlay closed two live data-los
 
 ## The marker file (`.aerocrypt.tsv`)
 
-A headed overlay writes one small marker at the root of the encrypted scope:
+New overlays are headerless by default: the public metadata stays in the local keystore and nothing is written on the remote. A headed overlay (`--with-header` in the CLI, or the header option in the GUI) writes one small marker at the root of the encrypted scope:
 
 ```text
 Warning	Please do not delete this file, it is needed to decrypt AeroCrypt
@@ -73,7 +73,7 @@ mac	<base64, 32 bytes>
 Two optional lines appear when they apply: `kdf_inputs	password,keyfile` (plus an optional `keyfile_hint`) when the overlay needs a keyfile as well as a password, and `salt_mode	default-v1` when the overlay was created in default-salt mode. Everything in the file is public by design: it holds no key material, and the `mac` is bound to the master key so a tampered or downgraded marker is rejected on unlock rather than silently accepted.
 
 ::: warning Older overlays: `.aeroftp-crypt.json`
-Overlays created before the TSV marker carry a `.aeroftp-crypt.json` file instead. It is still read, forever, so an old overlay keeps opening. New overlays are written as `.aerocrypt.tsv`, and an old one can be converted in place with `aeroftp-cli crypt migrate-marker` (or **Convert marker** in the GUI), which is what restores the recovery-kit cache for a headed vault.
+Overlays created before the TSV marker carry a `.aeroftp-crypt.json` file instead. It is still read, forever, so an old overlay keeps opening. New headed overlays are written as `.aerocrypt.tsv`, and an old one can be converted in place with `aeroftp-cli crypt migrate-marker` (or **Convert marker** in the GUI), which is what restores the recovery-kit cache for a headed vault.
 :::
 
 ## Salt: per-vault by default, public constant on request
@@ -82,7 +82,7 @@ A salt is an **optional additive** to the key-derivation function, much the way 
 
 AeroCrypt has two salt modes.
 
-**Per-vault (the default).** Every overlay gets a fresh 32-byte random salt, stored in the marker. Two vaults with the identical password derive different master keys and produce different encrypted filenames.
+**Per-vault (the default).** Every overlay gets a fresh 32-byte random salt, stored in the marker of a headed overlay or in the local keystore of a headerless one. Two vaults with the identical password derive different master keys and produce different encrypted filenames.
 
 **Default salt (opt-in).** The overlay derives from a single public constant instead, so the password alone reconstructs the master key anywhere, with no marker, no kit and no keystore to carry: the rclone-analog portability mode. There is exactly **one** such salt, 32 bytes, identical for every default-salt vault. Both create surfaces (the connection form and the native AeroCrypt dialog) print its value next to the toggle, as a copy button, so you can check it against the preimage below without transcribing 64 hex characters by hand.
 

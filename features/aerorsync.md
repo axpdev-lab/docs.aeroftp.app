@@ -73,7 +73,7 @@ Where a row is 🔴 for AeroRsync, the **Why** column says whether that is a del
 | `user.*` extended attributes (`-X`) | 🟢 | 🟢 | Unix, single-file **and** batch. Windows off: no direct `user.*` analogue |
 | Other xattr namespaces | 🟢 | 🔴 | Deliberate: `user.*` only |
 | POSIX ACL (`-A`) | 🟢 | 🟢 | Linux, single file, both directions, opt-in. Named user and an explicit mask are covered live. Directory default ACL waits on recursive entries. Windows and macOS stay off |
-| Owner / group (`-o` / `-g`) | 🟢 | 🔴 | **Unfinished work.** uid/gid already travel on the wire; nothing applies them. Needs a privileged receiver |
+| Owner / group (`-o` / `-g`) | 🟢 | 🔴 | **Unfinished work.** The product flags do not request uid/gid. Needs a privileged receiver |
 | Devices and special files | 🟢 | 🔴 | **Unfinished work.** Unix-only, privileged create |
 | Hardlinks (`-H`) | 🟢 | 🔴 | **Structurally blocked** until recursive scope: detecting that two paths share an inode needs the whole file list |
 
@@ -104,7 +104,7 @@ Where a row is 🔴 for AeroRsync, the **Why** column says whether that is a del
 
 Measured 28 July 2026 on an idle 24-core machine: both engines back-to-back, same 50 MB fixtures, same container, SSH over loopback.
 
-**How the comparison was made fair.** The rsync side ran with `-logDtprcz`, the client flags that produce `--server -logDtprcze.iLsfxCIvu` - byte-for-byte the argument string AeroRsync sends. That was verified, not assumed: a wrapper script on the container logged the actual server command line for each candidate flag set.
+**How the comparison was made fair.** The rsync side ran with `-logDtprcz`, the client flags that produce `--server -logDtprcze.iLsfxCIvu` - byte-for-byte the argument string AeroRsync sent at the time (today it sends `-ltprIze.iLsfxCIvu`). That was verified, not assumed: a wrapper script on the container logged the actual server command line for each candidate flag set.
 
 The everyday `-az` was left out of the published numbers on purpose. With it the delta scenarios measure nothing: the two 50 MB fixtures share a size and an mtime, so rsync's quick check declares them identical and skips the transfer. The `c` (`--checksum`) in the strict set is what forces a real comparison.
 
@@ -138,7 +138,7 @@ AeroRsync is not theoretical. The wire format is pinned at several levels, all o
 | Layer | What it proves | Count |
 |---|---|---|
 | Unit tests on the module | Encode/decode round-trips against frozen byte transcripts captured from rsync 3.2.7, plus a captured-wire oracle from rsync 3.1.3 for the deflate token path. Measured on main `c713857e`: 713 selected, 15 ignored, **698 executed**. The workflow still fails the job below 677 | **698** |
-| CI lane 3, live | End-to-end against a real `rsync --server` in Docker: byte-identical upload (sha256 match), streaming upload, symlinks both directions, `user.*` xattrs inline / out-of-band / binary-with-NUL / empty, the batch path over one session, a symlink proving it does not inherit its target attributes, and POSIX ACL named-user upload and download | **15** |
+| CI lane 3, live | End-to-end against a real `rsync --server` in Docker: byte-identical upload (sha256 match), streaming upload, symlinks both directions, `user.*` xattrs inline / out-of-band / binary-with-NUL / empty, the batch path over one session, a symlink proving it does not inherit its target attributes, and POSIX ACL named-user upload and download | **19** |
 | Checksum matrix, live | The production upload and download transports driven once per negotiated algorithm: xxh128, xxh3, xxh64, md5, md4, sha1 | **8** |
 | Product path, live | `integration_delta_sync` confirms the real product selects the native transport for a host-key-pinned SFTP profile | in CI |
 | Cross-OS | `cargo check` and `cargo test --lib` on `windows-2022` every push, plus a `--no-default-features` gate proving the classic-only fallback surface still compiles | in CI |
@@ -168,13 +168,13 @@ AeroRsync lives in [`src-tauri/src/aerorsync/`](https://github.com/axpdev-lab/ae
 | `events.rs` | 1 228 | Progress, warnings, completion |
 | `acl_fs.rs`, `xattr_fs.rs`, `streaming_writer.rs`, and the rest | ~7 980 | ACL and xattr read/apply, atomic writes, live lanes, types, planner, fallback policy |
 
-The production entry point is [`SftpProvider::delta_transport()`](https://github.com/axpdev-lab/aeroftp/blob/main/src-tauri/src/providers/sftp.rs). It builds the native transport when the parent SFTP session has pinned a host key. On Unix, the stock `rsync` binary takes that place only when the native transport cannot be constructed, or when no host key was pinned. On Windows there is no stock binary, so those two cases are a plain SFTP transfer. A native session that has already started and then fails does not start the stock binary either: the file goes out as a plain SFTP transfer, with no delta, on every platform. Host-key mismatch and the other hard refusals are shown to the user and are not retried. A rsync 3.1.x peer negotiates no algorithm strings and is spoken natively (MD5, classic flag bytes, zlibx via `--new-compress`). A peer below protocol 31, including 27, 28, 29 and 30, is refused before any data moves and the file goes over that same plain SFTP transfer. A frame that is actually corrupt stays a hard error and is shown.
+The production entry point is [`SftpProvider::delta_transport()`](https://github.com/axpdev-lab/aeroftp/blob/main/src-tauri/src/providers/sftp.rs). It builds the native transport when the parent SFTP session has pinned a host key. On Unix, the stock `rsync` binary takes that place only when the native transport cannot be constructed, or when no host key was pinned, and only for a session that does not sign in with a password or with a key held in memory: those use a plain SFTP transfer. On Windows there is no stock binary, so those two cases are a plain SFTP transfer. A native session that has already started and then fails does not start the stock binary either: the file goes out as a plain SFTP transfer, with no delta, on every platform. Host-key mismatch and the other hard refusals are shown to the user and are not retried. A rsync 3.1.x peer negotiates no algorithm strings and is spoken natively (MD5, classic flag bytes, zlibx via `--new-compress`). A peer below protocol 31, including 27, 28, 29 and 30, is refused before any data moves and the file goes over that same plain SFTP transfer. A frame that is actually corrupt stays a hard error and is shown.
 
 ## Configuration
 
 The Cargo feature `aerorsync` is **compiled by default**, and the runtime toggle has been **ON by default in `Auto` mode since v3.8.0** - the host-key algorithm negotiation asymmetry between the `ssh2` leg and the `russh` leg was resolved in May 2026, and the default was flipped after that.
 
-From the GUI: **Settings → Advanced → Delta backend**. From the CLI:
+From the GUI: **Settings → Transfers → Native rsync (beta)**. From the CLI:
 
 ```bash
 aeroftp-cli aerorsync mode get          # auto | native | classic

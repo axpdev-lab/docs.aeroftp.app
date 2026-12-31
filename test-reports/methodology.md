@@ -87,7 +87,7 @@ Matrices are plain HTML tables without custom styling. The `test-reports` sectio
 
 ## Comparative benchmarks
 
-The [DAG engine review](./dag-review/2026-09) and the [comparative battery](./comparison/2026-10-03) measure AeroFTP against other clients on the same link. They follow these rules:
+The [DAG engine review](./dag-review/2026-09), the [comparative battery](./comparison/2026-10-03) and the [provider battery](./comparison/providers-2026-12) measure AeroFTP against other clients on the same link. They follow these rules:
 
 1. **The same cell, the same window.** Each tool runs the same payload against the same server back to back, with the other tools in the same operation. The tool order is reversed between passes, so a drift over time does not always land on the same tool.
 2. **A control on every row.** rclone runs every cell. It is evidence about shared drift, not proof of cause: when AeroFTP moves between two builds and rclone does not, the change most likely belongs to the build, and when both move, the window most likely does. A change in the network or the server can still affect two clients differently.
@@ -95,7 +95,7 @@ The [DAG engine review](./dag-review/2026-09) and the [comparative battery](./co
 4. **Pairs, not single numbers.** Rows show each run or the spread. A single run is labelled as one run. The noise floor is measured per target and per tool, using the tool that does not change between arms.
 5. **Ratios, not absolute speed.** Ratios are the other tool's seconds over AeroFTP's seconds. The link is the bottleneck for every tool, so a ratio travels better than a throughput figure.
 6. **Pinned binaries.** Each AeroFTP build is named by commit and sha256, and checked by probing its behaviour, not by the directory it came from. The versions of the other tools are recorded with each session.
-7. **One configuration source.** The rclone and Cyberduck configurations are exported from the same AeroFTP vault with `aeroftp-cli export rclone` and `aeroftp-cli export cyberduck`, so every tool talks to the same endpoint with the same credentials and TLS mode.
+7. **One configuration source.** The rclone and Cyberduck configurations are exported from the same AeroFTP vault with `aeroftp-cli export rclone` and `aeroftp-cli export cyberduck`, so every tool talks to the same endpoint with the same credentials and TLS mode. An exported option that changes the other tool's default behaviour makes its cells incomparable, and those cells are left out.
 8. **Asymmetric cells are labelled or dropped.** TLS against cleartext, different stream counts or different payloads make a row incomparable; such rows carry the clause or are left out.
 9. **Anomalies are repeated before they are reported.** A finding that does not survive repetition with the control is left out, and the page says what was left out and why.
 

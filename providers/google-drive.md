@@ -2,11 +2,11 @@
 
 <ProviderPlanCard id="google-drive" />
 
-AeroFTP connects to Google Drive via the official Google Drive API v3 with OAuth2 authentication. You can browse, upload, download, and manage files on your personal Google Drive and shared (team) drives as if they were a remote filesystem. AeroFTP supports starring, comments, custom properties, file versioning, trash management, and storage quota display.
+AeroFTP connects to Google Drive via the official Google Drive API v3 with OAuth2 authentication. You can browse, upload, download, and manage files on your personal Google Drive as if it were a remote filesystem. AeroFTP supports starring, comments, file versioning, trash management, and storage quota display.
 
 ## Connection and Authentication
 
-Authentication is handled entirely through OAuth2 -- there are no manual tokens or API keys to configure.
+Authentication is handled through OAuth2, with a **Client ID** and **Client Secret** from your own Google Cloud project. The steps to create them are [below](#custom-oauth-credentials).
 
 ![Google Drive OAuth authorization flow](/images/google-drive-auth.png)
 <!-- SCREENSHOT: The Google Drive connection card in AeroFTP showing the "Connect" button, followed by the browser OAuth consent screen asking to grant AeroFTP access. -->
@@ -14,7 +14,7 @@ Authentication is handled entirely through OAuth2 -- there are no manual tokens 
 ### Setup Steps
 
 1. In the AeroFTP connection screen, select **Google Drive** from the protocol list.
-2. Click **Connect**. Your default browser opens to Google's OAuth consent screen.
+2. Enter your **Client ID** and **Client Secret** and click **Sign in with Google Drive**. Your default browser opens to Google's OAuth consent screen.
 3. Sign in with your Google account (or select an already signed-in account).
 4. Review the permissions and click **Allow**. AeroFTP requests access to your Google Drive files.
 5. The browser redirects back to AeroFTP with an authorization code. This is captured automatically -- you do not need to copy or paste anything.
@@ -24,7 +24,7 @@ Token refresh is automatic. When the access token expires (typically after 1 hou
 
 ### Custom OAuth Credentials
 
-By default, AeroFTP uses its own OAuth client for Google Drive. If you prefer to use your own Google Cloud project credentials (for higher API quotas or organizational policies), you can enter a custom **Client ID** and **Client Secret** in **Settings > Cloud Providers > Google Drive**.
+AeroFTP has no built-in OAuth client for Google Drive: it uses the credentials of your own Google Cloud project. Enter the **Client ID** and **Client Secret** in the connection form or in **Settings > Cloud Providers > Google Drive**.
 
 #### Creating your own Google Cloud OAuth credentials (step by step)
 
@@ -44,19 +44,19 @@ By default, AeroFTP uses its own OAuth client for Google Drive. If you prefer to
 1. Open **APIs & Services > OAuth consent screen**.
 2. Choose the user type: **External** (personal use) or **Internal** (Google Workspace).
 3. Fill in the app information: **App name** (AeroFTP), **User support email** (your address), **Developer contact information** (your address). Authorized domains can stay empty for personal use.
-4. Under **Scopes**, click **ADD OR REMOVE SCOPES** and select `.../auth/drive` (full access) or `.../auth/drive.file` (only files AeroFTP creates).
+4. Under **Scopes**, click **ADD OR REMOVE SCOPES** and select `.../auth/drive` (full access) and `.../auth/drive.file`: AeroFTP requests both.
 5. Save and continue. For an External app in testing, add your Google account under **Test users**.
 
 **4. Create the OAuth client ID**
 
 1. Open **APIs & Services > Credentials**.
 2. Click **Create credentials > OAuth client ID**.
-3. Select **Web application** as the type.
-4. Under **Authorized redirect URIs**, add `http://127.0.0.1:18514/callback`. That is the exact address AeroFTP listens on for the Google callback: the port is fixed, not chosen at run time, and the OAuth panel in AeroFTP shows the same string so you can copy it rather than trust this page. An existing `http://127.0.0.1` entry with no port keeps working for a **Desktop app** client, where Google ignores the loopback port, so there is no need to remove it; add the full address as well if your client is a **Web application**, which matches the exact URI.
+3. Select **Desktop app** as the type (recommended: it needs no redirect URI). **Web application** works too, with the next step.
+4. For a **Web application** client, under **Authorized redirect URIs**, add `http://127.0.0.1:18514/callback`. That is the exact address AeroFTP listens on for the Google callback: the port is fixed, not chosen at run time, and the OAuth panel in AeroFTP shows the same string so you can copy it rather than trust this page. An existing `http://127.0.0.1` entry with no port keeps working for a **Desktop app** client, where Google ignores the loopback port, so there is no need to remove it; add the full address as well if your client is a **Web application**, which matches the exact URI.
 5. Click **Create** and copy the **Client ID** and **Client Secret**.
 6. Paste both into **Settings > Cloud Providers > Google Drive** in AeroFTP.
 
-> The full `.../auth/drive` scope gives AeroFTP access to all Drive files; `.../auth/drive.file` restricts it to files AeroFTP itself creates or opens. Choose the narrower scope if you only use AeroFTP for its own uploads.
+> The full `.../auth/drive` scope gives AeroFTP access to all Drive files. AeroFTP always requests it.
 
 ## File Browsing
 
@@ -71,7 +71,7 @@ Google Docs, Sheets, Slides, and other Workspace files appear in the file list w
 
 ### Shared Drives (Team Drives)
 
-If your Google account has access to Shared Drives (formerly Team Drives), they appear alongside your personal My Drive. Shared Drives have their own storage quota and ownership model -- files belong to the organization, not individual users.
+AeroFTP lists your personal My Drive. Shared Drives (formerly Team Drives) are not listed.
 
 ### Files with the Same Name
 
@@ -88,18 +88,11 @@ Star and unstar files directly from the right-click context menu. Starred files 
 
 ### Comments
 
-Add comments to any file via the context menu. Comments are visible to all collaborators who have access to the file in Google Drive.
+Read, add and delete comments on any file via the context menu. Comments are visible to all collaborators who have access to the file in Google Drive.
 
-- Right-click a file and select **Add Comment**.
+- Right-click a file and select **Comments**.
 - A dialog appears where you can type your comment.
 - Comments appear in the Google Drive web interface's comment sidebar.
-
-### Custom Properties
-
-Set key-value properties and file descriptions through the context menu. Properties are stored in Google Drive's file metadata and can be read by other applications via the API.
-
-- Right-click a file and select **Properties**.
-- Add or edit the file description and custom key-value pairs.
 
 ### File Versioning
 
@@ -134,10 +127,10 @@ aeroftp ls --profile "Google Drive" / -l
 aeroftp get --profile "Google Drive" /Documents/report.pdf ./
 
 # Upload a file
-aeroftp put --profile "Google Drive" /Documents/ ./presentation.pptx
+aeroftp put --profile "Google Drive" ./presentation.pptx /Documents/
 
 # Search for files
-aeroftp find --profile "Google Drive" / -n "*.pdf"
+aeroftp find --profile "Google Drive" / --name "*.pdf"
 
 # Show storage quota
 aeroftp df --profile "Google Drive"
@@ -155,12 +148,11 @@ aeroftp ls --profile "Google Drive" / -l --json
 
 | Problem | Cause | Solution |
 | ------- | ----- | -------- |
-| OAuth consent screen shows "unverified app" | Using custom OAuth credentials not yet verified by Google | Click "Advanced" then "Go to app" to proceed, or complete Google's verification process |
-| `403 Rate Limit Exceeded` | Too many API requests in a short period | Wait a few minutes and retry; consider using your own OAuth credentials for higher quotas |
+| OAuth consent screen shows "unverified app" | Your OAuth app is not verified by Google | Click "Advanced" then "Go to app" to proceed, or complete Google's verification process |
+| `403 Rate Limit Exceeded` | Too many API requests in a short period | Wait a few minutes and retry |
 | Files show 0 bytes | Google Workspace files (Docs, Sheets) have no binary size | This is normal -- these files are exported on download |
-| Cannot delete files | Insufficient permissions on a Shared Drive | Verify your access level on the Shared Drive in Google Drive's web interface |
 | Token refresh fails | OAuth tokens revoked or expired | Disconnect and reconnect to Google Drive to re-authorize |
-| `invalid_client` | Wrong custom Client ID/Secret, or the OAuth client is not a "Web application" | Re-check the Client ID and Secret, and confirm the OAuth client type is **Web application** |
+| `invalid_client` | Wrong Client ID or Client Secret | Re-check the Client ID and Secret |
 | `redirect_uri_mismatch` | The address AeroFTP listens on is missing from the authorized redirect URIs, or AeroFTP was not running during authorization | Add `http://127.0.0.1:18514/callback` under the OAuth client's **Authorized redirect URIs**, the value the OAuth panel shows, and keep AeroFTP open while authorizing |
 | `access_denied` | **Allow** was not clicked on the consent screen, or the Google account lacks Drive access / is not a registered test user | Re-run the flow and click **Allow**; for an External app in testing add the account under **Test users** |
 | Large-file upload stalls or daily-limit error | Google Drive enforces a ~750 GB/day upload ceiling per account | Spread very large transfers across days; AeroFTP already uses resumable sessions for files over 5 MB |

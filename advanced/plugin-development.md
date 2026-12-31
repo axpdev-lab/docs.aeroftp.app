@@ -1,13 +1,22 @@
 # Plugin Development
 
-AeroAgent supports a plugin system that extends its tool capabilities with custom scripts. Plugins are installed locally and executed in a sandboxed environment.
+AeroAgent supports a plugin system that extends its tool capabilities with custom scripts. Plugins are installed locally and run as subprocesses with a cleared environment.
 
 ## Plugin Structure
 
-Each plugin lives in a directory under `~/.config/aeroftp/plugins/<plugin-id>/` with the following structure:
+Each plugin lives in its own folder, named after the plugin id, inside the plugins directory:
+
+| Installation | Plugins directory |
+| --- | --- |
+| Linux | `~/.config/aeroftp/plugins/`, or `$XDG_CONFIG_HOME/aeroftp/plugins/` when that variable is set |
+| macOS | `~/Library/Application Support/aeroftp/plugins/` |
+| Windows | `%APPDATA%\aeroftp\plugins\` |
+| Windows portable | `data\aeroftp\plugins\` beside the executable |
+
+A plugin folder has the following structure:
 
 ```
-my-plugin/
+my_plugin/             # Same name as the manifest id
   plugin.json          # Manifest (required)
   my-tool-script.sh    # Tool script(s)
   hook-script.sh       # Hook script(s) (optional)
@@ -43,7 +52,7 @@ The `plugin.json` manifest defines the plugin metadata, tools, and hooks:
         }
       ],
       "dangerLevel": "medium",
-      "command": "my-tool-script.sh"
+      "command": "./my-tool-script.sh"
     }
   ],
   "hooks": [
@@ -78,8 +87,8 @@ The `plugin.json` manifest defines the plugin metadata, tools, and hooks:
 | `description` | string | Yes | What the tool does (shown to the AI model) |
 | `parameters` | array | Yes | Input parameters |
 | `dangerLevel` | string | No | `"safe"`, `"medium"`, or `"high"` (default: `"medium"`) |
-| `command` | string | Yes | Script filename to execute |
-| `integrity` | string | Auto | SHA-256 hash of the script (computed at install time) |
+| `command` | string | Yes | Executable script, relative to the plugin directory, written as `./script.sh`. A bare name is looked up in `PATH`. Absolute paths, `..` and shell metacharacters are refused |
+| `integrity` | string | No | SHA-256 hash of the script, 64 **lowercase** hex characters (the comparison is case-sensitive), checked before each run when present |
 
 ### Parameter Fields
 
@@ -143,16 +152,16 @@ echo "{\"line_count\": $RESULT, \"file\": \"$FILE\"}"
 
 ### Execution Environment
 
-Plugin scripts run in a **sandboxed environment**:
+Plugin scripts run with your user's permissions, under these limits:
 
-- Environment variables are stripped - only minimal safe variables are restored (`PATH`, `HOME`, `LANG`, `TERM`)
-- Working directory is set to a safe location
-- Scripts have a configurable timeout
-- Output is size-limited
+- Environment variables are stripped - only minimal safe variables are restored (`PATH`, `HOME`, `LANG`, `LC_ALL`, `TERM`, `TMPDIR`)
+- The working directory is the plugin directory
+- A script is stopped 30 seconds after AeroFTP has finished writing the arguments to its stdin. Always read stdin to the end: a script that does not can block AeroFTP before that limit starts, when the arguments are larger than the pipe buffer
+- More than 1 MB on stdout is refused. The size is checked when the script ends, and stderr has no limit
 
 ## Hook Events
 
-Hooks allow plugins to react to application events automatically.
+The manifest accepts hooks, but AeroFTP 4.3.1 does not run them. This section describes the manifest format only.
 
 ### Available Events
 
@@ -170,7 +179,7 @@ Hooks allow plugins to react to application events automatically.
 | `event` | string | Yes | Event name to listen for |
 | `command` | string | Yes | Script to execute |
 | `filter` | string | No | Glob pattern to filter (e.g., `"*.csv"`) |
-| `integrity` | string | Auto | SHA-256 hash of the script |
+| `integrity` | string | No | SHA-256 hash of the script |
 
 ### Example Hook Script
 
@@ -188,74 +197,23 @@ echo "$TIMESTAMP,$DIRECTION,$FILE_PATH" >> "$HOME/.config/aeroftp/transfer-log.c
 
 ## SHA-256 Integrity Verification
 
-When a plugin is installed, AeroFTP computes the SHA-256 hash of each tool and hook script. Before every execution, the hash is recomputed and compared:
+When a tool in `plugin.json` has an `integrity` hash, AeroFTP recomputes the SHA-256 of the file with that name in the plugin directory before every execution and compares them. This protects the command only when it is written as `./script.sh`: a bare name runs the program found in `PATH`, which is not the file that was checked. AeroFTP does not write the hash for you:
 
 - If the hash matches, the script executes normally
 - If the hash does not match, execution is blocked and an error is reported
-- If no hash was stored (legacy plugins), the script executes with a warning
-
-This prevents tampering with plugin scripts after installation.
+- If the manifest has no hash, the script executes without this check
 
 ## GitHub Plugin Registry
 
-AeroFTP supports installing plugins from a GitHub-based registry.
+The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry: browsing and installing from it return an error. To install a plugin, create its folder with a `plugin.json` in the [plugins directory](#plugin-structure) of your installation. The folder name must be the same as the manifest `id`: with a different name the plugin is listed, but its tools fail with `Plugin '<id>' not found`. See [Supply chain](/security/supply-chain#plugin-registry).
 
-### Registry Structure
+## Managing Plugins
 
-The registry is a GitHub repository containing plugin packages:
-
-```
-registry/
-  plugins/
-    my-plugin/
-      plugin.json
-      my-tool-script.sh
-    another-plugin/
-      plugin.json
-      tool.py
-  index.json
-```
-
-### `index.json` Format
-
-```json
-{
-  "plugins": [
-    {
-      "id": "my_plugin",
-      "name": "My Plugin",
-      "version": "1.0.0",
-      "author": "Your Name",
-      "description": "Brief description",
-      "download_url": "https://github.com/.../releases/download/v1.0.0/my-plugin.tar.gz",
-      "sha256": "abc123..."
-    }
-  ]
-}
-```
-
-### Installing from Registry
-
-1. Go to **Settings > AeroAgent > Plugins**
-2. Switch to the **Browse** tab
-3. Search for a plugin
-4. Click **Install**
-
-AeroFTP downloads the plugin archive, verifies the SHA-256 checksum, extracts to the plugins directory, and computes integrity hashes for all scripts.
-
-## Plugin Browser UI
-
-The plugin management interface in AI Settings has three tabs:
-
-| Tab | Description |
-|-----|-------------|
-| **Installed** | List of locally installed plugins with enable/disable toggles and remove buttons |
-| **Browse** | Searchable registry of available plugins |
-| **Updates** | Plugins with newer versions available in the registry |
+The **Plugins** tab in the AeroAgent settings lists the installed plugins with their tools and a remove button. To disable a plugin, set `"enabled": false` in its `plugin.json`.
 
 ## Example: Complete Plugin
 
-Here is a complete plugin that provides a word count tool and logs completed transfers:
+Here is a complete plugin that provides a word count tool and declares a transfer hook (not run by AeroFTP 4.3.1):
 
 ### `plugin.json`
 
@@ -279,7 +237,7 @@ Here is a complete plugin that provides a word count tool and logs completed tra
         }
       ],
       "dangerLevel": "medium",
-      "command": "word-count.sh"
+      "command": "./word-count.sh"
     }
   ],
   "hooks": [
@@ -309,6 +267,12 @@ LINES=$(wc -l < "$FILE")
 CHARS=$(wc -c < "$FILE")
 
 echo "{\"words\": $WORDS, \"lines\": $LINES, \"characters\": $CHARS, \"file\": \"$FILE\"}"
+```
+
+AeroFTP runs the script directly, so on Linux and macOS it must be executable. From the plugin folder:
+
+```bash
+chmod +x word-count.sh
 ```
 
 ### `log-transfer.sh`

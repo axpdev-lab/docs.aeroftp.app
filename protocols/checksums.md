@@ -19,12 +19,12 @@ The server-side checksum query does not download a remote file to hash it. Expli
 | Azure Blob | - |  |
 | Swift | - |  |
 | Google Drive | MD5, SHA-1, SHA-256 | Native Google Workspace documents have no byte stream and therefore no digest. |
-| OneDrive | SHA-1, SHA-256, QuickXorHash | Which of the three is present depends on the account: personal OneDrive publishes QuickXorHash, business and SharePoint typically SHA-1 and SHA-256. |
+| OneDrive | QuickXorHash, SHA-1 | QuickXorHash is the only one Microsoft guarantees for both personal and work or school accounts. SHA-1 is reported when the service sends it. Microsoft marks SHA-256 as not supported. |
 | Dropbox | Dropbox content hash | Not a plain file digest: a SHA-256 over the SHA-256 of each 4 MiB block. Comparable only against another Dropbox content hash. |
 | Box | SHA-1 |  |
 | pCloud | MD5, SHA-1, SHA-256 |  |
 | Yandex Disk | MD5 |  |
-| Koofr | Koofr hash | Koofr's own opaque hash. Comparable only against another Koofr hash. |
+| Koofr | Koofr hash | The MD5 of the content, reported under Koofr's own name. AeroFTP compares it only against another Koofr hash. |
 | Backblaze B2 | SHA-1 | Large files and uploads B2 recorded as `unverified:` carry no usable `contentSha1`; those are omitted. |
 | GitHub | Git blob SHA-1 | The git blob SHA-1, computed over `blob <len>\0` + content, so it does not match a plain SHA-1 of the same file. |
 | GitLab | - |  |
@@ -38,7 +38,7 @@ The server-side checksum query does not download a remote file to hash it. Expli
 | kDrive | - |  |
 | Jottacloud | - |  |
 | Drime | - |  |
-| FileLu | - |  |
+| FileLu | MD5 |  |
 | Dosya (native API) | SHA-256 | Only for files uploaded in one request, up to 50 MiB. A file uploaded in parts has no digest. |
 | 4shared | - |  |
 | OpenDrive | - |  |
@@ -81,7 +81,7 @@ The sync engine asks a different question -- "can this digest be compared with a
 
 ## Where this table comes from
 
-This table mirrors `src-tauri/src/providers/checksum_matrix.rs`. The generated table checked by repository tests lives in [`docs/PROTOCOL-FEATURES.md`](https://github.com/axpdev-lab/aeroftp/blob/8b6abd555c818277ea820094ce258f27c88dd708/docs/PROTOCOL-FEATURES.md); this site is maintained alongside it. Connection-specific capabilities can refine that static table: **Proton native mode exposes SHA-1 when present in the signed file attributes**, while official Proton CLI mode exposes no provider checksum.
+This table mirrors `src-tauri/src/providers/checksum_matrix.rs`. The generated table checked by repository tests lives in [`docs/PROTOCOL-FEATURES.md`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.1/docs/PROTOCOL-FEATURES.md); this site is maintained alongside it. Connection-specific capabilities can refine that static table: **Proton native mode exposes SHA-1 when present in the signed file attributes**, while official Proton CLI mode exposes no provider checksum.
 
 ## Comparison and fallback
 

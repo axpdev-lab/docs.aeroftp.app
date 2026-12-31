@@ -76,14 +76,13 @@ No reply goes past the maximum of the model, when AeroFTP knows it.
 - Uses Gemini-native API format
 - **System instruction**: Sent as top-level `system_instruction` field (not as a message)
 - **Code execution**: Supports `executableCode` / `codeExecutionResult` blocks
-- **Context caching**: `gemini_create_cache` for reusing large context prefixes
 
 ### Ollama
 
 - Runs locally, no API key required
 - **Tools, vision and thinking**: read from Ollama for each installed model since AeroFTP 4.3.0. A model that supports tools can use AeroAgent's
 - **Context window**: sized on the conversation, up to what the model allows
-- **Model families**: 8 detected profiles (llama, mistral, phi, gemma, qwen, deepseek, codellama, vicuna) with family-specific prompt styles
+- **Model families**: 8 detected profiles (llama, codellama, deepseek, qwen, mistral, phi, gemma, starcoder) with family-specific prompt styles
 - **GPU monitoring**: `ollama_list_running` shows active models and VRAM usage
 - **Model pull**: Download models from the Ollama registry with streaming progress bar
 
@@ -102,18 +101,18 @@ No reply goes past the maximum of the model, when AeroFTP knows it.
 ### DeepSeek
 
 ::: warning Endpoint Format
-DeepSeek's base URL is `https://api.deepseek.com` without a trailing `/v1`. The `/v1/chat/completions` path is appended by the client.
+DeepSeek's base URL is `https://api.deepseek.com` without a trailing `/v1`. The `/chat/completions` path is appended by the client.
 :::
 
 ### Cohere
 
 ::: warning Compatibility Endpoint
-Cohere uses the compatibility endpoint at `https://api.cohere.com/compatibility/v1`, not the native `/v2` API. Tool format is text-based, not native function calling.
+Cohere uses the compatibility endpoint at `https://api.cohere.com/compatibility/v1`, not the native `/v2` API.
 :::
 
 ### stream_options
 
-The `stream_options: { include_usage: true }` field is included in streaming requests to receive token usage in the final chunk. This field is **excluded** for Cohere and Perplexity, which reject unknown fields.
+The `stream_options: { include_usage: true }` field is included in streaming requests to receive token usage in the final chunk. This field is **excluded** for Cohere, Perplexity and Amazon Bedrock.
 
 ## Provider Profiles
 
@@ -130,9 +129,9 @@ For providers that support reasoning/thinking (Anthropic, OpenAI o3, Gemini, Dee
 | Preset | Token Budget | Use Case |
 |--------|-------------|----------|
 | Off | 0 | Simple queries |
-| Light | 1,024 | Quick reasoning |
-| Balanced | 8,192 | General use |
-| Deep | 32,768 | Complex analysis |
+| Light | 5,000 | Quick reasoning |
+| Balanced | 10,000 | General use |
+| Deep | 25,000 | Complex analysis |
 | Maximum | 100,000 | Full reasoning chain |
 
 A range slider allows fine-tuning between 0 and 100,000 tokens.
@@ -141,7 +140,7 @@ A range slider allows fine-tuning between 0 and 100,000 tokens.
 
 Any OpenAI-compatible API can be added as a Custom provider:
 
-1. Go to **Settings > AeroAgent > Providers**
+1. Open **AI Settings** with the gear icon in AeroAgent and choose **Providers**
 2. Click **Add Provider** or use the **Provider Marketplace**
 3. Select **Custom**
 4. Enter the base URL and API key

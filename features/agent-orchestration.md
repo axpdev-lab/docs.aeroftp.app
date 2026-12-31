@@ -48,7 +48,7 @@ aeroftp-cli ai-models --json
 ]
 ```
 
-The `source` field indicates where the API key comes from: `vault` (desktop app), `env` (environment variable), or `vault+env` (both). The API key itself is never included in the output.
+The `source` field indicates where the API key comes from: `vault` (desktop app), `env` (environment variable), `vault+env` (both), or `local` (Ollama, which needs no key). The API key itself is never included in the output.
 
 ## Provider Resolution Order
 

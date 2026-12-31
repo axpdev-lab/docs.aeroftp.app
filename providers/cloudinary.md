@@ -17,24 +17,24 @@ description: Connect Cloudinary to AeroFTP using cloudname + API key + secret au
 | Cloud Name | From Cloudinary dashboard > Account Details |
 | API Key | From the same panel |
 | API Secret | From the same panel |
-| Auth | Cloudname + key + secret triple (URL-encoded auth) |
+| Auth | HTTP Basic with the API key and secret |
 
 ## How to Connect
 
 1. Sign up at [cloudinary.com](https://cloudinary.com) and create a media library.
 2. From the dashboard, copy your **Cloud Name**, **API Key**, and **API Secret**.
-3. In AeroFTP, open **Discover Services** and pick **Cloudinary** from the **Photo & Media** tier.
+3. In AeroFTP, open **Discover Services** and pick **Cloudinary** under **Media Services**.
 4. Enter the three credentials.
-5. Click **Connect**. AeroFTP authenticates and lists the asset folders or tag-based pseudo-folders depending on your account plan.
+5. Click **Connect**. AeroFTP authenticates and lists your folders.
 
 ## Features
 
-- **Asset folders (paid plans)**: Cloudinary's native "Asset Folders" appear as standard directories. Create / rename / move with the standard tools.
-- **Tag-based pseudo-folders (free plan)**: Free Cloudinary accounts do not expose Asset Folders. AeroFTP uses Cloudinary's `tags` field as a pseudo-folder model so you can still organize uploads by category.
-- **Listing**: Uses `/resources/by_asset_folder` and `/folders` endpoints when Asset Folders are available, falling back to tag-based listing on free plans.
-- **Upload**: Direct upload via `/resources/{type}/upload` with multipart streaming and SHA-256 deduplication.
-- **Download**: Direct CDN URLs (`https://res.cloudinary.com/<cloud_name>/...`) with transformation passthrough.
-- **CDN transformations**: Append `f_auto` (format auto), `q_auto` (quality auto), `w_300,h_300,c_fill` (resize-and-crop) to share links to leverage Cloudinary's transformation pipeline.
+- **Dynamic folders**: Cloudinary's native "Asset Folders" appear as standard directories. Create / rename / move with the standard tools.
+- **Fixed folders**: On accounts in Cloudinary's older fixed-folder mode, the folders come from the prefix of each asset's `public_id`. AeroFTP detects the mode when it lists.
+- **Listing**: Uses `/resources/by_asset_folder` and `/folders` endpoints, falling back to `public_id` prefix listing on accounts in fixed-folder mode.
+- **Upload**: Direct upload via `/auto/upload`, where Cloudinary picks the resource type. The transfer queue sends files of 100 MiB or more in 20 MiB chunks. AeroCloud background sync sends every file in a single request.
+- **Download**: Direct CDN URLs (`https://res.cloudinary.com/<cloud_name>/...`). Only publicly addressable assets (delivery type `upload`) are supported.
+- **No share links**: AeroFTP does not create Cloudinary share links. Copy delivery URLs, with any transformations, from the Cloudinary dashboard.
 - **AI media services**: Auto-tagging, content-aware cropping, and format optimization remain accessible from Cloudinary's web dashboard. AeroFTP focuses on the storage layer.
 
 ## Free Tier
@@ -57,8 +57,7 @@ aeroftp-cli sync --profile "MyCloudinary" ./marketing /uploads/marketing
 ## Tips
 
 - The **API Secret** is signing material for protected URLs. Keep it in the vault; never embed it in front-end code.
-- Cloudinary distinguishes `image`, `video`, and `raw` resource types. AeroFTP routes uploads automatically based on file extension; raw files (PDFs, archives) go to the `raw` type to avoid unwanted transformations.
-- Free-plan accounts do not have Asset Folders. The pseudo-folder model is transparent in the UI but assets remain flat in Cloudinary's native dashboard.
+- Cloudinary distinguishes `image`, `video`, and `raw` resource types. AeroFTP uploads with the `auto` type, so Cloudinary chooses one from the file itself.
 - Use AeroSync's "skip identical" mode when bulk-uploading marketing assets to avoid burning the upload quota on retries.
 
 ## Common Issues
@@ -66,9 +65,7 @@ aeroftp-cli sync --profile "MyCloudinary" ./marketing /uploads/marketing
 | Problem | Cause | Solution |
 | ------- | ----- | -------- |
 | `401 Unauthorized` | Wrong cloud name / key / secret | Double-check all three values in the dashboard and reconnect. |
-| Folders missing from listing | Free plan, no Asset Folders | Switch to tag-based pseudo-folders or upgrade your plan. |
 | `420 Rate limited` | Burst upload exceeded plan throughput | Reduce parallel uploads (`--parallel 2`) and retry. |
-| Transformations not applied | Share link uses raw URL | Append `tr:` parameters to the share link or configure auto-transformations in the dashboard. |
 
 ## Related Documentation
 

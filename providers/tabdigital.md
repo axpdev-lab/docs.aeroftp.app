@@ -13,10 +13,10 @@ description: Connect TAB.DIGITAL to AeroFTP using its Nextcloud-as-a-Service Web
 
 | Field | Value |
 | --- | --- |
-| WebDAV URL | `https://cloud.tab.digital/remote.php/dav/files/{username}/` |
+| WebDAV URL | `https://fie.nl.tab.digital/remote.php/dav/files/{username}/` (default; the regional subdomain can be changed under **Advanced**) |
 | Username | Your TAB.DIGITAL account username (or email-based identifier) |
 | Password | Your account password or app token |
-| OCS Endpoint | `https://cloud.tab.digital/ocs/v2.php/` (automatic) |
+| OCS Endpoint | `https://fie.nl.tab.digital/ocs/v2.php/` (automatic) |
 | Port | 443 (HTTPS) |
 
 ## Why Use AeroFTP with TAB.DIGITAL
@@ -32,16 +32,16 @@ description: Connect TAB.DIGITAL to AeroFTP using its Nextcloud-as-a-Service Web
 1. Sign up at [tab.digital](https://tab.digital) and confirm your account.
 2. Open AeroFTP and pick **TAB.DIGITAL** from the **WebDAV** tier in **Discover Services**.
 3. Enter your username (or email-based account identifier) and password / app token.
-4. Confirm the default DAV path: `https://cloud.tab.digital/remote.php/dav/files/{username}/`. AeroFTP auto-substitutes `{username}`.
+4. Confirm the default DAV path: `https://fie.nl.tab.digital/remote.php/dav/files/{username}/`. AeroFTP auto-substitutes `{username}`. `fie.nl` is one of several regional hosts: if your account is on another one (for example `fie.de`, `fie.it`, `fie.se` or `fie.lv`), change the host under **Advanced** first.
 5. Click **Connect** and save the profile.
 
 ## Features
 
 - **Native WebDAV**: list, upload, download, mkdir, rename, delete, move all use the standard WebDAV verbs (PROPFIND, PUT, GET, MOVE, MKCOL, DELETE).
 - **OCS share links**: native share-link generation with optional password and expiry through Nextcloud's OCS API. The OCS badge in the IntroHub `ServerCard` confirms the OCS API is reachable.
-- **Trash recovery**: TAB.DIGITAL's WebDAV exposes the standard Nextcloud trash endpoint at `/remote.php/dav/trashbin/{username}/trash/`. AeroFTP's WebDAV provider lists the trash folder when navigating up from root.
+- **Trash recovery**: TAB.DIGITAL's WebDAV exposes the standard Nextcloud trash endpoint at `/remote.php/dav/trashbin/{username}/trash/`. The **View Trash** button opens it, to restore or permanently delete items.
 - **Real-time quota**: AeroFTP polls the standard WebDAV quota properties (`{DAV:}quota-used-bytes`, `{DAV:}quota-available-bytes`) for the storage badge in the StatusBar.
-- **healthCheckUrl preset**: Server Health Check probes TAB.DIGITAL's status endpoint to surface DNS / TCP / TLS / HTTP latency in IntroHub Pro.
+- **healthCheckUrl preset**: Server Health Check probes `https://tab.digital` to surface DNS / TCP / TLS / HTTP latency in IntroHub Pro.
 
 ## Recommended Defaults
 

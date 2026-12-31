@@ -14,11 +14,11 @@ AeroFTP is available for **Linux**, **Windows**, and **macOS**. All packages are
 
 | Requirement | Minimum | Recommended |
 | --- | --- | --- |
-| **Disk space** | ~120 MB installed | 200 MB (including cache) |
+| **Disk space** | ~600 MB installed (Linux `.deb`) | Additional space for cache |
 | **RAM** | 256 MB | 512 MB or more |
 | **OS (Linux)** | Ubuntu 22.04, Fedora 38, Arch (current) | Ubuntu 24.04+ or equivalent |
 | **OS (Windows)** | Windows 10 (1709+) | Windows 11 |
-| **OS (macOS)** | macOS 12 Monterey | macOS 14+ |
+| **OS (macOS)** | macOS 10.13 (Intel), macOS 11 (Apple Silicon) | macOS 14+ |
 | **Linux runtime** | WebKitGTK 4.1 (`libwebkit2gtk-4.1`) | Included in most desktop distributions |
 
 > **Note:** On Linux, AeroFTP requires the WebKitGTK 4.1 runtime library. Most desktop distributions (Ubuntu, Fedora, Arch with a desktop environment) include it by default. See the [Linux installation guide](linux.md) for manual installation commands if needed.
@@ -71,7 +71,7 @@ After the update, interrupted uploads start again from zero, once. With several 
 
 ## File Associations
 
-AeroFTP registers itself as the handler for `.aerovault` encrypted container files. Double-clicking an `.aerovault` file in your operating system's file manager will open it directly in AeroFTP's vault browser.
+AeroFTP registers itself as the handler for `.aerovault`, `.aerozip`, `.aeroftp`, `.aeroftp-keystore` and `.aeroftp-script` files. Double-clicking an `.aerovault` file in your operating system's file manager will open it directly in AeroFTP's vault browser.
 
 The **File associations** panel, under **Settings > File Handling**, shows which file types open with AeroFTP and lets you change them. The operating system stays the source of truth: use **Refresh** after changing a default outside AeroFTP. On Windows the installer registers the file associations, but Windows still requires a user choice: open **Settings > Apps > Default apps** and pick AeroFTP for the AeroFTP file types, or use **Open with** on a file once.
 

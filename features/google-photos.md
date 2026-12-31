@@ -69,7 +69,7 @@ https://www.googleapis.com/auth/photoslibrary.appendonly
 ### Step 3: Connect in AeroFTP
 
 1. Open AeroFTP
-2. Go to **Discover Services** > **Media Services** > **Google Photos**
+2. Open a saved Google Photos profile. **Google Photos is not offered in Add Service at the moment**, so a new connection cannot be started from there
 3. The Client ID and Client Secret are **automatically filled** from your Google Drive configuration
 4. Click **"Sign in with Google Photos"**
 5. Your browser opens with the Google consent screen

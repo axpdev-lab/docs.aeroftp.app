@@ -2,7 +2,7 @@
 
 <ProviderPlanCard id="aws-s3" />
 
-Amazon S3 (Simple Storage Service) is the original S3 implementation and the de facto standard for cloud object storage. AeroFTP includes a built-in AWS S3 preset with automatic endpoint configuration for 30+ regions.
+Amazon S3 (Simple Storage Service) is the original S3 implementation and the de facto standard for cloud object storage. AeroFTP includes a built-in AWS S3 preset with automatic endpoint configuration for 28 regions.
 
 ## Connection Settings
 
@@ -17,7 +17,7 @@ Amazon S3 (Simple Storage Service) is the original S3 implementation and the de 
 ## How to Connect
 
 1. Open AeroFTP.
-2. Select **Amazon S3** from the S3 provider presets.
+2. Select **Amazon Web Services (AWS)** from the S3 provider presets.
 3. Enter your Access Key ID and Secret Access Key.
 4. Select the region where your bucket is located.
 5. Enter the bucket name.
@@ -26,7 +26,7 @@ Amazon S3 (Simple Storage Service) is the original S3 implementation and the de 
 ## Features
 
 - **Full S3 operations**: Upload, download, rename, move, delete, and create folders.
-- **30+ regions**: Automatic endpoint configuration for all AWS regions.
+- **28 regions**: Automatic endpoint configuration for the AWS regions in the list.
 - **Multipart upload**: Large files are uploaded in chunks for reliability.
 - **Server-side copy**: Move and copy files without downloading.
 - **Bucket versioning**: Access previous object versions if enabled on the bucket.

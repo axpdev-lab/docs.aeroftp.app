@@ -25,7 +25,7 @@ Limitations:
 
 The **Remote Path** determines where the connection opens. If it is outside a separate **Overlays Path**, the initial listing stays in plaintext and entering the encrypted folder starts unlocking. An empty Overlays Path uses the saved profile's Remote Path as the scope. Quick Connect uses its actual landing path to decide whether it is inside that scope.
 
-Entries whose names do not decrypt stay out of the decrypted view, and since AeroFTP 4.2.9 their count is reported in the app, the CLI and MCP (`crypt_notice`; in the MCP server it is an observation from when the connection unlocked the overlay, not a live count, and it counts only entries directly in the bound folder). rclone crypt derives a key from any password, so when no entry decrypts at all, the notice also asks you to check the password and salt: use the original plaintext password and salt, not the obscured values shown in `rclone.conf` (rclone stores them obscured, and AeroFTP does not un-obscure what you type, so a pasted obscured value derives a different key). See [AeroCrypt: entries that do not decrypt](/features/aerocrypt#entries-that-do-not-decrypt).
+Entries whose names do not decrypt stay out of the decrypted view, and since AeroFTP 4.2.9 their count is reported in the app, the CLI and MCP (`crypt_notice`; in the MCP server it is an observation from when the connection unlocked the overlay, not a live count, and it counts only entries directly in the bound folder). rclone crypt derives a key from any password, so when no entry decrypts at all, the notice also asks you to check the password and salt: `rclone.conf` stores them obscured, so say how you entered the value: **Typed**, or **Pasted from rclone.conf (obscured)** in the app, and `--password-form` and `--salt-form` with `rclone-crypt put` in the CLI. The wrong choice derives a different key. See [AeroCrypt: entries that do not decrypt](/features/aerocrypt#entries-that-do-not-decrypt).
 
 ## Security model
 
@@ -45,14 +45,37 @@ AeroFTP does not send encryption passwords to any external service. For objects 
 ```bash
 # encrypt and upload a file in the rclone crypt format
 AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
-  rclone-crypt put ./report.pdf _ /encrypted
+  rclone-crypt put ./report.pdf _ /encrypted --password-form clear
 
 # verify a local directory against an encrypted rclone remote
 AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
-  cryptcheck _ ./local /encrypted --checksum
+  cryptcheck _ ./local /encrypted --password-form clear
 ```
 
-Passwords come from the environment (`AEROFTP_RCLONE_CRYPT_PASSWORD`, plus an optional secondary salt), never the command line. The GUI provides the full browse, download and upload surface for rclone crypt remotes in the dual panel; the CLI focuses on the write (`put`) and integrity (`cryptcheck`) paths, and `--filename-encryption standard|off|obfuscate` matches rclone's modes. See [CLI Commands](/cli/commands) for the full flags.
+Pass the password through the environment (`AEROFTP_RCLONE_CRYPT_PASSWORD`; the optional salt is `AEROFTP_RCLONE_CRYPT_SALT` for `put` and `AEROFTP_RCLONE_CRYPT_PASSWORD2` for `cryptcheck`), so it stays out of the command line. The matching flags exist too. The GUI provides the full browse, download and upload surface for rclone crypt remotes in the dual panel; the CLI focuses on the write (`put`) and integrity (`cryptcheck`) paths, and `--filename-encryption standard|off|obfuscate` matches rclone's modes. See [CLI Commands](/cli/commands) for the full flags.
+
+For `rclone-crypt put` and `cryptcheck`, `--password-form` and `--salt-form` take `auto` (the default), `clear` (as typed) or `obscured` (as in `rclone.conf`):
+
+```bash
+# the password was copied from rclone.conf
+AEROFTP_RCLONE_CRYPT_PASSWORD='<obscured value>' aeroftp-cli --profile "S3" \
+  rclone-crypt put ./report.pdf _ /encrypted --password-form obscured
+```
+
+State the form whenever you know it: `clear` for a value you type, `obscured` for one copied from `rclone.conf`. `auto` is only a guess. A long typed password that also happens to be a valid obscured value is read as obscured without an error, and the files are then encrypted with a different key from the one your password gives in rclone.
+
+`auto` stops with an error only when a value of 22 characters or more would reveal to a very short text, for example the obscured empty salt that rclone writes in `rclone.conf`: pass `--salt-form obscured` for it.
+
+`--password-form obscured` refuses a password that reveals to two characters or fewer. If your rclone password has one or two characters, give it in plain text with `--password-form clear`. An empty password is not accepted.
+
+For a password and salt already stored in a profile, `crypt set-form` records their forms. It accepts only `clear` or `obscured`, and the first time it needs both flags, even when the profile has no salt:
+
+```bash
+# password copied from rclone.conf, no salt or a salt stored as typed
+aeroftp-cli --profile "S3" crypt set-form --password-form obscured --salt-form clear
+```
+
+Use `--salt-form obscured` when the salt (`password2`) was copied from `rclone.conf` too. Once both forms are recorded, you can change one of them on its own.
 
 ## AeroCrypt, rclone crypt and AeroVault
 

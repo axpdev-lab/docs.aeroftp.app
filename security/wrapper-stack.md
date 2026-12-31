@@ -65,7 +65,7 @@ A format that lives for years must be able to swap an algorithm without breaking
 | `compression` | `zstd` | 1 |
 | `crypt` | `aes-256-gcm-siv` | 1 |
 | `cipher_hash` | `blake3-256` | 1 |
-| `ecc` | `reed-solomon` (v4, non-critical extension) | 2 |
+| `ecc` | `reed-solomon` (v4, non-critical extension) | 1 |
 
 ::: info Naming: EC, not ECC
 In prose, error correction is abbreviated **EC**, and **ECC** is left to mean Elliptic Curve Cryptography. The `ecc` wrapper above is the Reed-Solomon parity that repairs a damaged vault, not an elliptic-curve primitive: the AeroVault format uses none at all, its cipher is AES-256-GCM-SIV and its hash is BLAKE3, both named in the table. The field keeps its `ecc` spelling because it identifies something rather than describing it: it is a wire-format name, and renaming it would change the format.

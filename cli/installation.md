@@ -6,7 +6,7 @@ The `aeroftp-cli` command-line interface is a standalone Rust binary built from 
 - **27 native provider integrations**: Dosya, Google Drive, Dropbox, OneDrive, MEGA, Box, pCloud, Filen, Zoho WorkDrive, Internxt, kDrive, Koofr, Jottacloud, FileLu, Yandex Disk, OpenDrive, 4shared, Drime Cloud, GitHub, GitLab, Immich, and the rest of the [inventory](/protocols/overview)
 - **65 presets**: AWS S3, Backblaze B2, Cloudflare R2, Wasabi, Storj, MinIO, Coritan Object Storage, Scaleway Object Storage, STRG, Telnyx, Edge Storage, Altare U3, Hetzner Storage Box, Nextcloud, Murena Workspace, Seafile, InfiniCLOUD, Jianguoyun, CloudMe, SourceForge, and the others in the catalog
 
-URL-based connections are available for the transport protocols and direct-auth native providers. The desktop app accepts the same URLs. See [Launch arguments](/cli/launch-arguments). OAuth-based providers (Google Drive, Dropbox, OneDrive, Box, pCloud, Zoho WorkDrive, Yandex Disk, 4shared, Drime) are accessed via vault `--profile` after GUI or supported headless authorization. See [profile setup](/cli/commands#profile-add-and-headless-authorization).
+URL-based connections are available for the transport protocols and direct-auth native providers. The desktop app accepts the same URLs. See [Launch arguments](/cli/launch-arguments). OAuth-based providers (Google Drive, Dropbox, OneDrive, Box, pCloud, Zoho WorkDrive, Yandex Disk, 4shared) are accessed via vault `--profile` after GUI or supported headless authorization. See [profile setup](/cli/commands#profile-add-and-headless-authorization).
 
 ## Included with Every Desktop Package
 
@@ -156,10 +156,9 @@ The CLI automatically adapts its output based on the terminal environment:
 | Condition | Colors | Progress Bars | Summary Lines |
 |-----------|--------|---------------|---------------|
 | Interactive TTY | Enabled | Enabled | stdout |
-| Piped to file/program | Disabled | Hidden | stderr |
+| stderr redirected to a file/program | Disabled | Hidden | stderr |
 | `NO_COLOR=1` env var | Disabled | Hidden | stderr |
 | `CLICOLOR=0` env var | Disabled | Hidden | stderr |
-| `--no-color` flag | Disabled | Hidden | stderr |
 
 ### NO_COLOR Standard
 
@@ -179,14 +178,14 @@ The `CLICOLOR` variable is also respected. When `CLICOLOR=0`, colors are suppres
 ### Progress Bar Behavior
 
 File transfer progress bars (powered by the `indicatif` crate) are shown only when:
-1. stdout is connected to a TTY
+1. stderr is connected to a TTY (or `CLICOLOR_FORCE` is set)
 2. Colors are not disabled
 
 In CI/CD environments or when piping output, use `--json` for machine-readable progress instead.
 
 ## SIGPIPE Handling
 
-On Unix systems, the CLI installs a `SIGPIPE` handler at startup via `libc::signal(SIGPIPE, SIG_DFL)`. This ensures proper pipe compliance - if you pipe output to a program that closes early (e.g., `head`), the CLI terminates cleanly instead of printing a broken pipe error:
+On Unix systems, `SIGPIPE` stays ignored, so a network peer that hangs up is an ordinary error and does not end the process. The CLI's own output is the exception: if you pipe output to a program that closes early (e.g., `head`), the CLI terminates cleanly instead of printing a broken pipe error:
 
 ```bash
 # Works correctly - CLI exits when head has enough lines
@@ -223,4 +222,4 @@ echo $?  # 0 if successful, 1 if unreachable, 6 if auth failed
 
 ## Double Ctrl+C
 
-The first `Ctrl+C` sends a graceful cancellation signal, allowing in-progress transfers to clean up. A second `Ctrl+C` within 2 seconds forces immediate exit with code 130. This prevents the CLI from hanging if a server is unresponsive during shutdown.
+The first `Ctrl+C` sends a graceful cancellation signal, allowing in-progress transfers to clean up. A second `Ctrl+C`, at any time after the first, forces immediate exit with code 130. This prevents the CLI from hanging if a server is unresponsive during shutdown.

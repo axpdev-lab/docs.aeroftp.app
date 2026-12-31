@@ -27,13 +27,8 @@ AeroFTP includes a **MEGAcmd (local WebDAV)** Discover preset that pre-fills the
    ```
    login your-email@example.com
    ```
-3. Start the WebDAV bridge on the default mountpoint:
-   ```
-   webdav /
-   ```
-   This serves the entire account root over WebDAV. To expose only a subtree, replace `/` with the path you want.
-4. Close the MEGAcmd terminal window. The WebDAV server keeps running in the background as long as the MEGAcmd daemon is alive.
-5. In AeroFTP, open Discover, pick **MEGAcmd (local WebDAV)**, and connect. No credentials are needed.
+3. In AeroFTP, open Discover, pick **MEGAcmd (local WebDAV)**, and connect. No credentials are needed. AeroFTP runs `mega-webdav /` itself to start the bridge and read its address, so there is no manual step.
+4. You can close the MEGAcmd terminal window. The WebDAV server keeps running in the background as long as the MEGAcmd daemon is alive.
 
 ## Anonymous Authentication
 

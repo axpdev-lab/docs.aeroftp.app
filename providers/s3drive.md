@@ -13,7 +13,7 @@ description: Connect AeroFTP to S3Drive (Storj-backed S3-compatible cloud, 12 GB
 |-------|---------|-------|
 | Endpoint | `https://storage.kapsa.io` | S3Drive's public S3 gateway. Override in Advanced if your account points elsewhere. |
 | Region | `us-east-1` | Standard placeholder for non-AWS S3 endpoints. |
-| Path-style addressing | Disabled | Virtual-hosted style; S3Drive provisions per-account buckets at the gateway. |
+| Path-style addressing | Enabled | The bucket name goes in the path, not in the hostname. |
 | Access key ID | From S3Drive | Setup with Rclone -> `access_key_id`. |
 | Secret access key | From S3Drive | Setup with Rclone -> `secret_access_key`. |
 | Bucket | From S3Drive | The bucket created for your account. |
@@ -31,9 +31,7 @@ description: Connect AeroFTP to S3Drive (Storj-backed S3-compatible cloud, 12 GB
 
 The Discover preset surfaces a numbered checklist above the credential fields with a link straight to the S3Drive Setup with Rclone documentation, so you do not need to keep this page open during the first connect.
 
-## Why S3Drive shows up as Beta
-
-AeroFTP currently classes S3Drive as a Beta provider for sync purposes:
+## What the gateway covers
 
 - The S3 gateway exposes everything AeroFTP needs for transfer and AeroSync (range reads, multipart upload, prefix listing).
 - Storage quota is not exposed via the gateway, so anything that depends on it (the storage bar, dedup-aware footer) defers to "Unknown" for S3Drive profiles.
@@ -44,7 +42,7 @@ If quota / share links matter for your workflow, run S3Drive alongside [Storj](/
 ## Tips
 
 - S3Drive's gateway speaks the S3 multi-thread chunk parallel download path, so files larger than the cutoff (default 250 MiB) automatically use ranged parallel streams when `--multi-thread-streams N` is set.
-- For backup workflows, pair S3Drive with the **Backup** AeroSync preset (full SHA-256 checksum) - the gateway returns ETag headers AeroSync can compare against locally.
+- For AeroSync, use a profile that compares size and modification time. The ETag an S3 gateway returns is not a SHA-256, so it cannot confirm that a remote file matches the local one.
 - If you regenerate credentials in the S3Drive app, edit the saved profile in AeroFTP and paste the new key / secret; the bucket and endpoint stay the same.
 
 ## Related

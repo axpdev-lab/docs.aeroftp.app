@@ -109,12 +109,12 @@ That separation is deliberate: AeroFTP does not hide security failures behind a 
 
 If you want delta sync to work reliably:
 
-- use SFTP with SSH keys
+- use SFTP with an SSH key, or a password saved in the profile
 - verify `rsync --version` on the remote host
 - keep the same account and remote path stable between runs
 - prefer servers with predictable Unix tooling and standard OpenSSH behavior
 
-If your server is a NAS appliance, the deciding factor is usually not the brand. It is whether your saved profile uses key auth and whether the box exposes a usable `rsync` binary to that SSH account.
+If your server is a NAS appliance, the deciding factor is usually not the brand. It is whether your saved profile holds an SSH key or a saved password, and whether the box exposes a usable `rsync` binary to that SSH account.
 
 ## Developer Notes
 

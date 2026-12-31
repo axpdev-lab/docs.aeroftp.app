@@ -11,16 +11,16 @@ After [installing](installation.md) AeroFTP, launch it from your application men
 
 ## 2. The Connection Screen
 
-Once loaded, you arrive at the **connection screen**. On a fresh install this area will be empty. After you save servers, their cards will appear here for one-click reconnection.
+Once loaded, you arrive at the **connection screen**. On a fresh install the **My Servers** tab is empty. After you save servers, their cards appear there.
 
-At the top of the screen you will find the **protocol selector** -- a categorized grid of every supported protocol. Below the selector are the connection input fields that adapt based on your chosen protocol.
+The **Add Service** tab beside it is the catalog of protocols and providers. Choosing one opens a connection form whose fields match that service.
 
 ![Main connection screen with empty saved servers area and protocol selector at the top](/images/quick-start-connection-screen.png)
 <!-- SCREENSHOT: The connection screen on first launch. Show the protocol selector bar at top (collapsed state), the empty saved-servers area with placeholder text, and the connection form fields below. Use the Dark theme for consistency. -->
 
 ## 3. Choose a Protocol
 
-Click the **protocol selector** to expand the full protocol grid. Choose a connection family, then follow the authentication fields for the selected provider:
+Open the **Add Service** tab. Choose a connection family, then follow the authentication fields for the selected provider:
 
 | Category | Protocols | Authentication |
 | --- | --- | --- |
@@ -29,30 +29,36 @@ Click the **protocol selector** to expand the full protocol grid. Choose a conne
 | **S3-Compatible** | AWS S3, Backblaze B2, Wasabi, Cloudflare R2, DigitalOcean Spaces, Storj, and more | Access Key + Secret Key |
 | **WebDAV** | Nextcloud, Seafile, CloudMe, or custom WebDAV servers | Host + username/password |
 
-Each protocol card displays a provider logo and name. Hover over a card to see a brief description. Click a card to select it and load the appropriate connection fields.
+Click a service to open its connection form.
 
 ![Protocol selector expanded showing all categories: Servers, Cloud OAuth, S3, WebDAV](/images/quick-start-protocol-selector.png)
 <!-- SCREENSHOT: The protocol selector fully expanded, showing the grid of protocol cards organized by category. Every protocol card visible with its logo. Dark theme. -->
 
 ## 4. Enter Connection Details (SFTP Example)
 
-For this guide, select **SFTP** from the Servers category. The connection form will display four fields:
+For this guide, select **SFTP** in **Add Service**. The connection form will display four fields:
 
 - **Host**: Enter your server hostname or IP address (e.g., `nas.example.com` or `192.168.1.100`)
 - **Port**: Defaults to `22` for SFTP. Change only if your server uses a non-standard port.
 - **Username**: Your SSH account username
-- **Password**: Your SSH password or key passphrase
+- **Password**: Your SSH account password
 
-Fill in all four fields. If your server uses key-based authentication, AeroFTP will attempt to load your default SSH keys from `~/.ssh/`.
+If your server uses key-based authentication, expand **SSH Authentication** and select the private key file: AeroFTP does not load the default keys in `~/.ssh/` by itself. If the key is encrypted, enter its passphrase in **Key Passphrase**, not in **Password**. Leave **Password** empty unless the server asks for it as well.
 
 ![Connection fields filled in for an SFTP connection with host, port, username, and password](/images/quick-start-sftp-fields.png)
-<!-- SCREENSHOT: The connection form with SFTP selected. Fields filled in: Host = "nas.example.com", Port = "22", Username = "admin", Password = dots (masked). The Connect button is visible and enabled at the bottom. Dark theme. -->
+<!-- SCREENSHOT: The connection form with SFTP selected. Fields filled in: Host = "nas.example.com", Port = "22", Username = "admin", Password = dots (masked). The Save button is visible and enabled at the bottom. Dark theme. -->
 
-> **Cloud providers:** For OAuth-based services like Google Drive or Dropbox, the form shows an **Authorize** button instead of username/password fields. Clicking it opens your browser to complete the OAuth login flow. No manual credentials are needed.
+> **Cloud providers:** For OAuth-based services like Google Drive or Dropbox, the form asks for the **Client ID** and **Client Secret** of your own app at that provider, then a **Sign in with** button opens your browser to complete the OAuth login. The [setup guides](/providers/) explain how to create the app.
 
-## 5. Connect
+## 5. Save and Connect
 
-Click the **Connect** button. AeroFTP initiates the SSH handshake with the remote server.
+1. Optionally give the connection a memorable name
+2. Click **Save**. This saves the profile and does not connect yet
+3. In **My Servers**, use the connect button on the new card
+
+AeroFTP then initiates the SSH handshake with the remote server.
+
+Saved credentials are stored in AeroFTP's **encrypted vault**. The automatic-mode passphrase normally lives in the OS keyring; without a working keyring, it can live in a file protected by OS permissions. Enable a master password for cryptographic protection independent of the keyring. See [credential storage](/security/credentials) for the key modes.
 
 ### First-Time Host Key Verification (SFTP)
 
@@ -62,7 +68,7 @@ When connecting to an SFTP server for the first time, AeroFTP displays a **TOFU 
 - The key type (e.g., ED25519, RSA)
 - A warning that the host is not yet in your known hosts database
 
-Verify the fingerprint matches your server's actual host key, then click **Accept** to trust it. The key is stored locally and verified on all subsequent connections. If the key ever changes unexpectedly, AeroFTP will display a prominent **MITM warning**.
+Verify the fingerprint matches your server's actual host key, then click **Trust This Host**. The key is stored in `~/.ssh/known_hosts` and verified on all subsequent connections. If the key ever changes unexpectedly, AeroFTP will display a prominent **MITM warning**.
 
 ![TOFU host key verification dialog showing the server fingerprint](/images/quick-start-tofu-dialog.png)
 <!-- SCREENSHOT: The host key verification dialog for a first-time SFTP connection. Show the SHA-256 fingerprint, key type badge, the warning text about unknown host, and the Accept/Reject buttons. Dark theme. -->
@@ -74,7 +80,7 @@ After successful authentication, the **dual-pane file manager** appears:
 - **Left panel**: Your local filesystem, starting at your home directory
 - **Right panel**: The remote server, starting at your SSH user's home directory
 
-Both panels display files with sortable columns: Name, Size, Date Modified, Type, and Permissions. A breadcrumb path bar at the top of each panel shows your current location.
+Both panels show the Name, Size and Modified columns by default; other columns can be turned on. A breadcrumb path bar at the top of each panel shows your current location.
 
 ![Connected dual-pane view with local files on the left and remote files on the right](/images/quick-start-connected.png)
 <!-- SCREENSHOT: The full AeroFTP window after a successful SFTP connection. Left panel showing local home directory files, right panel showing remote server files. Session tab visible at the top of the remote panel. Status bar at the bottom showing protocol and host info. Dark theme. -->
@@ -84,7 +90,7 @@ Both panels display files with sortable columns: Name, Size, Date Modified, Type
 There are several ways to move files between local and remote:
 
 - **Drag and drop**: Drag files or folders from one panel to the other
-- **Double-click**: Opens files locally or downloads remote files
+- **Double-click**: Previews the files AeroFTP can show, and does nothing on the others. **Double-click action** in Settings changes it to transfer the file instead. A local ZIP, 7z, RAR or TAR archive (compressed TAR included) always opens in the [archive browser](/features/archives#archive-browser)
 - **Context menu**: Right-click a file and select **Upload** or **Download**
 - **Keyboard**: Select files and use the toolbar buttons
 
@@ -98,39 +104,26 @@ During a transfer, a **progress bar** appears showing:
 ![File transfer in progress with progress bar showing speed and ETA](/images/quick-start-transfer.png)
 <!-- SCREENSHOT: A file transfer in progress. Show the transfer progress bar at the bottom of the window with percentage, speed (e.g., "12.4 MB/s"), ETA, and the filename. Both panels visible above. Dark theme. -->
 
-## 8. Save the Connection
+## 8. Reconnect from Saved Servers
 
-After connecting successfully, save your server profile so you can reconnect instantly next time:
+Next time you launch AeroFTP, your saved servers appear as **cards** on the connection screen. Each card displays the server name, protocol badge, and host. Use the connect button on a card to reconnect with stored credentials.
 
-1. Navigate to **File > Save Connection** in the titlebar menu
-2. Optionally give the connection a memorable name
-3. Click **Save**
-
-Saved credentials are stored in AeroFTP's **encrypted vault**. The automatic-mode passphrase normally lives in the OS keyring; without a working keyring, it can live in a file protected by OS permissions. Enable a master password for cryptographic protection independent of the keyring. See [credential storage](/security/credentials) for the key modes.
-
-![Save server dialog with connection name and save button](/images/quick-start-save-server.png)
-<!-- SCREENSHOT: The save server dialog/prompt showing the connection name field, protocol badge (SFTP), host info, and the Save button. Dark theme. -->
-
-## 9. Reconnect from Saved Servers
-
-Next time you launch AeroFTP, your saved servers appear as **cards** on the connection screen. Each card displays the server name, protocol badge, and host. Click any card to reconnect instantly with stored credentials.
-
-Right-click a server card for additional options: Edit, Duplicate, Health Check, or Delete.
+Right-click a server card for additional options, including Edit, Copy, Health check and Delete.
 
 ![Saved servers panel showing server cards with protocol badges](/images/quick-start-saved-servers.png)
 <!-- SCREENSHOT: The connection screen with 2-3 saved server cards visible. Each card shows a server name, protocol icon/badge (e.g., SFTP, Google Drive), and hostname. One card could show a green "connected" indicator. Dark theme. -->
 
-## 10. Essential Keyboard Shortcuts
+## 9. Essential Keyboard Shortcuts
 
 These shortcuts will accelerate your workflow from day one:
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+Shift+P` | Open the Command Palette (search ~25 commands) |
-| `Ctrl+Shift+N` | New connection |
-| `Ctrl+Shift+E` | Toggle AeroTools panel (Security Tools, editor, terminal, AI) |
+| `Ctrl+Shift+P` | Open the Command Palette (search the available commands) |
+| `Ctrl+N` | New connection on the connection screen, new folder in a file panel |
+| `Ctrl+1`, `Ctrl+2`, `Ctrl+3` | Toggle the editor, terminal and AeroAgent |
 | `F2` | Rename selected file inline |
-| `F5` | Refresh file listing |
+| `Ctrl+R` | Refresh file listing |
 
 ## What to Explore Next
 

@@ -8,7 +8,7 @@ AeroAgent is AeroFTP's assistant for natural-language file management, code edit
 
 ## Welcome Screen
 
-When you first open AeroAgent (via the AeroTools panel or `Ctrl+Shift+A`), the welcome screen presents a 3x3 capability grid showing what AeroAgent can do.
+When you first open AeroAgent from the AeroTools panel, the welcome screen presents a 3x3 capability grid showing what AeroAgent can do.
 
 ![AeroAgent welcome screen with capability grid](/images/aeroagent-welcome.png)
 <!-- SCREENSHOT: AeroAgent welcome screen showing the 3x3 grid (Files, Code, Search, Archives, Shell, Vault, Sync, Context, Vision) with Lucide icons, plus clickable quick prompts at the bottom -->
@@ -29,7 +29,7 @@ The nine capabilities displayed are:
 
 Below the grid, **quick prompts** provide one-click starting points. These are context-aware: when connected to a server, prompts reference remote operations; in AeroFile (local-only) mode, prompts focus on local file management.
 
-If no AI provider API key is configured, a setup banner guides you to **Settings > AI > Providers**.
+If no AI provider API key is configured, a setup banner guides you to **AI Settings > Providers**.
 
 ## Chat Interface
 
@@ -81,24 +81,24 @@ For batch tool calls, a **BatchToolApproval** dialog presents all pending tools 
 
 ## AI Settings
 
-Configure providers, models, and behavior in the AI Settings panel, accessible from **Settings > AI** or the gear icon in the AeroAgent header.
+Configure providers, models, and behavior in the AI Settings panel, opened with the gear icon in the AeroAgent header.
 
 ![AI Settings panel with provider marketplace](/images/aeroagent-settings.png)
 <!-- SCREENSHOT: AI Settings panel showing the Provider tab with the marketplace grid, model selector, and temperature/token controls -->
 
 The settings panel includes seven tabs:
 
-1. **Provider** - select and configure AI providers, browse the Provider Marketplace
-2. **Model** - choose the model, set temperature, max tokens, and thinking budget
-3. **Tools** - enable/disable individual tools, set default approval behavior
-4. **System Prompt** - edit the base system prompt with a toggle and textarea
-5. **Macros** - create and manage tool chain macros with `{{variable}}` templates
-6. **Plugins** - browse, install, and manage plugins from the GitHub-based registry
-7. **History** - configure retention policies, search chat history, view usage stats
+1. **Providers** - select and configure AI providers, browse the Provider Marketplace
+2. **Models** - add and edit models, read the provider's own list, set the default
+3. **Advanced** - agent mode, temperature, maximum response length, thinking budget, streaming timeout and chat history retention
+4. **Prompt** - edit the base system prompt with a toggle and textarea
+5. **Plugins** - see and remove the installed plugins
+6. **MCP** - configure the external MCP servers AeroAgent can use
+7. **Macros** - create and manage tool chain macros with `{{variable}}` templates
 
 ## AI Providers
 
-Configure providers in **Settings > AI > Providers**, or use the Provider Marketplace. Presets include OpenAI, Amazon Bedrock, Anthropic, Gemini, xAI, OpenRouter, Ollama, Mistral, Groq, Perplexity, Cohere, Together AI, AI21, Cerebras, SambaNova, Fireworks, Kimi, Alibaba Model Studio, DeepSeek, NVIDIA NIM, Z.AI, Neon AI Gateway, Hyperbolic, Novita, Kilo Gateway and custom compatible endpoints.
+Configure providers in **AI Settings > Providers**, or use the Provider Marketplace. Presets include OpenAI, Amazon Bedrock, Anthropic, Gemini, xAI, OpenRouter, Ollama, Mistral, Groq, Perplexity, Cohere, Together AI, AI21, Cerebras, SambaNova, Fireworks, Kimi, Alibaba Model Studio, DeepSeek, NVIDIA NIM, Z.AI, Neon AI Gateway, Hyperbolic, Novita, Kilo Gateway and custom compatible endpoints.
 
 Streaming, tool calling, images and reasoning depend on the selected model and API, not just the provider name. Model lists and pricing can change independently of an AeroFTP release; use discovery and the model settings instead of assuming an older model example represents the provider's current features. Reasoning continuations preserve provider-native state where supported, with provider/model/endpoint scope checks.
 
@@ -187,11 +187,11 @@ Since AeroFTP 4.3.0 a tool call that ends with a rate limit, a timeout or a 502 
 
 **Stop** names the tools that were still running, because one of them may still finish. A lock or a change of account ends the running turn, its approvals and its context.
 
-8 strategies with automatic analysis: not-found suggests `rag_search`, permission-denied suggests listing parent, rate limits and timeouts retry with exponential backoff when the tool changes nothing, connection loss prompts reconnection, and large files suggest chunked approaches.
+8 strategies with automatic analysis: an edit whose search text is not found suggests `rag_search`, a missing file suggests listing the folder, permission-denied suggests checking the permissions or another path, rate limits and timeouts retry with exponential backoff when the tool changes nothing, connection loss prompts reconnection, and large files suggest working with smaller ones.
 
 ## Context Intelligence
 
-AeroAgent auto-detects project type from 10 marker files (Cargo.toml, package.json, pom.xml, requirements.txt, go.mod, Gemfile, composer.json, *.csproj, CMakeLists.txt, build.gradle) and injects relevant context. The system prompt is dynamically composed from:
+AeroAgent auto-detects project type from marker files (package.json, Cargo.toml, pyproject.toml, requirements.txt, setup.py, composer.json, go.mod, pom.xml, build.gradle, *.sln, *.csproj, Makefile, CMakeLists.txt) and injects relevant context. The system prompt is dynamically composed from:
 
 1. **Base personality** - AeroAgent identity, tone, protocol expertise
 2. **Provider profile** - per-provider optimization (e.g., Anthropic cache hints, OpenAI structured outputs)
@@ -205,15 +205,14 @@ A sliding-window token budget (70% of provider max) with automatic summarization
 
 ## Plugin System
 
-Extend AeroAgent with custom tools via JSON manifests and shell scripts. Plugins are discovered from a [GitHub-based registry](https://github.com/axpnet/aeroftp-plugins), verified with SHA-256 integrity at install and before each execution, and support event-driven hooks (file:created, transfer:complete, sync:complete). Manage plugins in **AI Settings > Plugins**.
+Extend AeroAgent with custom tools via JSON manifests and shell scripts. A tool whose manifest carries a SHA-256 hash is checked before each execution, when its command is written as `./script.sh`. The manifest also accepts event hooks (file:created, transfer:complete, sync:complete), but AeroFTP 4.3.1 does not run them. Manage plugins in **AI Settings > Plugins**.
 
-To create your own plugin, see the [Plugin Contributing Guide](https://github.com/axpnet/aeroftp-plugins/blob/main/CONTRIBUTING.md).
+The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry, so plugins are installed by hand. See [Plugin development](/advanced/plugin-development).
 
-The Plugin Browser UI provides three tabs:
+The Plugin Browser UI provides two tabs:
 
+- **Browse** - the remote registry, currently disabled
 - **Installed** - manage currently installed plugins
-- **Browse** - search the registry for new plugins
-- **Updates** - check for and apply plugin updates
 
 ## Macro System
 
@@ -227,7 +226,7 @@ Chain multiple tools into reusable workflows with `{{variable}}` templates, sing
 - **Prompt templates** - 15 built-in, activated with `/` prefix
 - **Chat search** (Ctrl+F) with role filter and keyboard navigation
 - **Conversation branching** - fork, switch, delete alternative approaches
-- **Chat history** in SQLite with FTS5 full-text search and retention policies (7/30/90/180/365/unlimited days)
+- **Chat history** in SQLite with FTS5 full-text search and retention policies (30/60/90/180/365 days or unlimited)
 - **Export** to Markdown or JSON
 - **Cost tracking** per message with monthly budget limits per provider
 - **Vision/multimodal** - drag images into chat or paste from clipboard
@@ -276,6 +275,7 @@ The top-level `aeroftp-cli mcp` shortcut (added in v3.5.4) is the argv used by t
 | -------- | ------ |
 | `Ctrl+Shift+A` | Ask AeroAgent from code editor |
 | `Ctrl+L` | Clear chat: starts a new conversation and cancels a running stream |
-| `Shift+N` | New conversation |
+| `Ctrl+Shift+N` | New conversation |
 | `Ctrl+F` | Search in chat |
-| `Shift+E` | Export conversation |
+| `Ctrl+Shift+E` | Export conversation |
+| `Ctrl+/` | Focus the message box |

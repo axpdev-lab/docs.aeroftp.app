@@ -2,18 +2,17 @@
 
 <ProviderPlanCard id="koofr" />
 
-AeroFTP connects to Koofr via the official API with OAuth2 PKCE authentication. Koofr is an EU-based cloud storage service (Slovenia) providing 10 GB of free storage.
+AeroFTP connects to Koofr via the official API with an app password. Koofr is an EU-based cloud storage service (Slovenia) providing 10 GB of free storage.
 
 ## Connection Settings
 
-Authentication is handled via OAuth2 PKCE:
+Authentication uses your Koofr email and an app password:
 
-1. Click **Connect** on the Koofr protocol.
-2. A browser window opens to Koofr's authorization page.
-3. Sign in and approve access.
-4. Authorization completes automatically.
+1. On app.koofr.net, open **Preferences > Password > App Passwords** and generate an app password.
+2. In AeroFTP, select Koofr and enter your **Email** and the **App Password**.
+3. Click **Connect**.
 
-OAuth tokens are stored encrypted in the Universal Credential Vault.
+The app password is stored encrypted in the Universal Credential Vault.
 
 ## Features
 

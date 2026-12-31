@@ -1,6 +1,6 @@
 # Protocol Overview
 
-> Verified against AeroFTP v4.3.0, tag `v4.3.0`, inventory [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.0/docs/PROVIDER-INVENTORY.json). Provider plan figures are snapshots; confirm current terms with the provider.
+> Verified against AeroFTP v4.3.1, tag `v4.3.1`, inventory [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.1/docs/PROVIDER-INVENTORY.json). Provider plan figures are snapshots; confirm current terms with the provider.
 
 The total is **89 connection methods** across **72 providers**. One company on two protocols counts twice. Add Services shows **98 tiles**: that screen also includes the blank forms and the AeroShare tile. The three lines under the total are not a sum of it.
 
@@ -37,13 +37,11 @@ These integrations use provider authorization or an existing authorized token, a
 | [Dropbox](/providers/dropbox) | OAuth2 PKCE | HTTPS + at-rest | 2 GB |
 | [OneDrive](/providers/onedrive) | OAuth2 PKCE | HTTPS + at-rest | 5 GB |
 | [Box](/providers/box) | OAuth2 PKCE | HTTPS + at-rest | 10 GB |
-| [pCloud Drive](/providers/pcloud) | OAuth2 PKCE | HTTPS + at-rest | 10 GB |
-| [Zoho WorkDrive](/providers/zoho) | OAuth2 PKCE (8 regional endpoints) | HTTPS + at-rest | Team plan |
-| [Koofr](/providers/koofr) | OAuth2 PKCE | HTTPS + at-rest | 10 GB |
+| [pCloud Drive](/providers/pcloud) | OAuth2 PKCE | HTTPS + at-rest | 2 GB at signup, up to 10 GB |
+| [Zoho WorkDrive](/providers/zoho) | OAuth2 PKCE (8 regional endpoints) | HTTPS + at-rest | 5 GB |
 | [Yandex Disk](/providers/yandex) | OAuth2 token; optional browser PKCE with your own client | HTTPS | 5 GB |
-| [Internxt](/providers/internxt) | OAuth2 PKCE + zero-knowledge | Client-side AES-256-CTR | 1 GB |
 | [4shared](/providers/4shared) | OAuth 1.0 (HMAC-SHA1) | HTTPS | 15 GB |
-| [Twake Drive](/providers/twake) | OAuth2 PKCE on your own instance | HTTPS | Self-hosted |
+| [Twake Drive](/providers/twake) | OAuth2 PKCE on your own instance | HTTPS | 5 GB (Discovery plan) |
 
 ### Native Provider Integrations (API Key / Token / Session)
 
@@ -54,6 +52,8 @@ Authentication via passwords, API keys, session tokens or personal access tokens
 | [Proton Drive](/providers/proton-drive) | Browser sign-in (native), or official CLI session | Client-side encryption | See provider page |
 | [MEGA](/providers/mega) | Password (Native API or MEGAcmd) | Client-side AES | 20 GB |
 | [Filen](/providers/filen) | Account password + optional 2FA (auth v1/v2/v3) | Client-side AES-256-GCM | 10 GB |
+| [Internxt](/providers/internxt) | Account password + optional 2FA | Client-side AES-256-CTR (file contents) | 1 GB |
+| [Koofr](/providers/koofr) | Email + app password | HTTPS + at-rest | 10 GB |
 | [kDrive](/providers/kdrive) | API Token (Bearer) | HTTPS | 15 GB |
 | [Jottacloud](/providers/jottacloud) | Personal Login Token (auto-refresh 60s pre-expiry) | HTTPS | 5 GB |
 | [Drime Cloud](/providers/drime) | API Token (Bearer) | HTTPS | 20 GB |
@@ -90,10 +90,10 @@ These connect to servers or buckets you control. You provide the hostname, port,
 
 Each native provider has a dedicated implementation. Consult its page and runtime capabilities for sharing, server-side copy, chunking, trash, versioning and labels. Delta via rsync is an SFTP capability, not a universal native-provider feature.
 
-**OAuth2 PKCE flow:** Google Drive, Dropbox, OneDrive, Box, pCloud, Zoho WorkDrive, Koofr, Yandex Disk, Internxt, Twake Drive.
+**OAuth2 PKCE flow:** Google Drive, Dropbox, OneDrive, Box, pCloud, Zoho WorkDrive, Yandex Disk, Twake Drive.
 **Yandex Disk:** accepts an OAuth access token; the optional browser flow uses the shared PKCE implementation with your configured client ID and secret.
 **OAuth 1.0 (HMAC-SHA1):** 4shared (RFC 5849).
-**Direct auth (API key / token / session):** MEGA, Filen, kDrive, Jottacloud, Drime Cloud, FileLu, Dosya, OpenDrive.
+**Direct auth (password / API key / token / session):** MEGA, Filen, Internxt, Koofr, kDrive, Jottacloud, Drime Cloud, FileLu, Dosya, OpenDrive.
 **Developer platforms:** GitHub, GitLab, Immich.
 
 **SourceForge** uses an existing FTP/SFTP transport preset rather than a native provider integration.
@@ -124,10 +124,9 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Protocol | List Trash | Restore | Permanent Delete | Empty Trash |
 |----------|-----------|---------|-----------------|-------------|
 | Google Drive | Yes | Yes | Yes | No |
-| Dropbox | Yes | Yes | Yes | No |
+| Dropbox | Yes | Yes | Business accounts only | Business accounts only |
 | OneDrive | Yes | Yes | Yes | No |
 | Box | Yes | Yes | Yes | No |
-| pCloud | Yes | Yes | Yes | Yes |
 | Zoho WorkDrive | Yes | Yes | Yes | No |
 | Koofr | Yes | Yes | No | Yes |
 | MEGA | Yes | Yes | Yes | No |
@@ -136,7 +135,8 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Internxt | Yes | No | No | No |
 | FileLu | Yes | Yes | Yes | One by one, with [`trash empty`](/cli/commands#trash) in the CLI |
 | Dosya (native API) | Yes | Yes | Yes | Yes |
-| S3 (buckets with versioning) | Yes | Yes | Yes | Yes |
+| S3 (buckets with versioning) | Yes | Yes | With Empty Trash | Yes |
+| Azure Blob (soft delete enabled) | Yes | Yes | No | No |
 | Nextcloud (WebDAV) | Yes | Yes | Yes | Yes |
 | Yandex Disk | Yes | Yes | Yes | Yes |
 | OpenDrive | Yes | Yes | Yes | Yes |
@@ -150,9 +150,12 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Dropbox | Yes | Yes | Yes |
 | OneDrive | Yes | Yes | Yes |
 | Box | Yes | Yes | Yes |
-| pCloud | Yes | Yes | Yes |
 | Zoho WorkDrive | Yes | Yes | Yes |
 | Koofr | Yes | Yes | Yes |
+| Filen | Yes | Yes | Yes |
+| Backblaze B2 (native API) | Yes | Yes | Yes |
+| Nextcloud (WebDAV, with the Versions app) | Yes | Yes | Yes |
+| MEGA through MEGAcmd | Yes | Yes | No |
 | kDrive | Yes | Yes | Yes |
 | Drime Cloud | Yes | Yes | Yes |
 | S3-Compatible | Yes (if bucket versioning enabled; not on Fastly Object Storage, Filebase, MEGA S4 and Neon; Altare U3 has no versions either) | Yes | Yes |
@@ -166,23 +169,24 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 |----------|------------------|----------------|-------------------|
 | Google Drive | Yes | No | No |
 | Dropbox | Yes | Yes (Pro) | Yes (Pro) |
-| OneDrive | Yes | Yes | Yes |
-| Box | Yes | Yes | Yes |
-| pCloud | Yes | No | No |
-| Zoho WorkDrive | Yes | No | No |
+| OneDrive | Yes | Yes | Yes (personal accounts) |
+| Box | Yes | Yes (paid) | Yes (paid) |
+| pCloud | Yes | Yes (Premium) | Yes (Premium) |
+| Zoho WorkDrive | Yes | Yes | Yes |
 | Koofr | Yes | No | No |
-| Filen | Yes | No | No |
-| kDrive | Yes | No | No |
-| Jottacloud | Yes | No | No |
-| Drime Cloud | Yes | No | No |
-| FileLu | Yes | No | Yes |
+| kDrive | Yes | Yes (paid) | Yes (paid) |
+| Drime Cloud | Yes | Yes | Yes |
+| FileLu | Yes | No | No (a file password is set separately) |
+| Immich | Yes | Yes | Yes |
+| Proton Drive (official CLI mode only) | Yes | Yes | Yes |
+| Backblaze B2 (native API) | Yes | Yes (up to 7 days) | No |
 | Dosya (native API) | Yes | Yes | Yes |
 | Yandex Disk | Yes | No | No |
 | OpenDrive | Yes | Yes (expiring) | No |
-| S3-Compatible | Pre-signed URLs | Yes (time-limited) | No |
+| S3-Compatible (not Telnyx) | Pre-signed URLs | Yes (up to 7 days) | No |
 | Azure Blob | SAS tokens | Yes (time-limited) | No |
 | MEGA | Yes | No | No |
-| WebDAV (Nextcloud) | Yes | No | No |
+| WebDAV (Nextcloud) | Yes | Yes | Yes |
 | GitHub | Permalink URLs | No | No |
 | All others | No | No | No |
 
@@ -191,9 +195,7 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Protocol | Add Tags | Remove Tags | List Tags |
 |----------|---------|------------|-----------|
 | Box | Yes | Yes | Yes |
-| Dropbox | Yes | Yes | Yes |
-| Zoho WorkDrive | Yes (team labels) | Yes | Yes |
-| Google Drive | Yes (properties) | Yes | Yes |
+| S3 object tags (not on MEGA S4, Filebase and Fastly) | Yes | Yes | Yes |
 | All others | No | No | No |
 
 ## Integration Compatibility

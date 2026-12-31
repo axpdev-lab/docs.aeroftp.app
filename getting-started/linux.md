@@ -108,7 +108,7 @@ Runtime dependencies depend on the package format and desktop. For example, the 
 
 ## Launch on Startup
 
-AeroFTP can start automatically when you log in. Enable this in **Settings > General > Launch on Startup**. This creates a standard `.desktop` autostart entry in `~/.config/autostart/` on freedesktop-compatible desktop environments (GNOME, KDE, XFCE, etc.).
+AeroFTP can start automatically when you log in. Enable this in **Settings > General > Launch on system startup**. This creates a standard `.desktop` autostart entry in `~/.config/autostart/` on freedesktop-compatible desktop environments (GNOME, KDE, XFCE, etc.).
 
 ## Configuration Data Location
 
