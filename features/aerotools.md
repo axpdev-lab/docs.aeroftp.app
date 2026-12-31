@@ -25,7 +25,7 @@ The code editor is powered by **Monaco** (the same engine used by VS Code), prov
 
 - **Syntax highlighting** for 50+ languages (JavaScript, TypeScript, Python, Rust, Go, HTML, CSS, JSON, YAML, etc.)
 - **Editor themes** matching Light, Dark, True Dark, Tokyo Night, Cyber, Green, Ice and Red Horse
-- **Remote file editing**: right-click a file and choose **View Source** to open it in the editor. Saving writes the changes back to the remote server.
+- **Remote file editing**: right-click a file and choose **View Source** to open it in the editor (disabled for file extensions AeroFTP does not know). Saving writes the changes back to the remote server.
 - **Bidirectional sync** with AeroAgent: edits made by the AI agent are reflected in the editor in real time, and vice versa.
 
 For full details, see the [Code Editor documentation](code-editor.md).

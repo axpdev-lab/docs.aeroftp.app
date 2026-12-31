@@ -97,7 +97,7 @@ AeroFTP does not support **active mode** (PORT), where the server connects back 
 AeroFTP can resume an interrupted transfer in both directions. If a download or upload is interrupted by a network error:
 
 - **Downloads**: AeroFTP sends `REST <offset>` before `RETR` to skip bytes already received, then appends to the partial local file.
-- **Uploads**: AeroFTP queries the server for the partial file size and appends the rest with `APPE`, only when the part on the server is proven to be the beginning of the same file. Otherwise the upload starts again. See [Resuming uploads](/features/aerosync#resuming-uploads).
+- **Uploads**: AeroFTP queries the server for the partial file size and appends the rest with `APPE`, only when its own record says it started that upload and the first 64 KiB and the last 4 MiB of the part on the server match the local file. A smaller part is compared whole. A change between those two ranges is not detected. If a check fails, the upload starts again. See [Resuming uploads](/features/aerosync#resuming-uploads).
 
 If the server refuses `REST`, the download starts again from the first byte. AeroFTP tries the command itself and does not rely on `REST STREAM` in the `FEAT` reply.
 

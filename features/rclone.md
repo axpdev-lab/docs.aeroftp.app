@@ -28,6 +28,7 @@ This bridge page covers profile interoperability through `rclone.conf`. If you n
 - **OAuth profiles are exported too**, for every provider with a matching rclone backend: Google Drive, Dropbox, OneDrive, Box, pCloud, Yandex Disk, Zoho WorkDrive and Jottacloud. Each remote is written with its `client_id`, `client_secret` and `token`, so it is usable and refreshable without re-authorising
 - Use it to share configurations, set up rclone on a server, or simply keep a portable backup
 - Available in the GUI (Settings > Export / Import > Bridge > Export to another app) and CLI (`aeroftp-cli export rclone`)
+- S3 remotes are written with `directory_markers = true`, so that rclone recognises the empty folders AeroFTP creates. rclone keeps this option off by default. With it, rclone sends extra requests on uploads, which makes them slower: remove the line from `rclone.conf` if you do not need empty folders
 
 Use **rclone 1.76.0 or newer** with exported configurations. Earlier releases can disclose OpenStack Swift credentials on redirects ([GHSA-m97j-7x65-wh93](https://github.com/rclone/rclone/security/advisories/GHSA-m97j-7x65-wh93)) and have authentication-proxy flaws when an exported remote is exposed through `rclone serve ... --auth-proxy` ([GHSA-66qv-66mg-9h74](https://github.com/rclone/rclone/security/advisories/GHSA-66qv-66mg-9h74), [GHSA-vmgx-g9c5-669p](https://github.com/rclone/rclone/security/advisories/GHSA-vmgx-g9c5-669p)). The recommendation does not block import or export, and older rclone versions still read the configuration.
 
@@ -106,7 +107,7 @@ We are actively adding support for more backends. If your favorite rclone remote
 
 1. Open **Settings > Export / Import**
 2. In the **Bridge** section, click **Import from another app** and select **rclone**
-3. AeroFTP auto-detects your `rclone.conf` - or click **Choose file...** to select it manually
+3. AeroFTP looks for your `rclone.conf`. If it finds the file, click **Scan configuration**. Otherwise click **Choose file...**: the file you select is scanned at once
 4. Review the list of detected remotes, deselect any you don't need
 5. Click **Import** - credentials are stored in your encrypted vault
 

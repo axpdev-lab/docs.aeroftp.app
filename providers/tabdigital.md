@@ -32,7 +32,7 @@ description: Connect TAB.DIGITAL to AeroFTP using its Nextcloud-as-a-Service Web
 1. Sign up at [tab.digital](https://tab.digital) and confirm your account.
 2. Open AeroFTP and pick **TAB.DIGITAL** from the **WebDAV** tier in **Discover Services**.
 3. Enter your username (or email-based account identifier) and password / app token.
-4. Confirm the default DAV path: `https://fie.nl.tab.digital/remote.php/dav/files/{username}/`. AeroFTP auto-substitutes `{username}`.
+4. Confirm the default DAV path: `https://fie.nl.tab.digital/remote.php/dav/files/{username}/`. AeroFTP auto-substitutes `{username}`. `fie.nl` is one of several regional hosts: if your account is on another one (for example `fie.de`, `fie.it`, `fie.se` or `fie.lv`), change the host under **Advanced** first.
 5. Click **Connect** and save the profile.
 
 ## Features

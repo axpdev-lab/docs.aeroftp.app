@@ -8,7 +8,7 @@ AeroFTP includes an integrated code editor powered by Monaco Editor (the same en
 
 ## Opening Files
 
-Right-click a text file in the local or remote file panel and choose **View Source** to open it in the editor. On save, a remote file is uploaded back to the server.
+Right-click a text file in the local or remote file panel and choose **View Source** to open it in the editor. AeroFTP goes by the file name: the item is disabled for an extension it does not know, such as `notes.dat`, even if the content is text. On save, a remote file is uploaded back to the server.
 
 ## Features
 

@@ -105,7 +105,7 @@ You do not need to configure this manually. AeroFTP handles the detection and sw
 
 - **PROPFIND**: Directory listings are retrieved using the WebDAV `PROPFIND` method with `Depth: 1`. AeroFTP parses the XML response to extract file names, sizes, modification times, and content types.
 - **TLS**: HTTPS connections verify the server certificate by default. For a private certificate authority, configure a certificate chain trusted by the system; keep certificate verification enabled.
-- **Streaming uploads**: Files are streamed from disk with a declared `Content-Length`, without loading the entire file into memory. On Nextcloud, files of 256 MiB and more go up in 10 MiB chunks, up to four at a time.
+- **Streaming uploads**: Files are streamed from disk with a declared `Content-Length`, without loading the entire file into memory. On Nextcloud, the transfer queue sends files of 256 MiB and more in chunks, up to four at a time. A chunk is 10 MiB, and larger for very large files. AeroCloud background sync and `--transfer-engine legacy` send the whole file in one `PUT`, so do not count on chunks to stay under a server's request size limit.
 - **Resumed downloads**: An interrupted download can continue from the partial file.
 - **Create directories**: The `MKCOL` method is used to create new directories on the server.
 - **Delete**: The `DELETE` method removes files and directories (recursively for directories).

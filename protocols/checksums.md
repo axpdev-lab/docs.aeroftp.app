@@ -19,7 +19,7 @@ The server-side checksum query does not download a remote file to hash it. Expli
 | Azure Blob | - |  |
 | Swift | - |  |
 | Google Drive | MD5, SHA-1, SHA-256 | Native Google Workspace documents have no byte stream and therefore no digest. |
-| OneDrive | SHA-1, SHA-256, QuickXorHash | Which of the three is present depends on the account: personal OneDrive publishes QuickXorHash, business and SharePoint typically SHA-1 and SHA-256. |
+| OneDrive | QuickXorHash, SHA-1 | QuickXorHash is the only one Microsoft guarantees for both personal and work or school accounts. SHA-1 is reported when the service sends it. Microsoft marks SHA-256 as not supported. |
 | Dropbox | Dropbox content hash | Not a plain file digest: a SHA-256 over the SHA-256 of each 4 MiB block. Comparable only against another Dropbox content hash. |
 | Box | SHA-1 |  |
 | pCloud | MD5, SHA-1, SHA-256 |  |

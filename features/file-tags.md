@@ -68,7 +68,7 @@ Click any label in the sidebar Tags section to filter the file list. When a tag 
 - The active filter is visually highlighted in the sidebar
 - Click the same label again to clear the filter and return to the normal directory view
 
-This makes it easy to find all files you have flagged as "urgent" (Red) or "ready to deploy" (Green) in the current directory. To cover subdirectories too, type `*` in the local search box first, then click the label.
+This makes it easy to find all files you have flagged as "urgent" (Red) or "ready to deploy" (Green) in the current directory. To cover subdirectories too, type `*` in the local search box first, wait until the subfolder files and their tag badges appear, then click the label: files whose tags are not loaded yet are left out. This search skips hidden entries and stops at 5,000 entries or 32 levels, see [Recursive Flatten Search](/features/aerofile#recursive-flatten-search-v3-7-1).
 
 ## Storage
 

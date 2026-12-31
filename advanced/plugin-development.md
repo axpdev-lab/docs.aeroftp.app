@@ -7,7 +7,7 @@ AeroAgent supports a plugin system that extends its tool capabilities with custo
 Each plugin lives in a directory under `~/.config/aeroftp/plugins/<plugin-id>/` with the following structure:
 
 ```
-my-plugin/
+my_plugin/             # Same name as the manifest id
   plugin.json          # Manifest (required)
   my-tool-script.sh    # Tool script(s)
   hook-script.sh       # Hook script(s) (optional)
@@ -79,7 +79,7 @@ The `plugin.json` manifest defines the plugin metadata, tools, and hooks:
 | `parameters` | array | Yes | Input parameters |
 | `dangerLevel` | string | No | `"safe"`, `"medium"`, or `"high"` (default: `"medium"`) |
 | `command` | string | Yes | Executable script, relative to the plugin directory, written as `./script.sh`. A bare name is looked up in `PATH`. Absolute paths, `..` and shell metacharacters are refused |
-| `integrity` | string | No | SHA-256 hash of the script, 64 hex characters, checked before each run when present |
+| `integrity` | string | No | SHA-256 hash of the script, 64 **lowercase** hex characters (the comparison is case-sensitive), checked before each run when present |
 
 ### Parameter Fields
 
@@ -147,8 +147,8 @@ Plugin scripts run with your user's permissions, under these limits:
 
 - Environment variables are stripped - only minimal safe variables are restored (`PATH`, `HOME`, `LANG`, `LC_ALL`, `TERM`, `TMPDIR`)
 - The working directory is the plugin directory
-- A script is stopped after 30 seconds
-- Output over 1 MB is refused
+- A script is stopped 30 seconds after AeroFTP has finished writing the arguments to its stdin. Always read stdin to the end: a script that does not can block AeroFTP before that limit starts, when the arguments are larger than the pipe buffer
+- More than 1 MB on stdout is refused. The size is checked when the script ends, and stderr has no limit
 
 ## Hook Events
 
@@ -188,7 +188,7 @@ echo "$TIMESTAMP,$DIRECTION,$FILE_PATH" >> "$HOME/.config/aeroftp/transfer-log.c
 
 ## SHA-256 Integrity Verification
 
-When a tool in `plugin.json` has an `integrity` hash, AeroFTP recomputes the SHA-256 of its script before every execution and compares them. AeroFTP does not write the hash for you:
+When a tool in `plugin.json` has an `integrity` hash, AeroFTP recomputes the SHA-256 of the file with that name in the plugin directory before every execution and compares them. This protects the command only when it is written as `./script.sh`: a bare name runs the program found in `PATH`, which is not the file that was checked. AeroFTP does not write the hash for you:
 
 - If the hash matches, the script executes normally
 - If the hash does not match, execution is blocked and an error is reported
@@ -196,7 +196,7 @@ When a tool in `plugin.json` has an `integrity` hash, AeroFTP recomputes the SHA
 
 ## GitHub Plugin Registry
 
-The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry: browsing and installing from it return an error. To install a plugin, create its folder with a `plugin.json` in the plugins directory. See [Supply chain](/security/supply-chain#plugin-registry).
+The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry: browsing and installing from it return an error. To install a plugin, create its folder with a `plugin.json` in the plugins directory. The folder name must be the same as the manifest `id`: with a different name the plugin is listed, but its tools fail with `Plugin '<id>' not found`. See [Supply chain](/security/supply-chain#plugin-registry).
 
 ## Managing Plugins
 

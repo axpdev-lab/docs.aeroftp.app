@@ -70,7 +70,7 @@ Once unlocked, the vault browser presents the contents in a familiar file-list i
 - **Extract individual files** - select one or more files and extract them to a local directory. Decryption happens on-the-fly.
 - **Extract all** - decrypt and extract the entire vault contents at once.
 - **Delete entries** - remove files or entire directory trees from the vault (recursive deletion supported).
-- **Change password** - re-wrap the vault keys under a new password. The content itself is not re-encrypted.
+- **Change password** - on v2 and later vaults, re-wrap the vault keys under a new password: the content itself is not re-encrypted. On a v1 vault every entry is decrypted and encrypted again with the new password.
 
 ### Vault Inspection
 

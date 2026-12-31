@@ -8,7 +8,7 @@ AeroFile is AeroFTP's professional local file manager. Toggle between remote ser
 
 ## Activating AeroFile Mode
 
-Click the **AeroFile** button in the status bar to toggle local-only mode. When active, the app shows local directories only and remote connection controls are hidden. The dual panel button in the toolbar (or `Ctrl+Shift+D`) adds a second local panel. Click again to return to the standard dual-panel (local + remote) layout.
+Click the **AeroFile** button in the status bar to toggle local-only mode. When active, the app shows local directories only and remote connection controls are hidden. The dual panel button in the toolbar (or `Ctrl+Shift+D`) adds a second local panel. Click **AeroFile** again to leave: with a server connected you return to the local and remote layout, otherwise to the connection screen.
 
 ## Local Path Tabs
 
@@ -222,7 +222,8 @@ Typing `*` or `**` in the local search box switches the panel into **flatten mod
 Limits:
 
 - **Depth cap**: 32 levels.
-- **Entry cap**: 5,000 results by default; clamped at a hard 20,000 ceiling.
+- **Entry cap**: 5,000 results.
+- **Hidden entries** are not listed.
 - A residual filter after the marker (`* foo` or `** report`) narrows the result list by substring match against the relative path.
 
 Visual feedback: the search bar flips to a purple accent while flatten mode is active, and a banner appears when the entry cap is reached so you know the result is partial.

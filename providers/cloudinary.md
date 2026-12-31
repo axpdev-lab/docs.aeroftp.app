@@ -32,7 +32,7 @@ description: Connect Cloudinary to AeroFTP using cloudname + API key + secret au
 - **Dynamic folders**: Cloudinary's native "Asset Folders" appear as standard directories. Create / rename / move with the standard tools.
 - **Fixed folders**: On accounts in Cloudinary's older fixed-folder mode, the folders come from the prefix of each asset's `public_id`. AeroFTP detects the mode when it lists.
 - **Listing**: Uses `/resources/by_asset_folder` and `/folders` endpoints, falling back to `public_id` prefix listing on accounts in fixed-folder mode.
-- **Upload**: Direct upload via `/auto/upload`, where Cloudinary picks the resource type. Files of 100 MiB or more go up in 20 MiB chunks.
+- **Upload**: Direct upload via `/auto/upload`, where Cloudinary picks the resource type. The transfer queue sends files of 100 MiB or more in 20 MiB chunks. AeroCloud background sync sends every file in a single request.
 - **Download**: Direct CDN URLs (`https://res.cloudinary.com/<cloud_name>/...`). Only publicly addressable assets (delivery type `upload`) are supported.
 - **No share links**: AeroFTP does not create Cloudinary share links. Copy delivery URLs, with any transformations, from the Cloudinary dashboard.
 - **AI media services**: Auto-tagging, content-aware cropping, and format optimization remain accessible from Cloudinary's web dashboard. AeroFTP focuses on the storage layer.

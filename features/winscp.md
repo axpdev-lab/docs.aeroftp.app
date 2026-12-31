@@ -78,7 +78,7 @@ When you import from WinSCP, your credentials are automatically upgraded to the 
 
 1. Open **Settings > Export/Import**
 2. In the **Bridge** section, click **Import from another app** and select **WinSCP**
-3. On Windows, AeroFTP auto-detects `%APPDATA%\WinSCP\WinSCP.ini`. On other platforms, click **Choose file...** to select the file
+3. On Windows, AeroFTP looks for `%APPDATA%\WinSCP\WinSCP.ini`. If it finds the file, click **Scan configuration**. Otherwise click **Choose file...**: the file you select is scanned at once
 4. Review the list of detected sessions - servers already in your list are marked "Already exists"
 5. Click **Import** - new servers are added, existing ones are updated with fresh credentials
 

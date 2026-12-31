@@ -124,7 +124,7 @@ Cloud storage services using OAuth2 for authentication.
 
 | Feature | Details |
 |---------|---------|
-| Upload | Single request; chunked session from 4 GiB |
+| Upload | Single request; the transfer queue uses a chunked session from 4 GiB. AeroCloud background sync always sends a single request |
 | Regions | US (`api.pcloud.com`) and EU (`eapi.pcloud.com`) |
 | Share links | Download links with optional expiry |
 | Quota | Storage quota reporting |

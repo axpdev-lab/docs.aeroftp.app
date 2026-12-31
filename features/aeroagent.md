@@ -205,7 +205,7 @@ A sliding-window token budget (70% of provider max) with automatic summarization
 
 ## Plugin System
 
-Extend AeroAgent with custom tools via JSON manifests and shell scripts. A tool whose manifest carries a SHA-256 hash is checked before each execution. The manifest also accepts event hooks (file:created, transfer:complete, sync:complete), but AeroFTP 4.3.1 does not run them. Manage plugins in **AI Settings > Plugins**.
+Extend AeroAgent with custom tools via JSON manifests and shell scripts. A tool whose manifest carries a SHA-256 hash is checked before each execution, when its command is written as `./script.sh`. The manifest also accepts event hooks (file:created, transfer:complete, sync:complete), but AeroFTP 4.3.1 does not run them. Manage plugins in **AI Settings > Plugins**.
 
 The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry, so plugins are installed by hand. See [Plugin development](/advanced/plugin-development).
 

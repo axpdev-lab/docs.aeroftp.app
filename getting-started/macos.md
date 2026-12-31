@@ -24,7 +24,7 @@ It removes the mark macOS puts on downloaded apps, for AeroFTP only.
 If you prefer not to use Terminal:
 
 1. Try to open AeroFTP once, and close the message that says it was blocked
-2. Open **System Settings > Privacy & Security** and scroll down to the Security section
+2. On macOS 13 and later, open **System Settings > Privacy & Security** and scroll down to the Security section. On macOS 12 and earlier, open **System Preferences > Security & Privacy > General**
 3. Click **Open Anyway** next to the message about AeroFTP, and confirm
 
 ::: tip

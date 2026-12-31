@@ -178,7 +178,7 @@ Not all providers expose a trash/recycle bin API. The following table shows whic
 | Drime Cloud | Yes | Yes | Yes |
 | FileLu | Yes | No | No (a file password is set separately) |
 | Immich | Yes | Yes | Yes |
-| Proton Drive | Yes | Yes | Yes |
+| Proton Drive (official CLI mode only) | Yes | Yes | Yes |
 | Backblaze B2 (native API) | Yes | Yes (up to 7 days) | No |
 | Dosya (native API) | Yes | Yes | Yes |
 | Yandex Disk | Yes | No | No |

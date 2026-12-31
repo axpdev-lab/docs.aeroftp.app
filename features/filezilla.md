@@ -29,7 +29,7 @@ AeroFTP and FileZilla are fully interoperable. Import and export server profiles
 
 | FileZilla Protocol | AeroFTP protocol | Credentials | Notes |
 | --- | --- | --- | --- |
-| 0 (FTP) | FTP | Password (decoded + vault stored) | Explicit TLS when the server offers it |
+| 0 (FTP) | FTP | Password (decoded + vault stored) | Imported with explicit TLS **required**. FileZilla falls back to plain FTP when the server has no TLS, AeroFTP does not: for such a server, set the profile to no encryption |
 | 1 (SFTP) | SFTP | Password (decoded + vault stored) | SSH file transfer |
 | 3 (FTPS implicit) | FTPS | Password (decoded + vault stored) | Port 990 by default |
 | 4 (FTPS explicit) | FTPS | Password (decoded + vault stored) | Explicit TLS negotiation |
@@ -74,7 +74,7 @@ When you import from FileZilla, your credentials are automatically upgraded to t
 1. Open **Settings > Export/Import**
 2. Click **Import from another app** in the Bridge section
 3. Select **FileZilla**
-4. AeroFTP auto-detects `sitemanager.xml` on all platforms. Or click **Choose file...** to select manually
+4. AeroFTP looks for `sitemanager.xml` on all platforms. If it finds the file, click **Scan configuration**. Otherwise click **Choose file...**: the file you select is scanned at once
 5. Review the list of detected sites - servers already in your list are marked "Already exists"
 6. Click **Import** - new servers are added, existing ones are updated
 

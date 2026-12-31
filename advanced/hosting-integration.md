@@ -136,7 +136,7 @@ The decrypted payload contains a `servers` array:
 | `private_key_path` | string | Path to SSH private key file |
 | `key_passphrase` | string | Passphrase for encrypted private key |
 
-With `private_key_path` set, AeroFTP uses the key; otherwise it uses the `credential` password.
+With `private_key_path` set, AeroFTP signs in with the key; otherwise it uses the `credential` password. If the server asks for the password after accepting the key, set both `private_key_path` and `credential`: without `credential` the connection fails.
 
 ### WebDAV
 
