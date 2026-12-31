@@ -31,5 +31,5 @@ OAuth tokens are stored encrypted in the Universal Credential Vault. The app cre
 
 - Box provides 10 GB free with a personal account. File upload limit is 250 MB on free plans, 5 GB on Business.
 - Box's API rate limits are relatively strict. AeroFTP handles 429 responses with automatic retry.
-- For AeroSync, Box provides SHA-1 hashes for files, enabling accurate change detection.
+- AeroSync compares size and modification time on Box. The SHA-1 it reports is not compared with the local file. Files that changed but kept the same size and time can therefore look identical. See [Comparison and fallback](/protocols/checksums#comparison-and-fallback).
 - If you see "terms of service" errors, you may need to accept Box's updated terms in the web interface first.

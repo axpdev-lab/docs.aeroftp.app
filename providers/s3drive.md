@@ -42,7 +42,7 @@ If quota / share links matter for your workflow, run S3Drive alongside [Storj](/
 ## Tips
 
 - S3Drive's gateway speaks the S3 multi-thread chunk parallel download path, so files larger than the cutoff (default 250 MiB) automatically use ranged parallel streams when `--multi-thread-streams N` is set.
-- For backup workflows, pair S3Drive with the **Backup** AeroSync preset (full SHA-256 checksum) - the gateway returns ETag headers AeroSync can compare against locally.
+- For AeroSync, use a profile that compares size and modification time. The ETag an S3 gateway returns is not a SHA-256, so it cannot confirm that a remote file matches the local one.
 - If you regenerate credentials in the S3Drive app, edit the saved profile in AeroFTP and paste the new key / secret; the bucket and endpoint stay the same.
 
 ## Related

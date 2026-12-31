@@ -26,5 +26,5 @@ OAuth tokens are stored encrypted in the Universal Credential Vault. The app cre
 ## Tips
 
 - Dropbox's free tier (Basic) provides 2 GB of storage.
-- When syncing with AeroSync, Dropbox provides reliable content hashes that enable accurate change detection.
+- AeroSync compares size and modification time on Dropbox. Dropbox's content hash is its own format and is not compared with the local file. Files that changed but kept the same size and time can therefore look identical. See [Comparison and fallback](/protocols/checksums#comparison-and-fallback).
 - If you encounter rate limiting (HTTP 429), AeroFTP retries automatically with exponential backoff.

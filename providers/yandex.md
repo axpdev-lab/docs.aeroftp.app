@@ -26,5 +26,5 @@ OAuth tokens are stored encrypted in the Universal Credential Vault.
 
 - Yandex Disk provides 5 GB free. Additional storage can be earned through Yandex promotions or purchased.
 - Yandex also offers **Yandex Object Storage** (S3-compatible). This is a separate service configured using the S3 preset (`storage.yandexcloud.net`).
-- For AeroSync, Yandex Disk provides modification timestamps and MD5 hashes for reliable change detection.
+- AeroSync compares size and modification time on Yandex Disk. The MD5 it reports is not compared with the local file. Files that changed but kept the same size and time can therefore look identical. See [Comparison and fallback](/protocols/checksums#comparison-and-fallback).
 - If you are outside Russia/CIS, connection speeds to Yandex servers may be slower due to geographic distance.

@@ -6,7 +6,7 @@ description: "Browse, create and extract archives, local or remote, with optiona
 
 <ArchiveFormatCard />
 
-AeroFTP includes a full archive management system for browsing, creating, and extracting compressed archives. Local archives and remote archives both work. A remote archive is downloaded first, which the 8 transport protocols (including SCP) and the 27 native integrations can do. The system handles seven archive formats with optional AES-256 encryption for ZIP and 7z.
+AeroFTP includes a full archive management system for browsing, creating, and extracting compressed archives. It works on local files: download an archive from the server first, then open or extract it. The system handles seven archive formats with optional AES-256 encryption for ZIP and 7z.
 
 ## Supported Formats
 
@@ -24,7 +24,7 @@ AeroFTP includes a full archive management system for browsing, creating, and ex
 
 ## Archive Browser
 
-Double-click any archive (local or remote) to open the Archive Browser. The browser displays the archive contents in a navigable file tree without extracting the entire archive to disk.
+Double-click a local archive to open the Archive Browser, or right-click it and select **Browse Archive**. It opens `.zip`, `.7z`, `.rar`, `.tar`, `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.bz2`, `.tbz2` files. A standalone `.gz`, `.xz` or `.bz2` file holds a single file and has no listing: right-click it and use **Extract Here** or **Extract to Folder**. The browser displays the archive contents in a navigable file tree without extracting the entire archive to disk.
 
 ![Archive Browser showing ZIP contents](/images/archive-browser.png)
 <!-- SCREENSHOT: Archive Browser showing the contents of a ZIP file with a folder hierarchy, file names, sizes, dates, and compression ratios in columns. Include the toolbar with Extract Selected and Extract All buttons -->
@@ -38,7 +38,7 @@ Double-click any archive (local or remote) to open the Archive Browser. The brow
 
 ### Remote Archives
 
-When you double-click an archive on a remote server, AeroFTP downloads the archive to a temporary location and opens it in the Archive Browser. That download uses the same providers as the file panel, including SCP.
+The Archive Browser does not open an archive that is still on the server. Download it to the local panel, then open it there.
 
 ## Creating Archives
 

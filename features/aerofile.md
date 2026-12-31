@@ -224,6 +224,7 @@ Limits:
 - **Depth cap**: 32 levels.
 - **Entry cap**: 5,000 results.
 - **Hidden entries** are not listed.
+- **Symbolic links** are skipped: neither the link nor the content of a linked folder is listed.
 - A residual filter after the marker (`* foo` or `** report`) narrows the result list by substring match against the relative path.
 
 Visual feedback: the search bar flips to a purple accent while flatten mode is active, and a banner appears when the entry cap is reached so you know the result is partial.

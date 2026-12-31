@@ -54,5 +54,5 @@ Over WebDAV, pCloud can ask you to approve a new sign-in by email. While AeroFTP
 
 - pCloud's 10 GB free tier does not expire, unlike some competitors.
 - pCloud also offers lifetime plans (one-time payment) -- a unique offering among cloud providers.
-- For AeroSync, pCloud provides file hashes that enable efficient change detection.
+- AeroSync compares size and modification time on pCloud. The hashes it reports are not compared with the local file. Files that changed but kept the same size and time can therefore look identical. See [Comparison and fallback](/protocols/checksums#comparison-and-fallback).
 - If your account is on the EU server, ensure you selected the EU region during pCloud account creation. You cannot migrate between regions.

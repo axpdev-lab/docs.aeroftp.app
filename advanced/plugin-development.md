@@ -4,7 +4,16 @@ AeroAgent supports a plugin system that extends its tool capabilities with custo
 
 ## Plugin Structure
 
-Each plugin lives in a directory under `~/.config/aeroftp/plugins/<plugin-id>/` with the following structure:
+Each plugin lives in its own folder, named after the plugin id, inside the plugins directory:
+
+| Installation | Plugins directory |
+| --- | --- |
+| Linux | `~/.config/aeroftp/plugins/`, or `$XDG_CONFIG_HOME/aeroftp/plugins/` when that variable is set |
+| macOS | `~/Library/Application Support/aeroftp/plugins/` |
+| Windows | `%APPDATA%\aeroftp\plugins\` |
+| Windows portable | `data\aeroftp\plugins\` beside the executable |
+
+A plugin folder has the following structure:
 
 ```
 my_plugin/             # Same name as the manifest id
@@ -196,7 +205,7 @@ When a tool in `plugin.json` has an `integrity` hash, AeroFTP recomputes the SHA
 
 ## GitHub Plugin Registry
 
-The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry: browsing and installing from it return an error. To install a plugin, create its folder with a `plugin.json` in the plugins directory. The folder name must be the same as the manifest `id`: with a different name the plugin is listed, but its tools fail with `Plugin '<id>' not found`. See [Supply chain](/security/supply-chain#plugin-registry).
+The remote registry is disabled in AeroFTP 4.3.1 until the app can verify a signed registry: browsing and installing from it return an error. To install a plugin, create its folder with a `plugin.json` in the [plugins directory](#plugin-structure) of your installation. The folder name must be the same as the manifest `id`: with a different name the plugin is listed, but its tools fail with `Plugin '<id>' not found`. See [Supply chain](/security/supply-chain#plugin-registry).
 
 ## Managing Plugins
 
@@ -258,6 +267,12 @@ LINES=$(wc -l < "$FILE")
 CHARS=$(wc -c < "$FILE")
 
 echo "{\"words\": $WORDS, \"lines\": $LINES, \"characters\": $CHARS, \"file\": \"$FILE\"}"
+```
+
+AeroFTP runs the script directly, so on Linux and macOS it must be executable. From the plugin folder:
+
+```bash
+chmod +x word-count.sh
 ```
 
 ### `log-transfer.sh`

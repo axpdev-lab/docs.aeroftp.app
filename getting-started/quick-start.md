@@ -90,7 +90,7 @@ Both panels show the Name, Size and Modified columns by default; other columns c
 There are several ways to move files between local and remote:
 
 - **Drag and drop**: Drag files or folders from one panel to the other
-- **Double-click**: Previews the files AeroFTP can show, and does nothing on the others. **Double-click action** in Settings changes it to transfer the file instead. A local archive always opens in the archive browser
+- **Double-click**: Previews the files AeroFTP can show, and does nothing on the others. **Double-click action** in Settings changes it to transfer the file instead. A local ZIP, 7z, RAR or TAR archive (compressed TAR included) always opens in the [archive browser](/features/archives#archive-browser)
 - **Context menu**: Right-click a file and select **Upload** or **Download**
 - **Keyboard**: Select files and use the toolbar buttons
 

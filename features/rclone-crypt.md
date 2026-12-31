@@ -54,7 +54,7 @@ AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
 
 Pass the password through the environment (`AEROFTP_RCLONE_CRYPT_PASSWORD`; the optional salt is `AEROFTP_RCLONE_CRYPT_SALT` for `put` and `AEROFTP_RCLONE_CRYPT_PASSWORD2` for `cryptcheck`), so it stays out of the command line. The matching flags exist too. The GUI provides the full browse, download and upload surface for rclone crypt remotes in the dual panel; the CLI focuses on the write (`put`) and integrity (`cryptcheck`) paths, and `--filename-encryption standard|off|obfuscate` matches rclone's modes. See [CLI Commands](/cli/commands) for the full flags.
 
-`--password-form` and `--salt-form` take `auto` (the default: AeroFTP guesses), `clear` (as typed) or `obscured` (as in `rclone.conf`):
+For `rclone-crypt put` and `cryptcheck`, `--password-form` and `--salt-form` take `auto` (the default: AeroFTP guesses), `clear` (as typed) or `obscured` (as in `rclone.conf`):
 
 ```bash
 # the password was copied from rclone.conf
@@ -62,7 +62,14 @@ AEROFTP_RCLONE_CRYPT_PASSWORD='<obscured value>' aeroftp-cli --profile "S3" \
   rclone-crypt put ./report.pdf _ /encrypted --password-form obscured
 ```
 
-For a password already stored in a profile, `aeroftp-cli --profile "S3" crypt set-form --password-form obscured` records its form.
+For a password and salt already stored in a profile, `crypt set-form` records their forms. It accepts only `clear` or `obscured`, and the first time it needs both flags, even when the profile has no salt:
+
+```bash
+# password copied from rclone.conf, no salt or a salt stored as typed
+aeroftp-cli --profile "S3" crypt set-form --password-form obscured --salt-form clear
+```
+
+Use `--salt-form obscured` when the salt (`password2`) was copied from `rclone.conf` too. Once both forms are recorded, you can change one of them on its own.
 
 ## AeroCrypt, rclone crypt and AeroVault
 

@@ -93,7 +93,7 @@ const unlisten = await listen('ai-stream-abc123', (event) => {
 
 ## Plugin System
 
-Plugins are JSON manifest files paired with shell scripts. They are installed in the user's config directory and verified before each execution when their manifest carries a SHA-256 hash. The check covers a command written as `./script.sh`, not a bare name found in `PATH`.
+Plugins are JSON manifest files paired with shell scripts. They are installed in the user's config directory (the path below is the Linux one, see [Plugin Development](/advanced/plugin-development#plugin-structure) for the others) and verified before each execution when their manifest carries a SHA-256 hash. The check covers a command written as `./script.sh`, not a bare name found in `PATH`.
 
 ```
 ~/.config/aeroftp/plugins/

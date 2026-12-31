@@ -27,5 +27,5 @@ OAuth tokens are stored encrypted in the Universal Credential Vault. The app cre
 
 - OneDrive provides 5 GB free with a Microsoft account, or 1 TB with Microsoft 365.
 - OneDrive for Business may have different API permissions. If you encounter "Access Denied" errors, your organization's admin may need to approve the app.
-- For AeroSync, OneDrive provides file hashes (QuickXorHash, the only one Microsoft guarantees for both personal and work or school accounts, and SHA-1 where available) that enable efficient change detection.
+- AeroSync compares size and modification time on OneDrive. OneDrive's file hashes (QuickXorHash, and SHA-1 where available) are not compared with the local file. Files that changed but kept the same size and time can therefore look identical. See [Comparison and fallback](/protocols/checksums#comparison-and-fallback).
 - Large file uploads (>4 MB) use the upload session API automatically -- no configuration needed.
