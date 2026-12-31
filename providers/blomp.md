@@ -48,37 +48,24 @@ Blomp forbids the account-level container listing that Swift normally offers, an
 
 ## How to Connect
 
-1. Sign up at [blomp.com](https://blomp.com) and confirm the 40 GB free tier.
-2. In your Blomp dashboard, generate an **Access Key ID** and **Secret Access Key**.
-3. Note the S3 endpoint URL Blomp provides for your account.
-4. In AeroFTP, open **Discover Services** and pick **Blomp**.
-5. Enter the access key, secret key, endpoint, and bucket name.
-6. Click **Connect**. AeroFTP authenticates against Blomp's S3 front-door.
+1. Sign up at [blomp.com](https://www.blomp.com/).
+2. In AeroFTP 4.3.1 or newer, click **Add Service**, then **Cloud Storage**, and pick **Blomp**.
+3. Enter your Blomp email and password, and a profile name. Leave the rest empty.
+4. Click **Save**, then open the new profile from **My Servers**.
+
+No S3 key is needed. Blomp has its own step-by-step guide with screenshots: [How to use AeroFTP with Blomp](https://www.blomp.com/apps/aeroftp/). Questions are welcome in the [AeroFTP topic on the Blomp forum](https://support.blomp.com/viewtopic.php?t=8235).
 
 ## Current Limitations
 
-Until Blomp's upstream proxy fix lands, AeroFTP behaves as follows:
-
-- **Auth succeeds, listing 403**: the S3 front-door accepts your credentials but returns `403` on `ListObjects` calls. AeroFTP surfaces this as `Provider error: AccessDenied` in the Activity Log.
-- **Uploads also 403**: same root cause. The provider will display the auth state correctly but operations fail.
-- **AeroSync disabled**: any `sync` operation will halt at the listing step with the same `403`.
-
-The integration code path itself is correct (it is a thin S3 wrapper), so the preset will become fully functional once Blomp's proxy is fixed without any AeroFTP-side change required.
-
-## Recommended Defaults
-
-- enable path-style addressing (Blomp does not support virtual-hosted style)
-- keep the S3 region as `us-east-1` (placeholder; Blomp's gateway accepts any v4-signed region)
-- choose a non-critical Blomp bucket for testing until the upstream fix lands
-- if you need a working S3 backend in the meantime, use [MinIO](/providers/minio), [Wasabi](/providers/wasabi), [Storj](/providers/storj), or [IDrive e2](/providers/idrive-e2)
+- Each Blomp account has one container, named after the login email. Blomp does not allow creating others, so all files and folders live inside it.
+- Blomp's own tests of AeroFTP 4.3.1 were done on Linux.
 
 ## Common Issues
 
 | Problem | Cause | Solution |
-| ------- | ----- | -------- |
-| `403 Forbidden` on the account-level container listing | Blomp forbids that call by design, for every client | Nothing to do. AeroFTP falls back to the container named after your username, so browsing and transfers work. See the note "The 403 on account listing is expected" above. |
-| `404 Not Found` on bucket | Wrong bucket name or endpoint | Verify the exact bucket and endpoint in your Blomp dashboard. |
-| `SignatureDoesNotMatch` | Time skew, wrong region, or wrong path-style setting | Ensure path-style is enabled and the system clock is in sync. |
+|---------|-------|----------|
+| `403 Forbidden` when connecting | Versions before 4.3.1 can stop at the account-level listing, which Blomp forbids by design | Update AeroFTP to 4.3.1 or newer |
+| Invalid credentials | Wrong Blomp email or password | Check them by signing in to the Blomp dashboard, then enter them again in AeroFTP |
 
 ## Related Documentation
 
