@@ -22,6 +22,17 @@ export interface ProviderPlan {
   checked: string
   /** Docs page for the row link when the preset has no page at `/providers/<id>`. */
   guide?: string
+  /** Provider's own full logo, shown at the top of the plan card. */
+  logo?: ProviderLogo
+}
+
+export interface ProviderLogo {
+  /** Files under `public/`. `dark` is the variant for the dark theme, when there is one. */
+  light: string
+  dark?: string
+  width: number
+  height: number
+  href: string
 }
 
 const checked = '2026-05-13'
@@ -86,6 +97,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
   'blomp': {
     id: 'blomp',
     name: 'Blomp',
+    logo: { light: '/icons/provider-logos/blomp.webp', width: 119, height: 36, href: 'https://www.blomp.com/' },
     category: 'Cloud (OAuth/API)',
     badges: ['FREE'],
     storage: '40 GB free at signup, plus 40 GB per active referral, up to 400 GB.',
@@ -780,6 +792,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
   'neon': {
     id: 'neon',
     name: 'Neon Object Storage',
+    logo: { light: '/icons/sponsors/neon-logo-light-color.svg', dark: '/icons/sponsors/neon-logo-dark-color.svg', width: 126, height: 36, href: 'https://neon.com' },
     category: 'S3-compatible',
     badges: ['FREE'],
     storage: '5 GB free per project.',

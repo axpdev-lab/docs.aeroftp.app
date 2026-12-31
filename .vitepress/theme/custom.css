@@ -373,6 +373,23 @@ table.provider-grid td sub,
   background: var(--vp-c-bg-soft);
 }
 
+/* Provider's own logo, with clear space of its height as on the sponsor logos */
+.provider-plan-card__logo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 24px 36px 36px;
+}
+
+.provider-plan-card__logo img {
+  max-width: none;
+}
+
+:root:not(.dark) .provider-plan-card__logo img.logo-on-dark,
+.dark .provider-plan-card__logo img.logo-on-light {
+  display: none;
+}
+
 .provider-plan-card__header {
   display: flex;
   align-items: flex-start;

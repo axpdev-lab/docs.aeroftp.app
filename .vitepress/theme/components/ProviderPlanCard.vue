@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { withBase } from 'vitepress'
 import { providerPlans, type ProviderBadge } from '../data/providerPlans'
 
 const props = defineProps<{
@@ -21,6 +22,23 @@ const badgeText: Record<ProviderBadge, string> = {
 
 <template>
   <section v-if="plan" class="provider-plan-card" aria-label="Provider plan snapshot">
+    <a v-if="plan.logo" class="provider-plan-card__logo" :href="plan.logo.href" target="_blank" rel="noopener">
+      <img
+        :class="{ 'logo-on-light': plan.logo.dark }"
+        :src="withBase(plan.logo.light)"
+        :width="plan.logo.width"
+        :height="plan.logo.height"
+        :alt="plan.name"
+      />
+      <img
+        v-if="plan.logo.dark"
+        class="logo-on-dark"
+        :src="withBase(plan.logo.dark)"
+        :width="plan.logo.width"
+        :height="plan.logo.height"
+        :alt="plan.name"
+      />
+    </a>
     <div class="provider-plan-card__header">
       <div>
         <p class="provider-plan-card__eyebrow">Plan snapshot</p>
