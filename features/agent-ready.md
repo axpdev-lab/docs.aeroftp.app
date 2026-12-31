@@ -42,7 +42,7 @@ aeroftp-cli stat --profile "Server" /var/www/index.html --json
 aeroftp-cli cat --profile "Server" /config.ini | grep DB_HOST
 ```
 
-**Semantic exit codes**: use the contract for the command being run in the [CLI reference](/cli/commands). Codes are command-specific: `check` uses `6` for connection or authentication failures, while `agent-connect` uses `1` for a failed connection attempt. Inspect the JSON outcome as well as the exit code before retrying.
+**Semantic exit codes**: use the contract for the command being run in the [CLI reference](/cli/commands). Codes are command-specific: `check` uses `1` for a failed connection and `6` for a failed authentication, while `agent-connect` uses `1` for a failed connection attempt. Inspect the JSON outcome as well as the exit code before retrying.
 
 **Batch scripting**: agents can generate `.aeroftp-script` scripts for multi-step operations with error handling.
 
@@ -55,7 +55,7 @@ SYNC ./backup/uploads/ ${source}/uploads/ --direction download
 DISCONNECT
 ```
 
-**Clean output**: `NO_COLOR` compliant, no ANSI escape sequences. Progress bars hidden when output is piped.
+**Clean output**: `NO_COLOR` compliant, no ANSI escape sequences. Progress bars are hidden when stderr is not a terminal.
 
 ## Compatible Agents and Frameworks
 

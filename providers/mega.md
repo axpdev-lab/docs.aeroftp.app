@@ -78,10 +78,15 @@ S4 requires a **MEGA Pro plan**.
 
 | Region | Endpoint | Location |
 | ------ | -------- | -------- |
-| `eu-central-1` | `s3.eu-central-1.s4.mega.io` | Amsterdam |
-| `eu-central-2` | `s3.eu-central-2.s4.mega.io` | Luxembourg |
-| `ca-central-1` | `s3.ca-central-1.s4.mega.io` | Montreal |
-| `ca-west-1` | `s3.ca-west-1.s4.mega.io` | Vancouver |
+| `eu-amsterdam-1`, `eu-amsterdam-2` | `s3.eu-amsterdam-1.megas4.com`, `s3.eu-amsterdam-2.megas4.com` | Amsterdam |
+| `eu-luxembourg-1`, `eu-luxembourg-2` | `s3.eu-luxembourg-1.megas4.com`, `s3.eu-luxembourg-2.megas4.com` | Luxembourg |
+| `eu-paris-1`, `eu-paris-2` | `s3.eu-paris-1.megas4.com`, `s3.eu-paris-2.megas4.com` | Paris |
+| `eu-barcelona-1`, `eu-barcelona-2` | `s3.eu-barcelona-1.megas4.com`, `s3.eu-barcelona-2.megas4.com` | Barcelona |
+| `ca-montreal-1`, `ca-montreal-2` | `s3.ca-montreal-1.megas4.com`, `s3.ca-montreal-2.megas4.com` | Montreal |
+| `ca-vancouver-1`, `ca-vancouver-2` | `s3.ca-vancouver-1.megas4.com`, `s3.ca-vancouver-2.megas4.com` | Vancouver |
+| `ap-tokyo-1`, `ap-tokyo-2` | `s3.ap-tokyo-1.megas4.com`, `s3.ap-tokyo-2.megas4.com` | Tokyo |
+
+Profiles saved with the earlier regions (`eu-central-1`, `eu-central-2`, `ca-central-1`, `ca-west-1`) keep their `s3.{region}.s4.mega.io` endpoint.
 
 Unlike standard S3, MEGA S4 allows cross-region object access: objects uploaded in one region can be retrieved from any other S4 region.
 
@@ -101,7 +106,7 @@ Unlike standard S3, MEGA S4 allows cross-region object access: objects uploaded 
 | Authentication | Email + Password | Access Key + Secret Key |
 | Encryption | Client-side AES-128 (zero-knowledge) | Standard HTTPS (server-managed) |
 | Free tier | 20 GB | None (Pro plan required) |
-| File versioning | Planned | Not supported |
+| File versioning | MEGAcmd mode only | Not supported |
 | Object tagging | Not applicable | Not supported |
 | Share links | Encrypted link with key fragment | S3 presigned URLs (max 7 days) |
 | Best for | Personal files, privacy | S3 tooling, automation, CI/CD |
@@ -132,4 +137,4 @@ aeroftp-cli link --profile "Mega S3" /file.pdf --expires 7d
 - MEGA free accounts have bandwidth quotas. If you hit the transfer limit, wait or upgrade to Pro.
 - For AeroSync with MEGA, use the **size** compare mode since MEGA does not expose reliable file modification times.
 - On Windows, the Native API mode avoids the console window flash that occurs with MEGAcmd operations.
-- MEGA Pro plans unlock password-protected and expiring share links on the MEGA web interface. AeroFTP support for these Pro features via the native API is on the roadmap.
+- MEGA Pro plans unlock password-protected and expiring share links on the MEGA web interface. AeroFTP does not set a password or an expiry on MEGA cloud links.

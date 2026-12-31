@@ -48,9 +48,9 @@ Three limits are at work: the provider implementation's ceiling, the concurrency
 | SFTP | Each worker is its own SSH connection with its own handshake. Servers limit concurrent sessions and connection attempts. | Pool ceiling of 16 connections, 4 by default. The effective count is the lower of the ceiling and `--parallel`. |
 | WebDAV | Plain WebDAV has no multipart upload: one file is one request. | Up to 8 parallel transfers. On Nextcloud, chunked upload v2 splits one large file into parallel chunks. |
 | S3, Backblaze B2, Azure Blob | The friendliest case: multipart parts and ranged reads are independent requests. The ceiling is the link and the service's request rate. | One large upload becomes N parts on independent workers, one large download becomes N ranges. |
-| HTTP cloud APIs (Dropbox, Box, Filen, Drime, Uploadcare and others) | Rate limits, answered with `429` and often a `Retry-After` header. | Worker pools of up to 4 per provider. `Retry-After` is honoured on the covered retry and AIMD paths. |
+| HTTP cloud APIs (Dropbox, Box, Filen, Drime, Uploadcare, kDrive and others) | Rate limits, answered with `429` and often a `Retry-After` header. | Worker pools of up to 4 per provider. `Retry-After` is honoured on the covered retry and AIMD paths. |
 | Ordered upload sessions (Google Drive, OneDrive, Yandex Disk) | The session accepts parts only in order. | One chunk slot: the parts form a strict chain. |
-| pCloud multipart | Concurrent parts on one upload session fail on the server side (result `2068`). | The graph keeps the fan-out shape and the single locked session runs the parts one after another. |
+| pCloud multipart | Concurrent parts on one upload session fail on the server side (result `2068`). | One chunk slot: the parts form a strict chain on the single session. |
 | MTP devices | One device, one transfer at a time. | One file slot. |
 | The link itself | Once it is full, more channels share the same bytes. | Nothing a client does changes this. |
 

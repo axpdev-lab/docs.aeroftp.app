@@ -2,7 +2,7 @@
 
 Technical reference for the storage protocols and providers documented on this page, grouped by connection type. This page is a selection, not the catalogue: Blomp, GitLab, native Backblaze B2, Dosya, Immich and Drime are supported too and have their own pages.
 
-AeroFTP v4.3.0 supports **8 transport protocols**, **27 native provider integrations** and **65 pre-configured presets**, reaching **72 providers** over **89 connection methods**. Add Services shows **98 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.0/docs/PROVIDER-INVENTORY.json) at the `v4.3.0` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
+AeroFTP v4.3.1 supports **8 transport protocols**, **27 native provider integrations** and **65 pre-configured presets**, reaching **72 providers** over **89 connection methods**. Add Services shows **98 tiles**, counting the blank forms and the AeroShare tile as well. Those figures are generated from the code into [`docs/PROVIDER-INVENTORY.json`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.1/docs/PROVIDER-INVENTORY.json) at the `v4.3.1` tag, and CI fails when they drift, so quote them from there rather than counting the tables on this page.
 
 ## Server Protocols
 
@@ -12,7 +12,7 @@ Direct server connections using standard protocols.
 |----------|-----------|-------------|-------------|-----|
 | FTP | suppaftp 13.1.0 | Username/Password | 21 | Optional (FTPS) |
 | FTPS | suppaftp 13.1.0 | Username/Password | 21 / 990 | Explicit / Implicit |
-| SFTP | russh 0.67.1 | Password / Key / Agent | 22 | SSH (built-in) |
+| SFTP | russh 0.67.1 | Password / Key | 22 | SSH (built-in) |
 | SCP | russh 0.67.1 | Password / Key | 22 | SSH (built-in) |
 | WebDAV | reqwest 0.13 | Username/Password | 443 | HTTPS |
 | S3-Compatible | reqwest 0.13 | Access Key + Secret (HMAC-SHA256) | 443 | HTTPS |
@@ -23,7 +23,7 @@ Direct server connections using standard protocols.
 |---------|---------|
 | API | RFC 959 (FTP), RFC 4217 (FTPS) |
 | Commands | MLSD, MLST, FEAT, PASV, EPSV |
-| TLS modes | None, Explicit (STARTTLS), Implicit, ExplicitIfAvailable |
+| TLS modes | None, Explicit (AUTH TLS), Implicit, ExplicitIfAvailable |
 | Upload | Streaming via `STOR` |
 | Special | A failed explicit TLS upgrade stops the connection. Plaintext is the None mode |
 
@@ -32,7 +32,7 @@ Direct server connections using standard protocols.
 | Feature | Details |
 |---------|---------|
 | API | SSH File Transfer Protocol v3 |
-| Auth | Password, private key (RSA/Ed25519/ECDSA), SSH agent |
+| Auth | Password, private key (RSA/Ed25519/ECDSA) |
 | Upload | Streaming |
 | Special | TOFU host key verification (PuTTY-style dialog), symlink directory detection. Falls back to SCP when the server has no SFTP subsystem, unless the profile disables that. |
 
@@ -78,7 +78,7 @@ Cloud storage services using OAuth2 for authentication.
 | Box | OAuth2 PKCE | 10 GB | `https://api.box.com/2.0` |
 | pCloud | OAuth2 PKCE | 10 GB | `https://api.pcloud.com` / `https://eapi.pcloud.com` |
 | Zoho WorkDrive | OAuth2 | 5 GB | `https://www.zohoapis.{region}/workdrive/api/v1` |
-| Koofr | OAuth2 PKCE | 10 GB | `https://app.koofr.net/api/v2` |
+| Koofr | Email + app password | 10 GB | `https://app.koofr.net/api/v2.1` |
 | Yandex Disk | OAuth2 | 5 GB | `https://cloud-api.yandex.net/v1/disk` |
 
 ### Google Drive
@@ -89,7 +89,7 @@ Cloud storage services using OAuth2 for authentication.
 | Trash | Full lifecycle (list, restore, permanent delete) |
 | Versions | List, download, restore |
 | Share links | Viewer/editor permissions |
-| Special | Starring, comments, custom properties, description |
+| Special | Starring, comments |
 | Rate limit | 12,000 queries / 100 seconds |
 
 ### Dropbox
@@ -98,7 +98,7 @@ Cloud storage services using OAuth2 for authentication.
 |---------|---------|
 | Upload | Chunked sessions for files >150 MB |
 | Trash | List, restore, permanent delete |
-| Special | Tags (full CRUD), content hash |
+| Special | Content hash |
 | Rate limit | App-based, burst-friendly |
 
 ### OneDrive
@@ -124,7 +124,7 @@ Cloud storage services using OAuth2 for authentication.
 
 | Feature | Details |
 |---------|---------|
-| Upload | Multipart |
+| Upload | Single request; chunked session from 4 GiB |
 | Regions | US (`api.pcloud.com`) and EU (`eapi.pcloud.com`) |
 | Share links | Download links with optional expiry |
 | Quota | Storage quota reporting |
@@ -136,7 +136,6 @@ Cloud storage services using OAuth2 for authentication.
 | Regions | US, EU, IN, AU, JP, UK, CA, SA (8 endpoints) |
 | Upload | Multipart |
 | Trash | Restore and permanent delete |
-| Labels | Team-level color labels, applied per-file |
 | Versions | List, download, restore/promote |
 | Special | Team ID auto-detection |
 
@@ -145,7 +144,7 @@ Cloud storage services using OAuth2 for authentication.
 | Feature | Details |
 |---------|---------|
 | Upload | Multipart |
-| Auth | OAuth2 PKCE |
+| Auth | Email + app password |
 | Trash | List, restore, empty |
 | Special | EU-based (Slovenia), 10 GB free |
 
@@ -168,7 +167,7 @@ Cloud storage services using API keys, bearer tokens, or session-based authentic
 | MEGA | Email/Password (AES-ECB) | 20 GB | `https://g.api.mega.co.nz` |
 | 4shared | OAuth 1.0 (HMAC-SHA1) | 15 GB | `https://api.4shared.com/v1_2` |
 | Filen | Email/Password | 10 GB | `https://gateway.filen.io` |
-| Internxt | OAuth2 PKCE | 1 GB | `https://drive.internxt.com` |
+| Internxt | Email/Password + optional 2FA | 1 GB | `https://gateway.internxt.com` |
 | FileLu | API Key | 1 GB at signup (+ bonus programs) | `https://filelu.com/api` |
 | OpenDrive | Session (login) | 5 GB | `https://dev.opendrive.com/api/v1` |
 | kDrive | Personal API token | See provider page | `https://api.infomaniak.com/3/drive/{drive_id}` |
@@ -214,7 +213,7 @@ Cloud storage services using API keys, bearer tokens, or session-based authentic
 
 | Feature | Details |
 |---------|---------|
-| Auth | OAuth2 PKCE |
+| Auth | Email/Password + optional 2FA |
 | Encryption | Zero-knowledge E2E |
 | Upload | Encrypted chunks |
 | Special | Native encrypted provider integration |
@@ -253,14 +252,14 @@ Cloud storage services using API keys, bearer tokens, or session-based authentic
 
 | Provider | Auth | API Base URL | Purpose |
 |----------|------|-------------|---------|
-| Azure Blob | SAS Token / Connection String | `https://{account}.blob.core.windows.net` | Enterprise blob storage |
-| GitHub | Personal Access Token | `https://api.github.com` | Repository file access |
+| Azure Blob | Shared Key / SAS Token | `https://{account}.blob.core.windows.net` | Enterprise blob storage |
+| GitHub | Device sign-in, Personal Access Token or GitHub App key | `https://api.github.com` | Repository file access |
 
 ### Azure Blob Storage
 
 | Feature | Details |
 |---------|---------|
-| Auth | Shared Access Signature (SAS) or Connection String |
+| Auth | Shared Key (HMAC-SHA256) or Shared Access Signature (SAS) |
 | XML parser | quick-xml 0.43 (event-based) |
 | Upload | Block blobs (PUT) |
 | Pagination | `NextMarker` loop |
@@ -270,7 +269,7 @@ Cloud storage services using API keys, bearer tokens, or session-based authentic
 
 | Feature | Details |
 |---------|---------|
-| Auth | Personal Access Token (PAT) |
+| Auth | Device sign-in, Personal Access Token (PAT) or GitHub App `.pem` key |
 | API | GitHub REST API v3 |
 | Upload | Base64-encoded content via Contents API |
 | Special | Repository and branch selection, commit-based versioning |
@@ -286,18 +285,15 @@ All protocols implement a unified `StorageProvider` trait. Its core operations i
 | `list()` | List directory contents |
 | `cd()` / `cd_up()` | Navigate directories |
 | `mkdir()` | Create directory |
-| `delete()` | Delete file or directory |
-| `rename()` | Rename entry |
-| `download_file()` | Download with progress |
-| `upload_file()` | Upload with progress |
+| `delete()` / `rmdir()` | Delete file / directory |
+| `rename()` | Rename or move entry |
+| `download()` | Download with progress |
+| `upload()` | Upload with progress |
 | `stat()` | Get file metadata |
-| `search()` | Search for files |
-| `move_file()` | Move file to different path |
-| `list_trash()` | List trash contents |
-| `restore_from_trash()` | Restore trashed item |
-| `permanent_delete()` | Permanently delete from trash |
+| `find()` | Search for files |
+| `delete_permanent()` | Delete without keeping a trash copy, where supported |
 | `create_share_link()` | Generate sharing link |
-| `get_storage_quota()` | Query storage usage |
+| `storage_info()` | Query storage usage |
 | `list_versions()` / `download_version()` / `restore_version()` | Version management |
 
 ## Dependency Summary
@@ -313,5 +309,5 @@ All protocols implement a unified `StorageProvider` trait. Its core operations i
 | secrecy | 0.10 | All credential handling |
 
 ::: info FTP dependency
-AeroFTP v4.3.0 uses suppaftp 13.1.0 pinned to a reviewed fork revision in `src-tauri/Cargo.toml`. The FTP control-reply bound and implicit-FTPS protected data connections are retained. For exact dependency revisions, use the release's `Cargo.lock` and manifest.
+AeroFTP v4.3.1 uses suppaftp 13.1.0 pinned to a reviewed fork revision in `src-tauri/Cargo.toml`. The FTP control-reply bound and implicit-FTPS protected data connections are retained. For exact dependency revisions, use the release's `Cargo.lock` and manifest.
 :::

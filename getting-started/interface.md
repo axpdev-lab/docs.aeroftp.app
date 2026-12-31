@@ -4,7 +4,7 @@ AeroFTP uses a dual-pane file manager layout with an integrated development tool
 
 ## Titlebar and Menus
 
-The titlebar replaces the native window decoration with a custom VS Code-style design. It contains four dropdown menus that open on click and switch on hover:
+The titlebar replaces the native window decoration with a custom VS Code-style design. It contains five dropdown menus that open on click and switch on hover:
 
 ![Titlebar with the File menu open showing all available options](/images/interface-titlebar-menu.png)
 <!-- SCREENSHOT: The titlebar area with the File dropdown menu fully expanded. Show all menu items (New Connection, Save Connection, Import/Export, AeroVault, AeroSync, Settings, Quit) with their keyboard shortcut labels. The other menu labels (Edit, View, Help) should be visible but not expanded. Dark theme. -->
@@ -12,15 +12,15 @@ The titlebar replaces the native window decoration with a custom VS Code-style d
 | Menu | Key Items |
 | --- | --- |
 | **File** | New Folder, Connect to URL (`Ctrl+L`), Settings, Export / Import, AeroMount, Dependencies, Quit AeroFTP |
-| **Edit** | Cut, Copy, Paste (file clipboard operations, selection-aware), Batch Rename, Find |
-| **View** | AeroTools toggle, AeroFile mode, Theme selector, Places Sidebar toggle |
-| **Help** | About, Support dialog, Providers & Integrations matrix, Check for Updates |
+| **Edit** | Cut, Copy, Paste (file clipboard operations, selection-aware), Rename, Delete, Select All |
+| **View** | Refresh, Detailed Server Cards, Toggle Theme, AeroTools, Editor, Terminal, Agent, Activity Log, Debug Panel, AeroSync |
+| **Connection** | SITE Command, Disconnect |
+| **Help** | Keyboard Shortcuts, Website, Documentation, Check for Updates, Providers, MCP Server, Support Development, About |
 
 **File > Connect to URL** (`Ctrl+L`) opens a server from a URL such as `sftp://user@host/path`, with scheme suggestions as you type, and can save it to My Servers. Since AeroFTP 4.2.9 the same dialog also opens from the link button in the My Servers toolbar. Links clicked in other applications can open in AeroFTP too: see [Links from your system](/cli/commands#links-from-your-system). AeroAgent cannot press `Ctrl+L`: its `gui_run` tool has no Connect to URL intent, so it connects with the `connect` intent and a saved `profile_id` instead.
 
 To the right of the menus you will find:
 
-- **AeroFile toggle**: Switches to local-only file manager mode (no remote panel)
 - **Settings gear**: Opens the Settings dialog
 - **Theme toggle**: Cycles through the application themes
 - **Window controls**: Minimize, maximize, and close buttons
@@ -36,16 +36,16 @@ The core workspace is divided into two resizable panels separated by a draggable
 
 Displays your local filesystem. Features include:
 
-- **Tabbed browsing**: Up to 12 local path tabs, each pointing to a different directory. Drag tabs to reorder them. Middle-click a tab to close it.
+- **Tabbed browsing**: Up to 12 local path tabs, each pointing to a different directory. Middle-click a tab to close it; the last tab stays open.
 - **Breadcrumb navigation**: Click any segment of the path to jump to that directory
-- **Column sorting**: Click any column header (Name, Size, Date Modified, Type, Permissions) to sort ascending or descending
+- **Column sorting**: Click a column header (Name, Size, Modified, Type) to sort ascending or descending
 - **Inline rename**: Press `F2` or click on an already-selected filename to rename it in place
 
 ### Right Panel (Remote)
 
 Displays the remote server or cloud provider's filesystem. Appears after establishing a connection. Supports the same column layout, sorting, and breadcrumb navigation as the local panel.
 
-> **AeroFile mode:** Toggle from the View menu to hide the remote panel entirely and use AeroFTP as a standalone local file manager with all its features (tags, preview, compression, encryption).
+> **AeroFile mode:** Use the AeroFile button in the status bar to hide the remote panel entirely and use AeroFTP as a standalone local file manager with all its features (tags, preview, compression, encryption).
 
 ## Session Tabs
 
@@ -56,6 +56,7 @@ When connected to multiple servers simultaneously, each connection appears as a 
 
 - **Right-click** a tab to access: Close Tab, Close Other Tabs, Close All Tabs
 - **Middle-click** a tab to close it immediately
+- **Drag** a tab to reorder it
 - Each tab maintains its own remote path state independently
 
 ## Places Sidebar
@@ -67,25 +68,24 @@ The left sidebar provides quick navigation organized into collapsible sections:
 
 | Section | Description |
 | --- | --- |
-| **Bookmarks** | Pinned directories: Home, Desktop, Documents, Downloads, and custom bookmarks |
-| **Devices** | Mounted drives and unmounted partitions (auto-detected via `lsblk`). Click an unmounted partition to mount it via `udisksctl`. EFI and swap partitions are filtered out. |
-| **Network** | GVFS network shares (SMB, SFTP, FTP, WebDAV, NFS, AFP) detected from `/run/user/<uid>/gvfs/`. Each share shows a Globe icon and can be ejected via the eject button. |
-| **Recent Locations** | Recently visited directories. Hover over an entry to reveal an **X** button for individual removal. A **Clear All** option is also available. |
+| **User directories** | Home, Desktop, Documents, Downloads and the other user folders, plus Trash. Folders you add appear under **Custom Locations** |
+| **Other Locations** | Mounted drives and unmounted partitions (auto-detected via `lsblk`). Click an unmounted partition to mount it via `udisksctl`. EFI and swap partitions are filtered out. It also lists GVFS network shares (SMB, SFTP, FTP, WebDAV, NFS, AFP) detected from `/run/user/<uid>/gvfs/`. Each share shows a Globe icon and can be ejected via the eject button. |
+| **Recent** | Recently visited directories. Hover over an entry to reveal an **X** button for individual removal. A **Clear Recent** option is also available. |
 | **Tags** | Seven color-coded file labels (Red, Orange, Yellow, Green, Blue, Purple, Gray). Click any tag to filter the file list to show only files with that label. File counts appear next to each tag. |
 
 ## File List and Columns
 
-Both panels display files in a table with these columns:
+Both panels display files in a table. Name, Size and Modified are visible by default; **Manage columns** turns the others on, and columns can be reordered and resized:
 
 | Column | Details |
 | --- | --- |
 | **Name** | File/folder name with type-appropriate icon. AeroVault containers show a shield icon. |
 | **Size** | Human-readable file size (KB, MB, GB). Blank for directories. |
 | **Modified** | Last modification date, formatted with `Intl.DateTimeFormat` for your locale |
-| **Type** | File extension or MIME category. Responsive -- hidden on narrow viewports. |
-| **Permissions** | Unix permission string (e.g., `rwxr-xr-x`). Responsive -- hidden below `xl` breakpoint. |
+| **Type** | File type. Hidden by default. |
+| **Permissions** | Unix permission string (e.g., `rwxr-xr-x`). Remote panel only, hidden by default, not sortable. |
 
-All columns are sortable by clicking the header. The current sort direction is indicated by an arrow icon.
+Click the header of a sortable column to sort by it. The current sort direction is indicated by an arrow icon.
 
 ## Context Menus
 
@@ -99,7 +99,7 @@ Right-click any file or folder to open a comprehensive context menu with operati
 - **Compression**: Create ZIP, 7z, TAR, GZ, XZ, or BZ2 archives. Password-protected ZIP and 7z supported.
 - **Encryption**: Encrypt files or folders into AeroVault containers
 - **Tags**: Assign color labels from a submenu of 7 preset colors, or clear all tags
-- **Cloud-specific**: Star/unstar (Google Drive), Tags (Box/Dropbox), Labels (Zoho WorkDrive), Trash management
+- **Cloud-specific**: Star/unstar (Google Drive), Tags (Box), Trash management
 - **AI**: "Ask AeroAgent" sends the selected file's context to the AI assistant for analysis
 
 ## Status Bar
@@ -113,7 +113,7 @@ The bottom bar displays real-time connection and application state:
 - **Host information**: Server hostname and port
 - **Remote path**: Current directory path on the remote server
 - **Storage quota**: Used/total storage when supported by the provider (e.g., Google Drive, Dropbox). Since AeroFTP 4.3.0 an unknown limit no longer shows a full bar, and a read that fails keeps the last figure. Where the server gives no total, type one in the profile
-- **AI status widget**: Compact indicator showing AeroAgent state -- Ready, Thinking, Running tool, or Error
+- **Launchers**: Buttons for AeroFile, AeroCloud, AeroSync, AeroAgent and AeroTools, plus the transfer queue and the activity log
 
 ## Transfer Queue
 
@@ -138,7 +138,7 @@ Closing a connection form with unsaved changes asks first too: save, discard and
 
 ## AeroTools Panel
 
-Toggle AeroTools from the **View** menu, the titlebar button, or `Ctrl+Shift+E`. A resizable bottom workspace slides up with four panel launchers: Editor, Terminal, AeroAgent and Security Tools. Each toggles its own column.
+Toggle AeroTools from the **View** menu or the status bar button. A resizable bottom workspace slides up with four panel launchers: Editor, Terminal, AeroAgent and Security Tools. Each toggles its own column.
 
 The following screenshot predates the Security Tools launcher; the table below describes the current layout.
 
@@ -169,7 +169,7 @@ Press `Ctrl+Shift+P` to open the **Command Palette** -- a VS Code-style quick-ac
 
 ## Themes
 
-AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, Ice and Red Horse. Appearance settings can also follow the system light/dark preference. Cycle through them with the theme toggle button in the titlebar, or select a specific theme from **View > Theme**.
+AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, Ice and Red Horse. By default AeroFTP follows the system light/dark preference. Cycle through them with the theme toggle button in the titlebar, or select a specific theme in **Settings > Appearance**.
 
 ![Theme examples: Light, Dark, Tokyo Night, and Cyber](/images/interface-themes.png)
 <!-- SCREENSHOT: A 2x2 grid composite image showing the same AeroFTP window in all four themes. Top-left: Light (white background, blue accents). Top-right: Dark (dark gray, blue accents). Bottom-left: Tokyo Night (deep blue-purple background, purple accents). Bottom-right: Cyber (black background, neon green accents). Each quadrant should show enough of the UI to distinguish the color scheme. -->
@@ -177,7 +177,7 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | Theme | Description |
 | --- | --- |
 | **Light** | Clean white background with blue accents. Ideal for bright environments. |
-| **Dark** | Dark gray background with blue accents. Default theme. |
+| **Dark** | Dark gray background with blue accents. |
 | **Tokyo Night** | Deep blue-purple palette inspired by the popular editor theme. |
 | **Cyber** | Black background with neon green accents and a floating Security Tools shortcut. |
 | **True Dark** | Deep black palette. |
@@ -190,14 +190,16 @@ AeroFTP ships eight themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, I
 | Shortcut | Action |
 | --- | --- |
 | `Ctrl+Shift+P` | Command Palette |
-| `Ctrl+Shift+N` | New connection |
-| `Ctrl+Shift+E` | Toggle AeroTools panel |
+| `Ctrl+N` | New connection on the connection screen, new folder in a file panel |
+| `Ctrl+1`, `Ctrl+2`, `Ctrl+3` | Toggle the editor, terminal and AeroAgent |
+| `Ctrl+Shift+N`, `Ctrl+Shift+E` | New conversation and export, in the AeroAgent chat |
 | `Ctrl+Shift+A` | Ask AeroAgent (from Monaco editor) |
 | `Ctrl+L` | Connect to URL (in the AeroAgent chat it clears the chat instead: starts a new conversation and cancels a running stream) |
-| `Ctrl+F` | Search in AeroAgent chat |
+| `Ctrl+F` | Search in the local file panel, or in the AeroAgent chat |
 | `Ctrl+Z`, `Ctrl+Shift+Z`, `Ctrl+Y` | Undo and redo in a text field (`Cmd+Z` and `Cmd+Shift+Z` on macOS) |
 | `F2` | Rename selected file inline |
-| `F5` | Refresh file listing |
+| `Ctrl+R` | Refresh file listing |
+| `F5`, `F6` | Copy or move the selection to the other local panel, in the AeroFile dual-panel view |
 | `V` | Cycle AeroPlayer visualizer modes (when player is active) |
 
 > **Next step:** Learn about the [protocols](../protocols/overview.md) AeroFTP supports, or dive into features like [AeroSync](../features/aerosync.md), [AeroVault](../features/aerovault.md), and [AeroAgent](../features/aeroagent.md).

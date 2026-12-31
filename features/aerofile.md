@@ -8,7 +8,7 @@ AeroFile is AeroFTP's professional local file manager. Toggle between remote ser
 
 ## Activating AeroFile Mode
 
-Click the **AeroFile** icon button in the titlebar to toggle local-only mode. When active, both panels show local directories and remote connection controls are hidden. Click again to return to the standard dual-panel (local + remote) layout.
+Click the **AeroFile** button in the status bar to toggle local-only mode. When active, the app shows local directories only and remote connection controls are hidden. The dual panel button in the toolbar (or `Ctrl+Shift+D`) adds a second local panel. Click again to return to the standard dual-panel (local + remote) layout.
 
 ## Local Path Tabs
 
@@ -18,8 +18,8 @@ AeroFile supports up to **12 simultaneous tabs**, each pointing to a different l
 
 | Action | How |
 |--------|-----|
-| Open new tab | Click **+** or middle-click a folder |
-| Close tab | Middle-click the tab, or right-click and select **Close Tab** |
+| Open new tab | Click **+** |
+| Close tab | Click its **X**, middle-click the tab, or right-click and select **Close Tab** |
 | Close other tabs | Right-click a tab → **Close Other Tabs** |
 | Close all tabs | Right-click a tab → **Close All Tabs** |
 | Reorder tabs | Drag a tab to a new position |
@@ -29,7 +29,7 @@ Tabs display the folder name and full path on hover. The active tab is highlight
 
 ## Places Sidebar
 
-The left sidebar provides quick access to common locations, drives, and network shares. Toggle the sidebar with `Ctrl+B`.
+The left sidebar provides quick access to common locations, drives, and network shares. Toggle the sidebar with its button in the toolbar.
 
 ### User Directories
 
@@ -39,11 +39,11 @@ Standard XDG directories detected automatically:
 
 ### Custom Locations
 
-Pin any folder to the sidebar by dragging it in or using the context menu. Custom locations appear below the user directories and can be removed individually.
+Pin any folder to the sidebar from the folder tree: right-click it and choose **Add to Sidebar**. Custom locations appear below the user directories and can be removed individually from their context menu.
 
 ### Recent Locations
 
-The sidebar tracks recently visited directories. Each entry shows a hover-visible **X** button for individual removal, and a **Clear All** button appears at the section header.
+The sidebar tracks recently visited directories. Each entry shows a hover-visible **X** button for individual removal, and a **Clear Recent** button (an X) appears at the section header.
 
 ### Mounted Drives
 
@@ -80,24 +80,25 @@ Click the eject button to unmount via `gio mount -u`.
 
 ### Folder Tree
 
-Press `Ctrl+B` to toggle the Places sidebar. Within the sidebar, expand any directory to browse a hierarchical folder tree without changing the main panel.
+The buttons at the top of the sidebar switch it between **Places** and **Folders**. In Folders mode, expand any directory to browse a hierarchical folder tree without changing the main panel.
 
 ## View Modes
 
-Switch between three view modes using the toolbar buttons or keyboard shortcuts.
+The view button in the toolbar cycles through three view modes.
 
-| Mode | Shortcut | Description |
-|------|----------|-------------|
-| **List** | `Ctrl+1` | Detailed table with columns: Name, Size, Modified, Type, Permissions |
-| **Grid** | `Ctrl+2` | Icon grid with thumbnail previews |
-| **Large Icons** | `Ctrl+3` | 96px icon grid for visual browsing |
+| Mode | Description |
+|------|-------------|
+| **List** | Detailed table with columns: Name, Size, Modified, plus optional Type, Encryption and Compression |
+| **Icons** | Icon grid with thumbnail previews |
+| **Large Icons** | Grid with 96px image thumbnails for visual browsing |
 
 All view modes support:
 
 - Column sorting (List mode: click column headers)
 - Selection (click, Shift+click for range, Ctrl+click for toggle, rubber-band drag to marquee-select, click an empty area to deselect)
 - Drag and drop
-- File tag badges
+
+File tag badges appear in the List and Icons views.
 
 ## File Tags
 
@@ -123,7 +124,7 @@ Tag files with color-coded labels for visual organization. Tags are stored in a 
 
 ### Tag Badges
 
-In both List and Grid views, tagged files display colored dot badges next to the filename. When a file has more than 3 tags, a **+N** overflow indicator appears.
+In both List and Icons views, tagged files display colored dot badges next to the filename. When a file has more than 3 tags, a **+N** overflow indicator appears.
 
 ### Sidebar Filter
 
@@ -137,13 +138,12 @@ Press `Space` to preview the selected file in a modal overlay. Press `Space` aga
 
 | Category | Formats |
 |----------|---------|
-| Images | PNG, JPG, GIF, SVG, WebP, BMP, ICO |
+| Images | PNG, JPG, GIF, SVG, WebP, BMP, ICO, TIFF |
 | Video | MP4, WebM, OGG |
 | Audio | MP3, WAV, FLAC, OGG, AAC |
-| Code | Syntax-highlighted preview for 50+ languages |
-| Markdown | Rendered HTML preview |
-| Text | Plain text with line numbers |
-| PDF | Embedded viewer |
+| Code, Markdown, text | Plain text |
+
+Images, video and audio are previewed up to 20 MB, text files up to 5 MB, and long text is cut at 50 KB. On a remote file, `Space` opens the full preview instead.
 
 ### Navigation
 
@@ -151,7 +151,7 @@ While Quick Look is open, use arrow keys to navigate between files. The preview 
 
 ## AeroImage (Image Editor)
 
-When you open an image in Quick Look, AeroImage is the viewer and editor: view with pan and zoom, then use the editing tools and Save As. All editing runs locally in the Rust backend.
+When you open an image with right-click → **Preview**, AeroImage is the viewer and editor: view with pan and zoom, then use the editing tools and Save As. All editing runs locally in the Rust backend.
 
 ### Operations
 
@@ -178,9 +178,10 @@ Select a file or folder and press `Alt+Enter` (or right-click → **Properties**
 
 ### Permissions Tab (Linux / macOS)
 
-- **Owner**, **Group**, **Other** - read, write, execute checkboxes
-- **Octal representation** (e.g., `0755`)
-- **Owner name** and **Group name**
+- **Permissions** as text and in **octal** (e.g., `0755`)
+- **Read-only** and **Hidden** switches
+- **Owner** and **Group**
+- **Inode** and **hard link** count
 
 ### Checksum Tab
 
@@ -192,6 +193,7 @@ Compute file hashes on demand:
 | SHA-1 | 160-bit |
 | SHA-256 | 256-bit |
 | SHA-512 | 512-bit |
+| BLAKE3 | 256-bit |
 
 Click **Copy** next to any hash to copy it to the clipboard.
 
@@ -205,7 +207,7 @@ Reported fields:
 |-------|----------|
 | **File / folder count** | Total entries split between regular files and directories |
 | **Total size** | Summed bytes formatted with the appropriate unit |
-| **Common parent** | Closest shared ancestor path |
+| **Location** | Closest shared ancestor path |
 | **Modified** | Single row when every entry shares the same mtime; otherwise an **Oldest / Newest** pair |
 | **Permissions** | Octal mode when all entries agree, **Mixed** otherwise |
 | **Read-only** / **Hidden** | Tri-state checkboxes lazily resolved from `get_file_properties` (checked / unchecked / dash for "varies") |
@@ -229,7 +231,7 @@ This is the local equivalent of the AeroAgent `local_tree` tool but exposed inli
 
 ## Batch Rename
 
-Select multiple files and press `Ctrl+Shift+R` (or right-click → **Batch Rename**) to open the Batch Rename dialog. Four renaming modes are available, each with a live preview showing before/after filenames.
+Select multiple files and right-click → **Batch Rename** to open the Batch Rename dialog. Four renaming modes are available, each with a live preview showing before/after filenames.
 
 ### Modes
 
@@ -243,8 +245,8 @@ Select multiple files and press `Ctrl+Shift+R` (or right-click → **Batch Renam
 ### Options
 
 - **Case sensitive** toggle (Find / Replace mode)
-- **Start number** and **step** (Sequential mode)
-- **Zero padding** width (Sequential mode)
+- **Base name** and **Start at** number (Sequential mode)
+- **Padding** width (Sequential mode)
 
 ## Inline Rename
 
@@ -257,12 +259,12 @@ AeroFile supports drag and drop for file operations:
 | Action | Behavior |
 |--------|----------|
 | Drag within same panel | Move files to the target folder |
-| Drag between local panels | Move files between tabs |
+| Drag between local panels | Move files to the other panel |
 | Drag from local to remote panel | Upload files to the remote server |
 | Drag from remote to local panel | Download files to the local directory |
-| Drag files to AeroAgent chat | Attach files for AI analysis |
+| Drag a local file to AeroAgent chat | Put its path in the message for analysis (Linux and macOS) |
 
-Hold `Ctrl` while dragging to copy instead of move.
+Hold `Ctrl` while dragging between the two local panels to copy instead of move.
 
 ## Keyboard Shortcuts
 
@@ -272,9 +274,7 @@ Hold `Ctrl` while dragging to copy instead of move.
 |----------|--------|
 | `Enter` | Open selected file / enter directory |
 | `Backspace` | Go to parent directory |
-| `Ctrl+B` | Toggle Places sidebar |
-| `Alt+Left` | Navigate back in history |
-| `Alt+Right` | Navigate forward in history |
+| `Ctrl+Shift+D` | Toggle the second local panel |
 
 ### Selection
 
@@ -295,15 +295,12 @@ Hold `Ctrl` while dragging to copy instead of move.
 | `Space` | Quick Look preview |
 | `F2` | Inline rename |
 | `Delete` | Move to trash |
-| `Shift+Delete` | Permanent delete (with confirmation) |
 | `Ctrl+C` | Copy selected files |
 | `Ctrl+X` | Cut selected files |
 | `Ctrl+V` | Paste files |
-| `Ctrl+Shift+R` | Batch Rename dialog |
 | `Alt+Enter` | Properties dialog (or Multi-file Properties on a multi-selection) |
 | `*` / `**` (in search) | Recursive flatten of the current directory |
-| **Mouse X1** | Navigate Back |
-| **Mouse X2** | Navigate Forward |
+| **Mouse X1** | Same as `Escape`: closes the open dialog |
 
 ### PathBar Shortcuts
 
@@ -319,16 +316,14 @@ The right-click **Open** entry routes intelligently:
 
 | Extension | Opens in |
 |-----------|----------|
-| `.aerovault`, `.aeroftp`, `.aeroftp-keystore` | Inside AeroFTP (vault unlock or template import) |
-| `.ps1`, `.sh` | AeroTools Terminal with the right shell prefix and POSIX-quoted path |
+| `.aerovault`, `.aerozip`, `.aeroftp`, `.aeroftp-keystore` | Inside AeroFTP (vault unlock, archive, profile import or keystore import) |
+| `.ps1`, `.sh`, `.py` | AeroTools Terminal with the right shell prefix and POSIX-quoted path |
 | Anything else | OS default via `tauri-plugin-opener` |
 
 ### View
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+1` | List view |
-| `Ctrl+2` | Grid view |
-| `Ctrl+3` | Large Icons view |
-| `Ctrl+H` | Toggle hidden files |
 | `Ctrl+R` | Refresh directory listing |
+
+Hidden files are shown or hidden with **Show Hidden Files** in Settings.

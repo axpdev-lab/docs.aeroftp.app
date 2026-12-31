@@ -22,7 +22,7 @@ Authentication creates a session token that is maintained for the duration of th
 - **Trash Management**: Deleted files go to OpenDrive's trash. The Trash Manager lets you browse, restore, and permanently delete trashed items. Accessible from the context menu.
 - **Checksums**: This backend does not expose a server-side checksum. Its upload-time MD5 handling does not provide a digest for AeroSync comparisons.
 - **Expiring Share Links**: Create download links with configurable expiration dates.
-- **Zlib Compression**: Some API responses use zlib compression for reduced bandwidth.
+- **Zlib Compression**: Uploads can be sent zlib-compressed for reduced bandwidth.
 - **Full File Operations**: Upload, download, rename, move, and delete files and folders.
 
 ## Tips

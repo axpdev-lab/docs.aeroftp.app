@@ -122,7 +122,7 @@ Every wrapper layer carries both an algorithm id and an algorithm version. Reade
 | `compression` | `zstd` | 1 | Per chunk, profile-selected level: `fast=3`, `balanced=9` (default), `archive=19` |
 | `crypt` | `aes-256-gcm-siv` | 1 | RFC 8452, 96-bit random nonce per chunk, AAD bound to block index + chunk id |
 | `cipher_hash` | `blake3-256` | 1 | Stored per block, verified before decryption (also the hook point for the v4 error-correction scrub) |
-| `ecc` | absent in v3, `reed-solomon` in v4 | 2 | Non-critical extension; v4 fills the slot v3 reserves |
+| `ecc` | absent in v3, `reed-solomon` in v4 | 1 | Non-critical extension; v4 fills the slot v3 reserves |
 
 ::: info Naming: EC, not ECC
 In prose, error correction is abbreviated **EC**, and **ECC** is left to mean Elliptic Curve Cryptography. The `ecc` wrapper above is the Reed-Solomon parity that repairs a damaged vault: the AeroVault format uses no elliptic-curve primitive at all, its cipher is AES-256-GCM-SIV and its hash is BLAKE3. The elliptic-curve names further down this page (ECDH, ECDHE, ECDSA in the transport table) are genuine ones and belong to the TLS and SSH layers, which are a separate subject. The field keeps its `ecc` spelling because it identifies something rather than describing it: it is a wire-format name, and renaming it would change the format.
@@ -140,7 +140,7 @@ Storing two wrapped keys means content encryption and header integrity never sha
 
 ### Header and tamper detection
 
-The 1024-byte fixed header carries an HMAC-SHA512 tag at a fixed offset. `verify_mac()` runs before `unwrap_key()`: if any header byte has been tampered with, the reader stops before Argon2id even runs. This closes the budget-burning attack where an adversary modifies a header on cold media to force a victim's machine through a multi-hundred-MiB KDF on every open attempt.
+The 1024-byte fixed header carries an HMAC-SHA512 tag at a fixed offset. The MAC key is itself wrapped under a key derived from the password, so the reader runs Argon2id first, unwraps the MAC key and then checks the tag. If a header byte has been tampered with, it stops there, before it unwraps the master key or decrypts anything. The check does not avoid the cost of the KDF on a modified header.
 
 The header also reserves an extension directory and an extension payload region. v3 writers emit an empty extensions array; v3 readers reject unknown extensions only when they are marked `critical = true` and silently skip non-critical ones. That structural contract is what lets v4 ship as "v3 plus error-correction blocks in the extension area" with no header or manifest layout change.
 
@@ -183,7 +183,7 @@ AeroVault v3 uses AES-256-GCM-SIV by default. The wrapper stack is designed so t
 
 ### Tauri command surface
 
-Fifteen Tauri commands cover the v3 lifecycle and are exposed via the `Archive` tier: `vault_v3_create`, `vault_v3_open`, `vault_v3_add_files`, `vault_v3_add_files_to_dir`, `vault_v3_create_directory`, `vault_v3_extract_entry`, `vault_v3_delete_entry`, `vault_v3_delete_entries`, `vault_v3_move_entry`, `vault_v3_rename_entry`, `vault_v3_copy_entry`, `vault_v3_change_password`, `vault_v3_add_directory`, `vault_v3_security_info`, `is_vault_v3`.
+Twenty Tauri commands cover the v3 lifecycle: `vault_v3_create`, `vault_v3_create_with_error_correction`, `vault_v3_open`, `is_vault_v3`, `vault_v3_add_files`, `vault_v3_add_files_to_dir`, `vault_v3_add_directory`, `vault_v3_create_directory`, `vault_v3_extract_entry`, `vault_v3_extract_all`, `vault_v3_save_all`, `vault_v3_delete_entry`, `vault_v3_delete_entries`, `vault_v3_change_password`, `vault_v3_change_mode`, `vault_v3_recovery_status`, `vault_v3_scrub`, `vault_v3_repair`, `vault_v3_export_parity`, `vault_v3_strip_parity`.
 
 ## AeroVault container vs AeroCrypt overlay
 
@@ -254,7 +254,7 @@ Every protocol uses transport-layer encryption where available:
 | Dropbox | TLS 1.2/1.3 (HTTPS) | ECDHE | OAuth2 Bearer token |
 | OneDrive | TLS 1.2/1.3 (HTTPS) | ECDHE | OAuth2 Bearer token |
 | MEGA | TLS 1.2/1.3 + client-side E2E | ECDHE + RSA | Password-derived key |
-| Internxt | TLS 1.2/1.3 + client-side E2E | ECDHE | OAuth2 + zero-knowledge |
+| Internxt | TLS 1.2/1.3 + client-side E2E | ECDHE | Account password + optional 2FA, zero-knowledge |
 | Filen | TLS 1.2/1.3 + client-side E2E | ECDHE | Password + optional 2FA |
 | Plain FTP | None (cleartext) | None | Plaintext password |
 

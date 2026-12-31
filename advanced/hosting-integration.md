@@ -59,7 +59,7 @@ The `metadata` field is unencrypted and shown to the user before they enter the 
 |-----------|-------|
 | Algorithm | Argon2id |
 | Memory | 128 MiB |
-| Iterations | 3 |
+| Iterations | 4 |
 | Parallelism | 4 |
 | Output length | 32 bytes |
 | Salt | 32 random bytes |
@@ -133,9 +133,10 @@ The decrypted payload contains a `servers` array:
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `authMethod` | string | `password`, `key`, `key_and_password` |
-| `privateKeyPath` | string | Path to SSH private key file |
+| `private_key_path` | string | Path to SSH private key file |
 | `key_passphrase` | string | Passphrase for encrypted private key |
+
+With `private_key_path` set, AeroFTP uses the key; otherwise it uses the `credential` password.
 
 ### WebDAV
 
@@ -156,7 +157,7 @@ def generate_aeroftp_profile(servers, password):
     key = hash_secret_raw(
         secret=password.encode('utf-8'),
         salt=bytes(salt),
-        time_cost=3,
+        time_cost=4,
         memory_cost=131072,  # 128 MiB
         parallelism=4,
         hash_len=32,
@@ -211,7 +212,7 @@ async function generateAeroftpProfile(servers, password) {
     type: argon2.argon2id,
     salt,
     memoryCost: 131072,
-    timeCost: 3,
+    timeCost: 4,
     parallelism: 4,
     hashLength: 32,
     raw: true
@@ -242,42 +243,7 @@ async function generateAeroftpProfile(servers, password) {
 
 ### PHP
 
-```php
-<?php
-function generateAeroftpProfile(array $servers, string $password): array {
-    $salt = random_bytes(32);
-
-    // Argon2id key derivation
-    $key = sodium_crypto_pwhash(
-        32,
-        $password,
-        str_pad($salt, SODIUM_CRYPTO_PWHASH_SALTBYTES, "\0"),
-        3,                                          // time cost
-        134217728,                                  // 128 MiB memory
-        SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13
-    );
-
-    // AES-256-GCM encryption
-    $nonce = random_bytes(12);
-    $payload = json_encode(['servers' => $servers]);
-    $ciphertext = openssl_encrypt(
-        $payload, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $nonce, $tag
-    );
-
-    return [
-        'version' => 1,
-        'salt' => array_values(unpack('C*', $salt)),
-        'nonce' => array_values(unpack('C*', $nonce)),
-        'encrypted_payload' => array_values(unpack('C*', $ciphertext . $tag)),
-        'metadata' => [
-            'exportDate' => gmdate('Y-m-d\TH:i:s\Z'),
-            'aeroftpVersion' => '3.7.0',
-            'serverCount' => count($servers),
-            'hasCredentials' => !empty(array_filter($servers, fn($s) => !empty($s['credential'])))
-        ]
-    ];
-}
-```
+The Sodium extension cannot derive this key: `sodium_crypto_pwhash()` accepts only a 16-byte salt and does not take a parallelism value, while the format uses a 32-byte salt and parallelism 4. From a PHP panel, call the Python or Node.js generator above.
 
 ## Best Practices
 

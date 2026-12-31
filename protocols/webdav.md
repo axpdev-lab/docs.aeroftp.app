@@ -105,10 +105,15 @@ You do not need to configure this manually. AeroFTP handles the detection and sw
 
 - **PROPFIND**: Directory listings are retrieved using the WebDAV `PROPFIND` method with `Depth: 1`. AeroFTP parses the XML response to extract file names, sizes, modification times, and content types.
 - **TLS**: HTTPS connections verify the server certificate by default. For a private certificate authority, configure a certificate chain trusted by the system; keep certificate verification enabled.
-- **Streaming uploads**: Large files are uploaded using chunked transfer encoding, so they are streamed from disk without loading the entire file into memory.
+- **Streaming uploads**: Files are streamed from disk with a declared `Content-Length`, without loading the entire file into memory. On Nextcloud, files of 256 MiB and more go up in 10 MiB chunks, up to four at a time.
+- **Resumed downloads**: An interrupted download can continue from the partial file.
 - **Create directories**: The `MKCOL` method is used to create new directories on the server.
 - **Delete**: The `DELETE` method removes files and directories (recursively for directories).
 - **Move/Rename**: The `MOVE` method with a `Destination` header handles both moves and renames.
+- **Copy**: The `COPY` method duplicates files on the server.
+- **Locking**: `LOCK` and `UNLOCK`, on servers that implement them.
+- **Nextcloud extras**: Trash, file versions (with the Versions app) and share links with an optional password and expiry.
+- **Checksums**: Read from `oc:checksums` on Nextcloud and ownCloud. See [Checksums](/protocols/checksums).
 
 ## CLI Usage
 

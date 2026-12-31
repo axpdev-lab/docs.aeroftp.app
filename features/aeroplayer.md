@@ -18,7 +18,7 @@ A prebuffer strategy ensures smooth playback start by buffering a minimum of 6 s
 
 ## Player Interface
 
-The player interface provides standard transport controls (play, pause, stop, seek) alongside the equalizer sliders, stereo balance control, and a visualizer canvas that responds to the audio in real-time.
+The player interface provides standard transport controls (play, pause, skip 5 seconds back or forward, seek, volume, loop, speed) alongside the equalizer sliders, stereo balance control, and a visualizer canvas that responds to the audio in real-time.
 
 ![AeroPlayer with equalizer and visualizer](/images/aeroplayer-main.png)
 <!-- SCREENSHOT: AeroPlayer showing the transport controls, 10-band EQ sliders, stereo balance knob, and an active visualizer mode (e.g., frequency bars or waveform) -->
@@ -49,11 +49,11 @@ Ten built-in presets are available for quick setup:
 - **Treble Boost** - enhanced high frequencies
 - **Vocal** - mid-range emphasis for voice clarity
 - **Rock** - scooped mids with boosted lows and highs
-- **Pop** - slight bass and treble lift
-- **Jazz** - warm low-mid emphasis
-- **Classical** - gentle high-frequency lift
+- **Pop** - low-mid lift with slight cuts around it
+- **Jazz** - lifted lows and highs with a mid dip
+- **Classical** - lifted lows and highs with nearly flat mids
 - **Electronic** - sub-bass and treble emphasis
-- **Loudness** - compensates for low-volume listening (bass and treble boost)
+- **Acoustic** - gentle lift across most bands
 
 ### Stereo Balance
 
@@ -72,14 +72,14 @@ Standard 2D visualizations rendered on an HTML5 Canvas:
 
 | Mode | Description |
 | ---- | ----------- |
+| Bars | Vertical bars representing frequency spectrum |
 | Waveform | Oscilloscope-style time-domain waveform |
-| Frequency Bars | Vertical bars representing frequency spectrum |
-| Circular Spectrum | Frequency data arranged in a radial pattern |
-| Oscilloscope | High-resolution time-domain display |
-| Mirrored Bars | Frequency bars mirrored vertically |
-| Gradient Bars | Frequency bars with color gradient fills |
-| Dot Matrix | Frequency data as a grid of animated dots |
-| Line Spectrum | Smooth line tracing the frequency curve |
+| Radial | Frequency data arranged in a radial pattern |
+| Spectrum | Frequency spectrum drawn across the canvas |
+| Fractal | Audio-reactive Lissajous curves |
+| Vortex | Spiral vortex |
+| Plasma | Retro plasma effect |
+| Kaleidoscope | Kaleidoscope with 8-fold symmetry |
 
 ### WebGL 2 Modes (6 modes)
 
@@ -94,27 +94,27 @@ GPU-accelerated shader-based visualizations that create immersive audio-reactive
 | **Metaball** | Organic metaball shapes that pulse, merge, and split with the audio |
 | **Particles** | Particle system with audio-reactive forces - particles scatter on beats |
 
-> **Tip:** Press **V** to cycle through all 14 visualizer modes. WebGL modes require GPU support and are automatically skipped on systems without WebGL 2 capability.
+> **Tip:** Press **V** to cycle through all 14 visualizer modes. WebGL modes require WebGL 2: where it is missing they show a notice instead of the visualization, and if the WebGL context is lost during playback the player returns to the Canvas 2D modes.
 
 ## Beat Detection
 
 AeroPlayer performs real-time onset energy analysis to detect beats in the audio stream. The algorithm uses:
 
-- **Circular buffer** - stores recent energy samples for comparison
-- **Exponential decay** (factor 0.92) - smooths energy tracking to distinguish genuine beats from sustained loudness
-- **Onset threshold** - a beat is registered when the current energy exceeds the rolling average by a configurable margin
+- **Circular buffer** - stores the last 43 energy samples for comparison
+- **Onset threshold** - a beat is registered when the current energy exceeds the rolling average by 1.5 times, with a 100 ms pause between beats
+- **Exponential decay** (factor 0.92) - fades the visual effect out after each beat
 
 Detected beats trigger synchronized visual effects across all visualizer modes, creating a responsive audio-visual experience.
 
 ## Post-Processing Effects
 
-All visualizer modes (both Canvas 2D and WebGL) support layered post-processing effects that add cinematic character to the visualization:
+The Canvas 2D modes support layered post-processing effects. The vignette is always on; the other three are part of **Cyber Mode**, toggled with the **C** key. The WebGL modes react to beats in their own shaders.
 
 | Effect | Description |
 | ------ | ----------- |
 | **Vignette** | Darkened edges that draw focus to the center of the visualization |
 | **Chromatic aberration** | RGB channel offset creating a prismatic distortion around edges |
 | **CRT scanlines** | Retro monitor scanline overlay for a vintage CRT display look |
-| **Glitch on beat** | Transient glitch distortion triggered by beat detection - frame displacement, color shift, and horizontal tearing |
+| **Glitch** | Transient glitch distortion triggered by beats and at random - frame displacement, color shift, and horizontal tearing |
 
-Post-processing effects are composited in order: the base visualization renders first, then vignette, chromatic aberration, scanlines, and finally beat-triggered glitch. Effects can be combined for layered visual complexity.
+Post-processing effects are composited in order: the base visualization renders first, then scanlines, glitch, vignette, and finally chromatic aberration. Effects can be combined for layered visual complexity.

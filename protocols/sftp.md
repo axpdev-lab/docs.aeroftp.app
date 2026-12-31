@@ -2,7 +2,7 @@
 
 > SFTP is a file protocol that runs as a subsystem inside one SSH connection. It is not FTP, and it is not the legacy [SCP](/protocols/scp) protocol. The IETF Secure Shell working group drafted it from 2001. The version almost every client implements is version 3, and it was never published as an RFC. The protocol grew out of Tatu Ylönen's SSH (1995) and the later secsh drafts. OpenSSH made version 3 the common dialect.
 >
-> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP 4.3.0 uses `russh` 0.67.1 and `russh-sftp` 4.0.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
+> After the SSH login, the client opens an `sftp` subsystem channel. Listings, reads, and writes are binary packets on that one channel. AeroFTP 4.3.1 uses `russh` 0.67.1 and `russh-sftp` 4.0.0. Login starts with `none`, then the password or the key. If the server has no SFTP subsystem, the same connection can continue over SCP unless the profile turns that off.
 
 SFTP is the recommended protocol for a Linux server, a Unix host, or a NAS that runs an SSH daemon. Commands and data share one encrypted connection, so there is no second port to open in the firewall.
 
@@ -49,20 +49,20 @@ If a private key path is provided, AeroFTP uses it to authenticate. This is the 
 
 ### 2. Password Authentication
 
-Standard username and password login. The password is transmitted over the encrypted SSH channel, so it is never exposed on the network. However, key-based authentication is preferred because it eliminates the risk of brute-force attacks.
+Standard username and password login. When the server asks for it through `keyboard-interactive`, AeroFTP answers with the same password, alone or after the key. The password is transmitted over the encrypted SSH channel, so it is never exposed on the network. However, key-based authentication is preferred because it eliminates the risk of brute-force attacks.
 
 ## TOFU Host Key Verification
 
 On the first connection to a new server, AeroFTP displays a **Trust On First Use** (TOFU) dialog modeled after PuTTY's host key verification prompt.
 
 ![TOFU host key verification dialog](/images/sftp-tofu.png)
-<!-- SCREENSHOT: The host key verification dialog showing the server hostname, key algorithm (e.g. Ed25519), SHA-256 fingerprint in hex, and Accept/Reject buttons. The dialog should show the MITM warning text. -->
+<!-- SCREENSHOT: The host key verification dialog showing the server hostname, key algorithm (e.g. Ed25519), SHA-256 fingerprint, and Accept/Reject buttons. The dialog should show the MITM warning text. -->
 
 The dialog displays:
 
 - **Server hostname and port**: So you can verify you are connecting to the intended host.
 - **Key algorithm**: Ed25519, RSA, or ECDSA.
-- **SHA-256 fingerprint**: The cryptographic hash of the server's public key, displayed in hexadecimal. You can compare this against the fingerprint shown by `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server.
+- **SHA-256 fingerprint**: The cryptographic hash of the server's public key, shown in the OpenSSH form `SHA256:` followed by base64. You can compare it with the fingerprint shown by `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server.
 - **MITM warning**: A clear explanation that accepting an unverified key carries risk.
 
 Once you accept the host key, AeroFTP stores it locally. On all subsequent connections:
@@ -94,7 +94,7 @@ AeroFTP displays full Unix file permissions in the **PERMS** column of the file 
 - The PERMS column is sortable and responsive -- it hides on narrow viewports to save space.
 - Permission values are read directly from the SFTP server's file attributes.
 
-> **Note**: AeroFTP displays permissions but does not currently provide a GUI to change them. Use the AeroAgent `shell_execute` tool or the [SSH shell](/features/terminal#open-the-ssh-shell-of-a-server) of the server, one click away on the **SSH** button, for `chmod` operations.
+To change them, open the permissions dialog of the file or folder. For anything `chmod` alone does not cover, such as the owner, use the [SSH shell](/features/terminal#open-the-ssh-shell-of-a-server) of the server, one click away on the **SSH** button.
 
 ## Large File Transfers
 

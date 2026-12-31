@@ -19,19 +19,19 @@ AeroCloud supports the sync surface exposed by the desktop wizard. The maturity 
 | SFTP | Password / Key / Agent | Stable | Best overall fit for full AeroCloud sync. |
 | WebDAV family | Username / Password | Stable | Covers generic WebDAV plus hosted variants such as Nextcloud, Seafile, TAB.DIGITAL, Felicloud, CloudMe, InfiniCLOUD, Jianguoyun, and similar presets. |
 | S3 family | Access Key / Secret | Stable | Covers AWS S3, Cloudflare R2, Backblaze S3, Wasabi, DigitalOcean Spaces, MinIO, Oracle Cloud, S3Drive, and similar S3-compatible presets. |
-| Azure Blob | Connection string / SAS | Stable | Treated as a first-class object-storage sync target in the wizard. |
+| Azure Blob | Shared Key / SAS | Stable | Treated as a first-class object-storage sync target in the wizard. |
 | Dropbox | OAuth 2.0 PKCE | Stable | Native Dropbox API path with strong sync behavior. |
 | OneDrive | OAuth 2.0 PKCE | Stable | Native Microsoft Graph path with strong sync behavior. |
-| kDrive | OAuth 2.0 | Stable | Native provider with no wizard caveat. |
-| Koofr | OAuth 2.0 PKCE | Stable | Native provider with no wizard caveat. |
+| kDrive | API token | Stable | Native provider with no wizard caveat. |
+| Koofr | Email + app password | Stable | Native provider with no wizard caveat. |
 | OpenDrive | Session auth | Stable | Native provider with no wizard caveat. |
 | Box | OAuth 2.0 | Beta | Stricter API rate limits than other providers. |
 | pCloud | OAuth 2.0 | Beta | OAuth flow may require periodic re-authorization. |
 | Zoho WorkDrive | OAuth 2.0 | Beta | Team ID resolution adds setup complexity. |
 | Yandex Disk | OAuth 2.0 | Beta | Service may be blocked in some regions. |
-| MEGA | Email / Password | Beta | Requires the external MEGAcmd daemon for AeroCloud sync. |
+| MEGA | Email / Password | Beta | MEGAcmd mode needs the external MEGAcmd daemon running. |
 | Filen | Email / Password + optional 2FA | Beta | End-to-end encryption adds sync overhead. |
-| Internxt | OAuth 2.0 PKCE | Beta | End-to-end encryption adds sync overhead. |
+| Internxt | Email / Password (+ 2FA) | Beta | End-to-end encryption adds sync overhead. |
 | FileLu | API key / saved profile | Beta | Region latency can vary; sync uses hash comparison. |
 
 The wizard also offers Backblaze B2 (native API), ImageKit, Uploadcare and Cloudinary. Google Drive, Jottacloud and 4shared are wired in the sync backend but stay out of the wizard until a saved profile passes the live connect check the wizard list is built from (`AEROCLOUD_OFFERED` in `src/components/AeroCloudProtocols.tsx`); Proton Drive and Twake Drive have not been through that check yet. OpenStack Swift, SCP and the native Dosya provider are not offered. For Dosya, use its S3 or WebDAV profile. Its SFTP profile is offered too, for files up to 352 MiB.
@@ -49,11 +49,10 @@ AeroCloud runs in the system tray and synchronizes files in the background. The 
 
 When background sync is active:
 
-- The **tray icon** shows sync status (idle, syncing, error)
+- The **tray icon** shows sync status (idle, syncing, paused, error)
 - **Sync intervals** are configurable per cloud connection
-- **Transfer progress** is visible from the tray menu
+- The **tray menu** offers Sync Now, Pause Sync and Open Cloud Folder
 - **Filesystem watcher** (inotify on Linux) detects local changes in real time
-- All transfers use the same **circuit breaker** and **retry policies** as interactive transfers
 
 ### The AeroCloud panel
 
@@ -113,9 +112,9 @@ AeroCloud provides native sync status badges in your operating system's file man
 | **Blue arrows** | File is currently syncing |
 | **Red X** | Sync error - check the sync log for details |
 
-### Linux (Nautilus / Nemo / Caja)
+### Linux (Nautilus / Nemo)
 
-AeroCloud communicates with GNOME-based file managers through the **GIO emblem** system. A Unix domain socket IPC server listens for status queries and responds with emblem names (`emblem-default`, `emblem-synchronizing`, `emblem-important`).
+AeroCloud installs a Python extension for Nautilus and one for Nemo, together with its own emblem icons. A Unix domain socket IPC server answers status queries, and the extension shows the matching emblem (`emblem-aerocloud-synced`, `emblem-aerocloud-syncing`, `emblem-aerocloud-error`, `emblem-aerocloud-ignored`, `emblem-aerocloud-conflict`, `emblem-aerocloud-new`).
 
 ### Windows Explorer Icons
 
@@ -137,11 +136,11 @@ On macOS, badge overlays are provided through the FinderSync extension framework
 
 ### Sync Index Cache
 
-AeroCloud maintains a local index of the remote file tree. This index is stored as compact JSON and enables:
+AeroCloud keeps a local index of the files as they were at the last successful sync. This index is stored as compact JSON and enables:
 
-- **Instant directory listing** without re-scanning the remote
-- **Change detection** by comparing the cached index against the current remote state
-- **Offline browsing** of the remote file structure
+- **Change detection** by comparing the index against the current local and remote state
+- **Conflict detection** when a file changed on both sides since the last sync
+- **Skipping** files that have not changed
 
 ### Cross-Provider Remote Search
 
@@ -155,7 +154,7 @@ On a backend with no used-space API (FTP, S3, WebDAV), **Calculate used storage*
 
 ### File Versions
 
-Providers that support versioning (Google Drive, Dropbox, OneDrive, Box, Zoho WorkDrive) expose version history through the StorageProvider trait:
+Providers that support versioning (such as Google Drive, Dropbox, OneDrive, Box, Zoho WorkDrive, Koofr, Backblaze B2 and S3) expose version history through the StorageProvider trait:
 
 - **List versions** - see all previous versions with timestamps and sizes
 - **Download version** - retrieve a specific historical version
@@ -171,8 +170,8 @@ Create shareable links for files and folders on supported providers. Options var
 
 ### WebDAV Locking
 
-For WebDAV connections, AeroCloud supports RFC 4918 file locking:
+On WebDAV connections, the context menu of a remote file offers RFC 4918 locking with **Lock File** and **Unlock File**:
 
 - **Exclusive locks** prevent concurrent edits
-- **Lock tokens** are managed automatically
-- **Lock refresh** keeps active locks alive during editing sessions
+- **Lock tokens** are kept by the app and used for the unlock
+- **Timeout** requested is one hour. The lock is not refreshed automatically

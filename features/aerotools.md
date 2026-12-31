@@ -25,7 +25,7 @@ The code editor is powered by **Monaco** (the same engine used by VS Code), prov
 
 - **Syntax highlighting** for 50+ languages (JavaScript, TypeScript, Python, Rust, Go, HTML, CSS, JSON, YAML, etc.)
 - **Editor themes** matching Light, Dark, True Dark, Tokyo Night, Cyber, Green, Ice and Red Horse
-- **Remote file editing**: right-click any file and choose "Edit" to open it in the editor. Changes are saved back to the remote server automatically.
+- **Remote file editing**: right-click a file and choose **View Source** to open it in the editor. Saving writes the changes back to the remote server.
 - **Bidirectional sync** with AeroAgent: edits made by the AI agent are reflected in the editor in real time, and vice versa.
 
 For full details, see the [Code Editor documentation](code-editor.md).
@@ -36,7 +36,7 @@ The integrated SSH terminal provides a remote shell directly within AeroFTP.
 
 - **13 terminal themes**, with automatic mappings from all eight app themes
 - **Multiple tabs** for concurrent sessions
-- **xterm.js** based rendering with WebGL acceleration
+- **xterm.js** based rendering
 - **Full terminal emulation** including colors, cursor positioning, and scrollback
 
 For full details, see the [Terminal documentation](terminal.md).
@@ -85,5 +85,5 @@ Enter a password, type plaintext, and click Encrypt. The ciphertext is Base64-en
 Generate cryptographically secure passwords and passphrases using the OS CSPRNG (`OsRng` in Rust):
 
 - **Random passwords**: 8-128 characters, configurable character sets, entropy display in bits
-- **BIP-39 passphrases**: 4-24 words from the BIP-39 English word list (2048 words, ~11 bits per word)
-- **Entropy calculator**: paste any string to calculate its Shannon entropy
+- **Passphrases**: 3-24 words from an EFF-derived short word list (1133 words, ~10 bits per word). They are not BIP-39 mnemonics: do not use them as a wallet seed
+- **Entropy**: shown in bits for the current settings

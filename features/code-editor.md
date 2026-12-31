@@ -8,7 +8,7 @@ AeroFTP includes an integrated code editor powered by Monaco Editor (the same en
 
 ## Opening Files
 
-Double-click any text file in the local or remote file panel to open it in the editor. Remote files are downloaded to a temporary location for editing. On save, remote files are automatically uploaded back to the server.
+Right-click a text file in the local or remote file panel and choose **View Source** to open it in the editor. On save, a remote file is uploaded back to the server.
 
 ## Features
 
@@ -28,7 +28,7 @@ Double-click any text file in the local or remote file panel to open it in the e
 
 - **Find and replace** - standard Ctrl+F / Ctrl+H with regex support
 - **Minimap** - code overview on the right side of the editor
-- **Word wrap** - toggle via the View menu
+- **Word wrap** - always on
 - **Line numbers** and **bracket matching**
 
 ## AeroAgent Integration

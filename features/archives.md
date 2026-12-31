@@ -32,9 +32,9 @@ Double-click any archive (local or remote) to open the Archive Browser. The brow
 ### Browsing Features
 
 - **Directory navigation** -- browse into folders within the archive as if it were a regular directory tree
-- **File metadata** -- view file sizes (both compressed and uncompressed), modification dates, and compression ratios for each entry
-- **Sorting** -- click column headers to sort by name, size, date, or compression ratio
-- **Selective extraction** -- select individual files or folders and extract only those items, without unpacking the entire archive
+- **File metadata** -- view the original and compressed size of each entry
+- **Preview** -- open a single file from the archive
+- **Selective extraction** -- extract a single file without unpacking the entire archive
 
 ### Remote Archives
 
@@ -50,15 +50,15 @@ Right-click one or more files or directories and select **Compress** to open the
 ### Step-by-Step
 
 1. **Select files** -- choose one or more files or directories in the file list. The dialog displays the total file count and estimated uncompressed size.
-2. **Choose format** -- select the output format from the dropdown: ZIP, 7z, TAR, GZ, XZ, or BZ2.
-3. **Set compression level** -- adjust the compression slider where applicable. Higher levels produce smaller files but take longer to compress.
+2. **Choose format** -- select the output format from the dropdown: ZIP, 7z, TAR, TAR.GZ, TAR.XZ, or TAR.BZ2, plus GZ, XZ, and BZ2 for a single file.
+3. **Set compression level** -- pick a level where applicable. Higher levels produce smaller files but take longer to compress.
 4. **Set a password** (optional) -- for ZIP and 7z formats, enter a password to encrypt the archive contents. The password field includes a show/hide toggle.
 5. **Review and compress** -- verify the summary (file count, format, encryption status) and click **Compress** to create the archive.
 
 ### Encryption Details
 
 - **ZIP encryption** uses the WinZip AE-2 standard with AES-256. This is compatible with most modern archive tools (7-Zip, WinRAR, macOS Archive Utility, and others).
-- **7z encryption** uses the native 7z AES-256 encryption header, which encrypts both file contents and filenames. This provides stronger metadata protection than ZIP, where filenames remain visible even when encrypted.
+- **7z encryption** uses the native 7z AES-256 encryption header, which encrypts the file contents and, with **Encrypt file names** turned on, the filenames too. This provides stronger metadata protection than ZIP, where filenames remain visible even when encrypted.
 
 > **Security note:** ZIP passwords are handled with the `secrecy` crate and zeroized from memory after use, preventing password leakage through memory dumps.
 
@@ -97,7 +97,7 @@ AeroAgent selects the appropriate format, handles password prompts, and reports 
 | -------- | ------------------ | ------ |
 | Sharing with non-technical users | ZIP | Universal compatibility |
 | Maximum compression | 7z (LZMA2) | Best ratio, but slower |
-| Encrypted archive with hidden filenames | 7z | Encrypts filenames and content |
+| Encrypted archive with hidden filenames | 7z with **Encrypt file names** | Encrypts filenames and content |
 | Unix system backups | TAR + GZ or TAR + XZ | Preserves permissions and ownership |
 | Fast compression of large files | GZ | Good speed/ratio balance |
 | Compatibility with Linux package managers | XZ | Standard for `.tar.xz` distribution |

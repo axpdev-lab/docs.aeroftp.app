@@ -8,12 +8,12 @@ AeroFTP connects to Microsoft OneDrive via the Microsoft Graph API with OAuth2 a
 
 Authentication is handled via OAuth2:
 
-1. Click **Connect** on the OneDrive protocol.
+1. Enter the **Client ID** and **Client Secret** of your own Microsoft Entra ID (Azure AD) app and click **Sign in with OneDrive**.
 2. A browser window opens to Microsoft's login page.
 3. Sign in with your Microsoft account and approve access.
 4. Authorization completes automatically.
 
-OAuth tokens are stored encrypted in the Universal Credential Vault. To use your own Azure AD app, enter a **Client ID** and **Client Secret** in Settings > Cloud Providers.
+OAuth tokens are stored encrypted in the Universal Credential Vault. The app credentials can also be entered in Settings > Cloud Providers.
 
 ## Features
 
@@ -27,5 +27,5 @@ OAuth tokens are stored encrypted in the Universal Credential Vault. To use your
 
 - OneDrive provides 5 GB free with a Microsoft account, or 1 TB with Microsoft 365.
 - OneDrive for Business may have different API permissions. If you encounter "Access Denied" errors, your organization's admin may need to approve the app.
-- For AeroSync, OneDrive provides file hashes (SHA-1 for personal, QuickXorHash for Business) that enable efficient change detection.
+- For AeroSync, OneDrive provides file hashes (QuickXorHash for personal accounts, typically SHA-1 and SHA-256 for Business and SharePoint) that enable efficient change detection.
 - Large file uploads (>4 MB) use the upload session API automatically -- no configuration needed.

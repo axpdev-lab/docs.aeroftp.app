@@ -255,7 +255,7 @@ aeroftp-cli touch --profile "server" /remote/existing.txt
 
 ### hashsum
 
-Algorithms: `md5`, `sha1`, `sha256`, `sha512`, `blake3`, chosen with `-a` / `--algorithm` (default `sha256`).
+Algorithms: `md5`, `sha1`, `sha256`, `sha512`, `blake3`, chosen with `-a` / `--algorithm` (default `sha256`). `quickxor` (OneDrive) and `dropbox` (Dropbox content hash) are accepted too, only when the server supplies them.
 
 ```bash
 aeroftp-cli hashsum --profile "server" -a sha256 /data/file.bin
@@ -331,7 +331,8 @@ The example above is `check` output. For comparison methods, `reconcile --checks
 | `0` | OK: no differences |
 | `4` | Differences found, or the result is `partial` (a scan could not read its whole tree or left out a path it can name, listed in `local_scan_boundaries` / `remote_scan_boundaries`), or the run was refused because a scan has a gap it cannot name |
 | `5` | Local path is not a directory |
-| `6` | Connection / authentication failed |
+| `1` | Connection failed |
+| `6` | Authentication failed |
 | `2` | Remote path not found |
 
 The `4` on diff makes `check` directly usable as a CI gate:
@@ -370,7 +371,7 @@ aeroftp-cli dedupe --profile "server" /data --mode skip
 aeroftp-cli dedupe --profile "server" /data --dry-run --json
 ```
 
-Groups files by size first (fast pre-filter), then hashes to confirm. Modes: `skip` (report only), `newest`, `oldest`, `largest`, `smallest`, `rename` (rename with numeric suffix), `interactive` (prompt per group, TTY-only), `list` (list without action).
+Groups files by size first (fast pre-filter), then hashes to confirm. Modes: `skip` (report only, the default), `delete` (keep the first file of each group), `newest`, `oldest`, `largest`, `smallest`, `rename` (rename with numeric suffix), `interactive` (prompt per group, TTY-only), `list` (list without action). A mode that deletes or renames asks for confirmation, needs `--force` without a terminal, and stops with exit 4 before changing anything when it would act on more than 100 files, unless `--max-delete` sets another cap.
 
 The JSON counts what could not be done in `scan_errors`, `hash_errors` and `action_errors`. When any of them is not zero, `status` is `partial` and the exit code is 4 or higher.
 
@@ -682,7 +683,7 @@ Expose any remote, or a folder of this machine, as a local server of the chosen 
 # HTTP (read-only, range requests, directory listing)
 aeroftp-cli --profile "server" serve http _ / --addr 127.0.0.1:8080
 
-# WebDAV (read-write, 8 methods)
+# WebDAV (read-write, 9 methods)
 aeroftp-cli --profile "server" serve webdav _ / --addr 127.0.0.1:8080
 
 # FTP (read-write, passive mode)
@@ -709,7 +710,8 @@ Background service for persistent mounts, scheduled transfers, and job managemen
 aeroftp-cli daemon start                  # Start (HTTP API on port 14320)
 aeroftp-cli daemon status                 # Check status + job counts
 aeroftp-cli daemon stop                   # Stop
-curl http://localhost:14320/health         # Health check
+# Health check: every call needs the token the daemon saved at start
+curl -H "Authorization: Bearer $(cat ~/.config/aeroftp/daemon.token)" http://localhost:14320/health
 ```
 
 ### jobs
@@ -791,7 +793,7 @@ Current agent integrations:
 
 The MCP server exposes 78 wire tool names, including compatibility aliases (see [MCP Overview](/mcp/overview)), resource discovery for saved profiles/capabilities/connections, reusable prompts, connection pooling with auto-reset, per-profile request serialization, request cancellation, rate limiting, schema validation, and audit logging.
 
-The model comes from `--model`, otherwise from the default saved for that provider in the app (**Settings > AI**). With neither, the agent asks the provider for its list: it runs the only model there is, or prints the available ids and exits with code 5. Kilo Gateway alone falls back to its own free router, `kilo-auto/free`. For `custom`, `ollama` and `neon` only a model saved for the same server counts.
+The model comes from `--model`, otherwise from the default saved for that provider in the app (**AI Settings**, the gear icon in AeroAgent). With neither, the agent asks the provider for its list: it runs the only model there is, or prints the available ids and exits with code 5. Kilo Gateway alone falls back to its own free router, `kilo-auto/free`. For `custom`, `ollama` and `neon` only a model saved for the same server counts.
 
 `neon` reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`. A key from the environment never goes to an address saved in the app, so the token alone stops with exit code 5 and asks for the address. The same holds for `custom` with `CUSTOM_API_KEY`: save the key with its Base URL in the app instead.
 
@@ -902,22 +904,21 @@ aeroftp-cli proton sign-out "Proton"
 ```bash
 aeroftp-cli profiles            # text table mirroring the GUI My Servers layout
 aeroftp-cli profiles --json     # canonical input for agents
-aeroftp-cli profiles --csv      # spreadsheet-friendly export
 aeroftp-cli profiles -i         # interactive prompt loop (v3.7.1)
 ```
 
-Lists every server profile in the encrypted vault. The text format mirrors the GUI **My Servers** table (storage Used / Total / %, per-protocol footer, dedup-aware totals); `--json` and `--csv` carry the same columns plus per-profile `auth_state` (`valid` / `expired` / `needs_refresh` / `no_credentials` / `unknown`) so agents can avoid connect-then-fail loops on profiles whose OAuth tokens expired silently. Passwords are never printed.
+Lists every server profile in the encrypted vault. The text format mirrors the GUI **My Servers** table (storage Used / Total / %, per-protocol footer, dedup-aware totals); `--json` carries the profile fields plus per-profile `auth_state` (`valid` / `expired` / `needs_refresh` / `no_credentials` / `unknown`) so agents can avoid connect-then-fail loops on profiles whose OAuth tokens expired silently. Passwords are never printed.
 
 #### Interactive mode (`-i`, v3.7.1)
 
-After the table renders, `-i` drops into a compact prompt loop with two-character tokens:
+After the table renders, `-i` drops into a prompt loop. An action is a letter followed by one or more profiles (index, name or id), for example `l 1` or `c "My Cloud Drive" 7`: `n` new, `l` list, `t` tree, `d` delete, `f` favourite, `c` copy, `r` rename, `e` edit, `s` save in another mode, `v` convert to another mode, `u` switch user, `g` groups. Type `h` for the full list. The original two-character tokens still work for one profile:
 
 | Token | Action |
 |-------|--------|
 | `1l` / `l1` | List the contents of profile #1 |
 | `2t` / `t2` | Tree of profile #2 |
 | `3d` / `d3` | Delete profile #3 (gated by name-typed confirmation) |
-| `q` | Quit |
+| `q` or `0` | Quit |
 
 Both orderings (number-then-letter and letter-then-number) are accepted. The loop reuses the running binary via `current_exe()` so the output is byte-for-byte identical to the standalone subcommand the same row would invoke.
 
@@ -995,7 +996,7 @@ aeroftp-cli import rclone /path/to/rclone.conf
 aeroftp-cli import rclone --json
 ```
 
-Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandexdisk`, `zohoworkdrive`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`, `kdrive`, `dosya`. `kdrive` imports with the drive's numeric ID and a static Bearer API token (a token with a refresh token or an expiry is refused) and needs `root_folder_id = 1` in the remote, because without it rclone opens the Private folder; see the [kDrive guide](/providers/kdrive). Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Use the GUI import flow (Settings > Export/Import > Import from rclone) to store credentials in the encrypted vault.
+Supported rclone types: `ftp`, `sftp`, `s3` (all providers), `webdav` (Nextcloud, ownCloud), `drive`, `dropbox`, `onedrive`, `mega`, `protondrive`, `internxt`, `filen`, `box`, `pcloud`, `azureblob`, `swift`, `yandex`, `zoho`, `koofr`, `jottacloud`, `b2`, `opendrive`, `drime`, `cloudinary`, `imagekit`, `kdrive`, `dosya`. `kdrive` imports with the drive's numeric ID and a static Bearer API token (a token with a refresh token or an expiry is refused) and needs `root_folder_id = 1` in the remote, because without it rclone opens the Private folder; see the [kDrive guide](/providers/kdrive). Passwords are revealed from rclone's reversible AES-256-CTR obfuscation. Without `--apply` the command only prints what it would import; `--apply` writes the profiles and their credentials to the encrypted vault, as the GUI import does.
 
 Since v4.2.4, `protondrive` imports a native Proton profile and its complete cached session, without importing the account password. If the session is incomplete, [sign in](#proton-native-sign-in) after importing. See [Proton Drive sessions](/features/rclone#proton-drive-sessions) for export and shared-session limits.
 
@@ -1130,7 +1131,7 @@ aeroftp-cli cat github://token:PAT@owner/repo /README.md
 | `--bwlimit <schedule>` | Bandwidth schedule (e.g., `"08:00,512k 18:00,off"` or `"1M"`) |
 | `--parallel <n>` | Parallel transfer workers for recursive and bulk operations (default 4, up to 32). Each provider has its own ceiling (SFTP 16 connections, FTP 5, S3 and B2 their clone pools, single-session providers 1); when the ceiling is lower than the request the CLI prints a note in text mode |
 | `--checkers <n>` | Directories listed at once by the remote scan of `sync`, `reconcile`, `check` and `cryptcheck` (default 8, range 1-64), capped by the provider's list pool |
-| `--multi-thread-streams <n>` | Concurrent range streams for one large download (default 4, env `AEROFTP_MULTI_THREAD_STREAMS`); `1` restores a single stream. Used by S3, Azure, SFTP (independent connections), and by WebDAV and Koofr after a strict 206 probe |
+| `--multi-thread-streams <n>` | Concurrent range streams for one large download (default 4, env `AEROFTP_MULTI_THREAD_STREAMS`); `1` restores a single stream. Used by S3, Azure, SFTP (independent connections), SCP (up to 8 channels of its one connection), and by WebDAV and Koofr after a strict 206 probe |
 | `--multi-thread-cutoff <size>` | Minimum file size for a multi-stream download (default `250M`, env `AEROFTP_MULTI_THREAD_CUTOFF`) |
 | `--sftp-readahead <N>` | SFTP read-ahead window (2 to 1024). Default 32 when unset; `AEROFTP_SFTP_READAHEAD=off` (or `0`) restores one read per round trip; a bandwidth cap always uses the serial loop |
 | `--skip-restricted` | Recursive `put`: skip files or folders whose name the destination forbids, upload the rest and report each skip; the run ends `partial` (exit 4). By default the whole batch is refused before anything is uploaded |
@@ -1203,7 +1204,7 @@ Times are interpreted in the local timezone of the machine running the CLI (matc
 
 #### Limitation: rate is resolved once per command
 
-The active rate is computed when the command starts. A long-running `sync --watch` that crosses a scheduled boundary (e.g. starts at 17:55 with `"18:00,off"`) will **not** automatically downshift at 18:00 in the current implementation. If this matters for your workflow, file a feature request: the design is documented in [APPENDIX-U §13.2](https://github.com/axpnet/AeroFTP) and the live re-poll is a 1-2h follow-up.
+The active rate is computed when the command starts. A long-running `sync --watch` that crosses a scheduled boundary (e.g. starts at 17:55 with `"18:00,off"`) will **not** automatically downshift at 18:00 in the current implementation.
 
 ## Output Hygiene
 

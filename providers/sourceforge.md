@@ -4,8 +4,6 @@
 
 SourceForge is one of the largest open-source hosting platforms, providing project hosting, file distribution, and download mirrors worldwide. AeroFTP includes a native SourceForge integration that lets you upload releases directly to the SourceForge File Release System (FRS) via SFTP.
 
-For the shorter provider-oriented setup page, see [SourceForge with AeroFTP](/providers/sourceforge).
-
 ## Before You Start
 
 SourceForge requires SSH key authentication for SFTP access. Password-based login is not supported for file uploads. Don't worry - setting up an SSH key takes just a few minutes, and you only need to do it once.

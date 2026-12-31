@@ -55,7 +55,7 @@ Tagged files display colored dot badges directly in the file list, providing imm
 
 ## Sidebar Filter
 
-The Places Sidebar includes a dedicated **Tags** section that lists all seven color labels with their respective file counts. This provides a powerful cross-directory view of categorized files.
+The Places Sidebar includes a dedicated **Tags** section that lists all seven color labels with their respective file counts. The counts cover your tagged files in every directory.
 
 ![Sidebar showing tag filters with counts](/images/file-tags-sidebar.png)
 <!-- SCREENSHOT: Places Sidebar with the Tags section visible, showing colored dots next to each label name (Red, Orange, Yellow, Green, Blue, Purple, Gray) with file counts like "Red (3)", "Green (7)", and some labels showing (0) -->
@@ -64,11 +64,11 @@ The Places Sidebar includes a dedicated **Tags** section that lists all seven co
 
 Click any label in the sidebar Tags section to filter the file list. When a tag filter is active:
 
-- The file list shows only files that have the selected tag, regardless of which directory they reside in
+- The file list of the current directory shows only files that have the selected tag
 - The active filter is visually highlighted in the sidebar
 - Click the same label again to clear the filter and return to the normal directory view
 
-This makes it easy to find all files you have flagged as "urgent" (Red) or "ready to deploy" (Green) across your entire local file tree without navigating to each directory individually.
+This makes it easy to find all files you have flagged as "urgent" (Red) or "ready to deploy" (Green) in the current directory. To cover subdirectories too, type `*` in the local search box first, then click the label.
 
 ## Storage
 
@@ -76,7 +76,7 @@ Tags are stored in a SQLite database using WAL (Write-Ahead Logging) mode for co
 
 ### Technical Details
 
-- **9 Tauri commands** provide the full CRUD interface: add label, remove label, get labels for file, get labels for multiple files (batch), set labels, clear labels, get all labels with counts, and batch operations
+- **8 Tauri commands** provide the full interface: list, create, update and delete labels, set tags, remove a tag, get the tags of a set of files, and get the label counts
 - **Debounced batch queries** (150 ms) in the `useFileTags` hook reduce database round-trips when browsing directories with many tagged files
 - **Map cache** in the frontend provides instant lookup of tag data for visible files
 - **WAL mode** allows concurrent reads during writes, preventing UI freezes when tagging files while browsing
@@ -85,4 +85,4 @@ Tags are stored in a SQLite database using WAL (Write-Ahead Logging) mode for co
 
 Tag data is **local-only** and is not synchronized to remote servers. Tags are associated with absolute file paths, so moving or renaming a file outside of AeroFTP will disassociate it from its tags. Renaming or moving files within AeroFTP preserves tag associations.
 
-> **Tip:** Use tags to create workflow states (Red = needs review, Green = approved) or to mark files across multiple directories for a batch operation. The sidebar filter makes it easy to collect tagged files from anywhere in your file tree.
+> **Tip:** Use tags to create workflow states (Red = needs review, Green = approved) or to mark files across multiple directories for a batch operation. The sidebar filter shows the tagged files of the current directory.

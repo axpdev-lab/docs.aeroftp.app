@@ -19,7 +19,7 @@ This bridge page covers profile interoperability through `rclone.conf`. If you n
 - Reads your `rclone.conf` directly (auto-detected or manually selected)
 - Maps rclone remote types to AeroFTP protocols
 - **Upgrades credential security**: rclone stores passwords using reversible obfuscation (AES-256-CTR with a published key). AeroFTP de-obfuscates them and stores them in an AES-256-GCM encrypted vault with Argon2id key derivation - a significant security improvement with zero effort on your part
-- Available in the GUI (Settings > Export/Import > Import from rclone) and CLI (`aeroftp-cli import rclone`)
+- Available in the GUI (Settings > Export / Import > Bridge > Import from another app) and CLI (`aeroftp-cli import rclone`)
 
 ### Export (AeroFTP to rclone)
 
@@ -27,7 +27,7 @@ This bridge page covers profile interoperability through `rclone.conf`. If you n
 - Passwords are obfuscated using rclone's own scheme for full compatibility
 - **OAuth profiles are exported too**, for every provider with a matching rclone backend: Google Drive, Dropbox, OneDrive, Box, pCloud, Yandex Disk, Zoho WorkDrive and Jottacloud. Each remote is written with its `client_id`, `client_secret` and `token`, so it is usable and refreshable without re-authorising
 - Use it to share configurations, set up rclone on a server, or simply keep a portable backup
-- Available in the GUI (Settings > Export/Import > Export to rclone)
+- Available in the GUI (Settings > Export / Import > Bridge > Export to another app) and CLI (`aeroftp-cli export rclone`)
 
 Use **rclone 1.76.0 or newer** with exported configurations. Earlier releases can disclose OpenStack Swift credentials on redirects ([GHSA-m97j-7x65-wh93](https://github.com/rclone/rclone/security/advisories/GHSA-m97j-7x65-wh93)) and have authentication-proxy flaws when an exported remote is exposed through `rclone serve ... --auth-proxy` ([GHSA-66qv-66mg-9h74](https://github.com/rclone/rclone/security/advisories/GHSA-66qv-66mg-9h74), [GHSA-vmgx-g9c5-669p](https://github.com/rclone/rclone/security/advisories/GHSA-vmgx-g9c5-669p)). The recommendation does not block import or export, and older rclone versions still read the configuration.
 
@@ -60,7 +60,7 @@ Before v4.2.1, keys rclone writes in plain text (S3, Azure Blob, Swift and B2 ke
 | rclone type | AeroFTP protocol | Credentials | Notes |
 |---|---|---|---|
 | `ftp` | FTP / FTPS | Password (revealed + vault stored) | `tls = true` mapped to FTPS |
-| `sftp` | SFTP | Password (revealed + vault stored) | SSH key auth requires manual setup in AeroFTP |
+| `sftp` | SFTP | Password (revealed + vault stored) | The `key_file` path and its passphrase are imported too |
 | `s3` (AWS) | S3 | Access Key + Secret (vault stored) | Region, endpoint, bucket preserved |
 | `s3` (Cloudflare R2) | S3 | Access Key + Secret (vault stored) | Mapped to Cloudflare R2 provider |
 | `s3` (Backblaze B2) | S3 | Access Key + Secret (vault stored) | Mapped to Backblaze B2 provider |
@@ -69,23 +69,23 @@ Before v4.2.1, keys rclone writes in plain text (S3, Azure Blob, Swift and B2 ke
 | `s3` (MinIO) | S3 | Access Key + Secret (vault stored) | Path-style access enabled |
 | `s3` (other) | S3 | Access Key + Secret (vault stored) | Generic S3-compatible |
 | `webdav` | WebDAV | Password (revealed + vault stored) | Nextcloud/ownCloud vendor detected |
-| `drive` | Google Drive | OAuth (re-auth required) | Profile imported, re-authenticate in AeroFTP |
-| `dropbox` | Dropbox | OAuth (re-auth required) | Profile imported, re-authenticate in AeroFTP |
-| `onedrive` | OneDrive | OAuth (re-auth required) | Profile imported, re-authenticate in AeroFTP |
+| `drive` | Google Drive | OAuth token (vault stored) | Sign in again if the remote has no usable token |
+| `dropbox` | Dropbox | OAuth token (vault stored) | Sign in again if the remote has no usable token |
+| `onedrive` | OneDrive | OAuth token (vault stored) | Sign in again if the remote has no usable token |
 | `mega` | MEGA | Password (revealed + vault stored) | Native API mode |
 | `protondrive` | Proton Drive | Cached native session (vault stored) | No account password; sign in if the session is incomplete |
-| `box` | Box | OAuth (re-auth required) | Profile imported, re-authenticate in AeroFTP |
-| `pcloud` | pCloud | OAuth (re-auth required) | Profile imported, re-authenticate in AeroFTP |
+| `box` | Box | OAuth token (vault stored) | Sign in again if the remote has no usable token |
+| `pcloud` | pCloud | OAuth token (vault stored) | Sign in again if the remote has no usable token |
 | `azureblob` | Azure Blob Storage | Account Key (vault stored) | Container name preserved |
 | `swift` | OpenStack Swift | Password/Key (vault stored) | Auth URL, region, tenant preserved |
-| `yandexdisk` | Yandex Disk | OAuth (re-auth required) | Profile imported |
+| `yandex` | Yandex Disk | OAuth token (vault stored) | Sign in again if the remote has no usable token |
 | `koofr` | Koofr | Password (vault stored) | Endpoint preserved |
-| `jottacloud` | Jottacloud | OAuth (re-auth required) | Profile imported |
-| `b2` | S3 (Backblaze B2) | Account Key (vault stored) | Mapped to S3-compatible endpoint |
+| `jottacloud` | Jottacloud | OAuth token (vault stored) | Sign in again if the remote has no usable token |
+| `b2` | Backblaze B2 | Account Key (vault stored) | Mapped to the native B2 integration |
 | `opendrive` | OpenDrive | Password (vault stored) | Username + password |
 | `internxt` | Internxt | Password (revealed + vault stored) | Also exported by AeroFTP; needs one `rclone config reconnect` before use |
 | `filen` | Filen | Password + CLI API key (vault stored) | Native API mode |
-| `zohoworkdrive` | Zoho WorkDrive | OAuth (re-auth required) | Profile imported |
+| `zoho` | Zoho WorkDrive | OAuth token (vault stored) | Sign in again if the remote has no usable token |
 | `drime` | Drime Cloud | API token (as written) | Remotes pinned to a workspace or root folder id are skipped with the reason |
 | `cloudinary` | Cloudinary | Cloud name + API key + secret (as written) | Remotes on a regional `upload_prefix` are skipped with the reason |
 | `imagekit` | ImageKit | URL endpoint + public key + private key (as written) | Export needs the public key, which a profile created in AeroFTP does not hold |
@@ -104,19 +104,22 @@ We are actively adding support for more backends. If your favorite rclone remote
 
 ## GUI usage
 
-1. Open **Settings > Export/Import**
-2. In the **rclone** section, click **Import from rclone**
-3. AeroFTP auto-detects your `rclone.conf` - or click **Browse** to select it manually
+1. Open **Settings > Export / Import**
+2. In the **Bridge** section, click **Import from another app** and select **rclone**
+3. AeroFTP auto-detects your `rclone.conf` - or click **Choose file...** to select it manually
 4. Review the list of detected remotes, deselect any you don't need
 5. Click **Import** - credentials are stored in your encrypted vault
 
-For export, select **Export to rclone**, choose which servers to include, and save the `.conf` file.
+For export, click **Export to another app**, select **rclone**, choose which servers to include, and save the `.conf` file.
 
 ## CLI usage
 
 ```bash
 # Auto-detect rclone.conf and scan
 aeroftp-cli import rclone
+
+# Write the profiles and their credentials to the vault (the default is a preview)
+aeroftp-cli import rclone --apply
 
 # Specify path explicitly
 aeroftp-cli import rclone ~/.config/rclone/rclone.conf

@@ -22,7 +22,7 @@ Both options remain available. The native backend is recommended for new connect
 | Rename (non-atomic) | Server-side copy, then source deletion; chunked copy for large files | Copy + delete, no native rename |
 | Large uploads | `start_large_file` workflow (5 MB-5 GB parts, 10 000 part cap) | S3 multipart |
 | File versioning | First-class (`b2_list_file_versions`, restore via server-side `b2_copy_file`) | First-class (S3 versioning) |
-| Share links | `b2_get_download_authorization` (1s-7d expiration, read-only) | S3 presigned URLs |
+| Share links | Presigned URL for one file (1 second to 7 days, read-only) | S3 presigned URLs |
 | Unfinished upload cleanup | `b2_list_unfinished_large_files` + `b2_cancel_large_file` | S3 abort multipart uploads |
 | Token lifecycle | 24-hour token, auto-reauthorized on expiry | Per-request signing, no session token |
 | Throughput limits | Up to ~1 GB/s per file with chunked uploads | Same; multipart limits apply |
@@ -51,14 +51,14 @@ To create an Application Key:
 5. Copy the `keyID` and `applicationKey` immediately: the application key is shown only once.
 6. In AeroFTP, choose **Backblaze B2 (Native)** from the protocol selector and paste the values into the Application Key ID, Application Key, and Bucket fields.
 
-Permissions tip: AeroFTP needs `listFiles`, `readFiles`, and (for upload, delete, rename) `writeFiles` and `deleteFiles`. The "Read & Write" preset in the dashboard covers the full feature set.
+Permissions tip: AeroFTP needs `listFiles`, `readFiles`, and (for upload, delete, rename) `writeFiles` and `deleteFiles`. Share links also need `shareFiles`.
 
 ## Folder Semantics
 
 B2 itself does not have folders, every object is identified by its full file name. The native backend follows the convention used by the official Backblaze tooling:
 
 - A "folder" is rendered as a delimiter-listed prefix (e.g. `photos/2024/`).
-- An empty folder is materialized as a placeholder file named `.bzEmpty` inside that prefix. AeroFTP creates this on `mkdir` and hides it on `rmdir`.
+- An empty folder is materialized as a placeholder file named `.bzEmpty` inside that prefix. AeroFTP creates this on `mkdir` and hides it on `rmdir`, which refuses a folder that still has files.
 - `rmdir_recursive` walks the prefix with no delimiter, hiding every file underneath. This is destructive: there is no soft-delete confirmation step.
 
 `.bzEmpty` placeholders are filtered out of directory listings so they don't pollute your folder view, and they don't count against the 10 000-cap-per-listing pagination because they are tiny.
@@ -70,7 +70,7 @@ The native backend chooses an upload strategy based on file size:
 - **≤ 200 MB**: single-shot `b2_upload_file` POST to a freshly minted `b2_get_upload_url` endpoint. Includes the `x-bz-content-sha1` header for end-to-end integrity, and propagates the local file's modification time via `x-bz-info-src_last_modified_millis`.
 - **> 200 MB**: chunked workflow: `b2_start_large_file` → `b2_get_upload_part_url` → repeated `b2_upload_part` (100 MB recommended part size, 5 MB minimum except for the last part) → `b2_finish_large_file`. The implementation enforces B2's 10 000-part hard limit; with 100 MB parts that is a 1 TB ceiling per file.
 
-The chunked workflow is fully streamed, AeroFTP reads the local file part-by-part rather than buffering the whole upload in memory. Each part carries its own SHA-1 checksum for integrity.
+AeroFTP reads the local file part by part and sends up to four parts at a time, so a large upload uses up to about 400 MB of memory. The source modification time is recorded only on single-shot uploads. Each part carries its own SHA-1 checksum for integrity.
 
 ## Downloads
 
@@ -83,7 +83,7 @@ The in-memory variant (`download_to_bytes`, used by previews) issues a `Range: b
 `rename` performs a server-side copy followed by source deletion; it is not atomic, and both names can exist between these phases. The client does not stream the payload. The implementation picks the right B2 endpoint automatically:
 
 - **≤ 5 GB**: single-shot `b2_copy_file` + `b2_delete_file_version` on the source. One round trip per phase.
-- **> 5 GB**: chunked `b2_copy_part` workflow: `b2_start_large_file` → loop of `b2_copy_part` with `Range: bytes=N-M` headers (one part per 100 MiB chunk by default) → `b2_finish_large_file` with the part SHA-1 array → `b2_delete_file_version` on the source. The 10 000-part cap and the 5 MB minimum-part rule from upload also apply here, giving an effective ceiling of ~1 TB at the default part size and ~10 TB if part size is bumped to 1 GiB. B2's hard ceiling on single files is 10 TB.
+- **> 5 GB**: chunked `b2_copy_part` workflow: `b2_start_large_file` → loop of `b2_copy_part` with `Range: bytes=N-M` headers (one part per 100 MiB chunk by default) → `b2_finish_large_file` with the part SHA-1 array → `b2_delete_file_version` on the source. The 10 000-part cap and the 5 MB minimum-part rule from upload also apply here, giving an effective ceiling of ~1 TB. B2's hard ceiling on single files is 10 TB.
 
 If the chunked workflow fails mid-way, AeroFTP issues `b2_cancel_large_file` to release the parts already copied so they don't accrue storage charges.
 
@@ -103,34 +103,31 @@ There is no time limit on B2 versioning beyond what the bucket lifecycle rule al
 
 ## Share Links
 
-`create_share_link(path, options)` calls `b2_get_download_authorization` to mint a download token scoped to the file's exact name prefix. The returned URL embeds the token as the `Authorization` query param on the standard download endpoint:
-
-```text
-https://<downloadUrl>/file/<bucket>/<key>?Authorization=<token>
-```
+A share link is a presigned URL (Signature Version 4) on Backblaze's S3-compatible endpoint. It opens one file, read-only, and carries no application key.
 
 | Capability | Supported | Notes |
 | ---------- | --------- | ----- |
-| Custom expiration | Yes | 1 second to 7 days (604,800s); default 24h. Out-of-range values are clamped. |
+| Custom expiration | Yes | 1 second to 7 days (604,800s); default 24h. Out-of-range values are clamped, and a link never outlives the application key's own expiry. |
 | Password | No | B2 has no password layer; expiration is the only access control. |
-| Permission tiers | No | All B2 tokens grant read-only download. |
-| List existing links | No | B2 does not retain a server-side list of issued tokens. |
-| Revoke | No | Tokens cannot be invalidated server-side; they expire on schedule. |
+| Permission tiers | No | Links are read-only. |
+| Folders | No | Files only. |
+| List existing links | No | B2 keeps no list of signed URLs. |
+| Revoke | No | A single link cannot be revoked; it expires on schedule. |
 
-The bucket must be private: `b2_get_download_authorization` rejects calls against public buckets with a `bad_request` error. On a private bucket the token replaces the master `applicationKey` for the duration of the request, so the recipient can fetch the file without ever seeing your application key.
+The application key needs the `shareFiles` and `readFiles` capabilities. Without them AeroFTP refuses to make the link and names the missing capability.
 
 ## Cleanup of Unfinished Uploads
 
-When a chunked upload starts via `b2_start_large_file` and never finishes (network drop, process kill, app crash), the parts already uploaded continue to count toward stored bytes (and toward your bill) until the session is explicitly cancelled. AeroFTP exposes two B2-specific helpers for this housekeeping:
+When a chunked upload starts via `b2_start_large_file` and never finishes (network drop, process kill, app crash), the parts already uploaded continue to count toward stored bytes (and toward your bill) until the session is explicitly cancelled. The backend has two B2-specific helpers for this housekeeping:
 
 - `B2Provider::list_unfinished_uploads()` walks `b2_list_unfinished_large_files` to exhaustion and returns one `B2UnfinishedUpload` per session, with the original `fileId`, `fileName`, `uploadTimestamp`, and `contentType`.
 - `B2Provider::cancel_unfinished_upload(file_id)` invokes `b2_cancel_large_file` to release the parts. Idempotent at the API level: a 404 means the session was already finalized or cancelled.
 
-These pair with the CLI `cleanup` command, which sweeps both local `.aerotmp` orphans and remote unfinished sessions in one pass.
+These are library functions: no GUI or CLI command calls them. The CLI `cleanup` command removes orphaned `.aerotmp` files only. To remove abandoned large uploads, set a lifecycle rule on the bucket or cancel them with Backblaze's own tools.
 
 ## Auth Token Lifecycle
 
-The token returned by `b2_authorize_account` is valid for 24 hours. Every native operation transparently retries once on `expired_auth_token` / `bad_auth_token`: the first failure triggers a single re-authorize call, then the original operation is replayed against the refreshed token. If reauthorization fails, the original error is surfaced unchanged. The retry policy applies to listing, navigation, downloads, uploads (small and large bootstrap), folder operations, renames, and stat: see `is_b2_token_failure` and the per-method wiring in [`src-tauri/src/providers/b2.rs`](https://github.com/axpnet/aeroftp/blob/main/src-tauri/src/providers/b2.rs).
+The token returned by `b2_authorize_account` is valid for 24 hours. Every native operation transparently retries once on `expired_auth_token` / `bad_auth_token`: the first failure triggers a single re-authorize call, then the original operation is replayed against the refreshed token. If reauthorization fails, the original error is surfaced unchanged. The retry policy applies to listing, navigation, downloads, uploads (small and large bootstrap), folder operations, renames, and stat: see `is_b2_token_failure` and the per-method wiring in [`src-tauri/src/providers/b2.rs`](https://github.com/axpdev-lab/aeroftp/blob/v4.3.1/src-tauri/src/providers/b2.rs).
 
 The implementation explicitly does **not** retry on:
 
@@ -165,9 +162,9 @@ Listing the result confirms its presence, not full byte integrity. Verify a down
 | ------- | ----- | -------- |
 | `Bucket '<name>' not found or not accessible` | Application Key is restricted to a different bucket, or the name is misspelled | Verify the bucket name in the B2 dashboard; check the key's bucket scope |
 | `applicationKeyId required` / `applicationKey cannot be empty` | Empty value submitted | All three fields (keyID, key, bucket) are required |
-| `file name + metadata exceed B2 header budget (7000 bytes)` | The composed file name plus URL-encoded metadata is too large | Shorten the file name or reduce custom metadata; the limit is set by B2's header size cap |
+| `file name + metadata exceed B2 header budget (7000 bytes)` | The composed file name plus URL-encoded metadata is too large | Shorten the file name or reduce custom metadata; the limit is set by B2's header size cap, and it is 2048 bytes on buckets with server-side encryption or Object Lock |
 | `source file is N bytes; B2 caps single files at 10 TB` | Tried to rename or upload a file above B2's hard 10 TB ceiling | This is a B2 limit; split the file or store it in a different bucket as multiple objects |
-| `rename would require N parts, exceeding B2's 10 000 cap` | File > ~1 TB at default 100 MiB part size | Increase the part size by tuning `LARGE_FILE_PART_SIZE` (max 5 GB per part); covers up to 10 TB |
+| `rename would require N parts, exceeding B2's 10 000 cap` | File > ~1 TB at default 100 MiB part size | The part size is fixed at 100 MiB, so a larger file cannot be renamed from AeroFTP |
 | `exceeded B2 limit of 10000 parts` | Very large file with too-small a part size | The 100 MB recommended part size handles up to 1 TB; this only triggers on pathological inputs |
 | `token expired/invalid` followed by a successful retry (in logs) | Normal 24-hour token rotation | This is expected: AeroFTP reauthorized transparently; no action needed |
 

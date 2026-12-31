@@ -7,7 +7,7 @@ description: SCP in AeroFTP, the legacy SSH copy protocol for servers that have 
 
 > SCP here is the legacy copy protocol inside the classic `scp` program, not the modern `scp` command's SFTP mode. It is the Berkeley `rcp` dialogue carried over an SSH exec channel. `rcp` shipped in 4.2BSD (1983). Tatu Ylönen carried it over SSH in 1995, and OpenSSH kept it. It was never an IETF standard. AeroFTP uses it to reach an SSH server that has no SFTP subsystem.
 >
-> One SSH login. A file transfer is a remote `scp` process: `scp -t` to upload, `scp -f` to download. A directory listing is a quoted shell command (`ls`, `find`), not an SFTP packet. Since 4.2.6, on `russh` 0.65.1, AeroFTP uses the same login SFTP uses. Choose SCP directly, or let an SFTP profile fall back when the server has no SFTP subsystem.
+> One SSH login. A file transfer is a remote `scp` process: `scp -t` to upload, `scp -f` to download. A directory listing is a quoted shell command (`ls`, `find`), not an SFTP packet. Available since AeroFTP 4.2.6, it uses the same `russh` client and the same login as SFTP. Choose SCP directly, or let an SFTP profile fall back when the server has no SFTP subsystem.
 
 OpenSSH 9.0 (2022) switched the `scp` *command* to SFTP by default. The legacy protocol is still what `scp -O` speaks, and what a Dropbear box without `sftp-server` can speak. That second case is why AeroFTP has it. A stock OpenWrt router is the usual example.
 

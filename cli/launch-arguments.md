@@ -58,13 +58,14 @@ The port column says where a `:port` in the URL goes. **Native** means the conne
 | `gitlab` | `GITLAB_TOKEN` | | In the host |
 | `kdrive` | `KDRIVE_TOKEN` | | Refused. The host is the drive id: `kdrive://123456/Documents` |
 | `drime` | `DRIME_TOKEN` | | Refused. No host: `drime:///Projects` |
+| `dosya` | `DOSYA_API_KEY` | | Refused. No host: `dosya:///Documents`. Query: `workspace`. |
 | `immich` | `IMMICH_API_KEY` | | In the host. `?scheme=` is `http` or `https` (https when omitted). |
 | `imagekit` | `IMAGEKIT_PRIVATE_KEY` | | Refused. The host is the imagekit id. |
 | `uploadcare` | `UPLOADCARE_SECRET_KEY` | | Refused. The host is the public key. |
 | `backblaze` | `B2_APPLICATION_KEY` | `B2_APPLICATION_KEY_ID` | Refused. The host is the bucket name. |
 | `cloudinary` | `CLOUDINARY_API_SECRET` | | Refused. `cloudinary://API_KEY:SECRET@cloud_name/` |
 
-These aliases are accepted and are not listed in the error text: `ssh` (SFTP), `http` and `https` (WebDAV), `protondrive` (Proton Drive), `b2` (Backblaze B2).
+These aliases are accepted and are not listed in the error text: `ssh` (SFTP), `http`, `https`, `dav` and `davs` (WebDAV), `protondrive` (Proton Drive), `b2` (Backblaze B2).
 
 ## S3
 

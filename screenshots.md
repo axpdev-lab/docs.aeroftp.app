@@ -22,12 +22,12 @@ Bidirectional file synchronization with real-time transfer progress, speed graph
 
 ## DevTools & AeroAgent
 
-Integrated code editor (Monaco), SSH terminal, and AI assistant with 39 tools - all in resizable panels.
+Integrated code editor (Monaco), SSH terminal, and AI assistant with 86 tools - all in resizable panels.
 
 ![DevTools & AeroAgent](/screenshots/devtools-aeroagent.png)
 
 ## Themes
 
-Four built-in themes: Light, Dark, Tokyo Night, and Cyber. Consistent across all panels and modals.
+Eight built-in themes: Light, Dark, True Dark, Tokyo Night, Cyber, Green, Ice and Red Horse. Consistent across all panels and modals.
 
 ![Settings Themes](/screenshots/settings-themes.png)

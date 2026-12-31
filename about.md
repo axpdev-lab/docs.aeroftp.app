@@ -77,7 +77,7 @@ The source manifests are the dependency reference: [`src-tauri/Cargo.toml`](http
 
 ## Security and Evidence
 
-Security claims, accepted limits and dated verification results are recorded in the [security overview](/security/overview), [audit archive](/security/audits) and [test reports](/test-reports/). A report applies to the versions and scenarios it names; a historical result is not a fresh test of 4.3.0.
+Security claims, accepted limits and dated verification results are recorded in the [security overview](/security/overview), [audit archive](/security/audits) and [test reports](/test-reports/). A report applies to the versions and scenarios it names; a historical result is not a fresh test of 4.3.1.
 
 Report vulnerabilities through the [private disclosure channels](/security/reporting).
 

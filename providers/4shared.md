@@ -8,18 +8,18 @@ AeroFTP connects to 4shared using their native REST API with OAuth 1.0 (HMAC-SHA
 
 Authentication uses OAuth 1.0 with a three-step token flow:
 
-1. Click **Connect** on the 4shared protocol.
+1. Enter the **Consumer Key** and **Consumer Secret** of your own 4shared developer app and click **Sign in with 4shared**.
 2. A browser window opens to 4shared's authorization page.
 3. Approve the access request.
 4. The OAuth tokens are exchanged and stored automatically.
 
-Alternatively, you can authenticate with username and password directly using the **Full Auth** flow.
+To sign in with your 4shared email and password instead, use the **4shared (WebDAV)** preset.
 
 ## Features
 
 - **OAuth 1.0 Signing**: All API requests are signed with HMAC-SHA1 per RFC 5849. The signing module (`oauth1.rs`) is reusable across providers.
 - **ID-Based File System**: 4shared uses numeric IDs for files and folders rather than paths. AeroFTP maintains a folder/file cache for path resolution.
-- **Shared Links**: Files uploaded to 4shared are shareable by default with public download links.
+- **No share links**: AeroFTP does not create 4shared share links. Use the 4shared website.
 - **Per-Entry Parsing**: Directory listings use fault-tolerant JSON parsing -- a malformed entry is skipped rather than failing the entire listing.
 
 ## Tips

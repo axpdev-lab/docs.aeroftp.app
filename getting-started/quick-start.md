@@ -11,16 +11,16 @@ After [installing](installation.md) AeroFTP, launch it from your application men
 
 ## 2. The Connection Screen
 
-Once loaded, you arrive at the **connection screen**. On a fresh install this area will be empty. After you save servers, their cards will appear here for one-click reconnection.
+Once loaded, you arrive at the **connection screen**. On a fresh install the **My Servers** tab is empty. After you save servers, their cards appear there.
 
-At the top of the screen you will find the **protocol selector** -- a categorized grid of every supported protocol. Below the selector are the connection input fields that adapt based on your chosen protocol.
+The **Add Service** tab beside it is the catalog of protocols and providers. Choosing one opens a connection form whose fields match that service.
 
 ![Main connection screen with empty saved servers area and protocol selector at the top](/images/quick-start-connection-screen.png)
 <!-- SCREENSHOT: The connection screen on first launch. Show the protocol selector bar at top (collapsed state), the empty saved-servers area with placeholder text, and the connection form fields below. Use the Dark theme for consistency. -->
 
 ## 3. Choose a Protocol
 
-Click the **protocol selector** to expand the full protocol grid. Choose a connection family, then follow the authentication fields for the selected provider:
+Open the **Add Service** tab. Choose a connection family, then follow the authentication fields for the selected provider:
 
 | Category | Protocols | Authentication |
 | --- | --- | --- |
@@ -29,21 +29,21 @@ Click the **protocol selector** to expand the full protocol grid. Choose a conne
 | **S3-Compatible** | AWS S3, Backblaze B2, Wasabi, Cloudflare R2, DigitalOcean Spaces, Storj, and more | Access Key + Secret Key |
 | **WebDAV** | Nextcloud, Seafile, CloudMe, or custom WebDAV servers | Host + username/password |
 
-Each protocol card displays a provider logo and name. Hover over a card to see a brief description. Click a card to select it and load the appropriate connection fields.
+Click a service to open its connection form.
 
 ![Protocol selector expanded showing all categories: Servers, Cloud OAuth, S3, WebDAV](/images/quick-start-protocol-selector.png)
 <!-- SCREENSHOT: The protocol selector fully expanded, showing the grid of protocol cards organized by category. Every protocol card visible with its logo. Dark theme. -->
 
 ## 4. Enter Connection Details (SFTP Example)
 
-For this guide, select **SFTP** from the Servers category. The connection form will display four fields:
+For this guide, select **SFTP** in **Add Service**. The connection form will display four fields:
 
 - **Host**: Enter your server hostname or IP address (e.g., `nas.example.com` or `192.168.1.100`)
 - **Port**: Defaults to `22` for SFTP. Change only if your server uses a non-standard port.
 - **Username**: Your SSH account username
 - **Password**: Your SSH password or key passphrase
 
-Fill in all four fields. If your server uses key-based authentication, AeroFTP will attempt to load your default SSH keys from `~/.ssh/`.
+Fill in all four fields. If your server uses key-based authentication, select the private key file in the form: AeroFTP does not load the default keys in `~/.ssh/` by itself.
 
 ![Connection fields filled in for an SFTP connection with host, port, username, and password](/images/quick-start-sftp-fields.png)
 <!-- SCREENSHOT: The connection form with SFTP selected. Fields filled in: Host = "nas.example.com", Port = "22", Username = "admin", Password = dots (masked). The Connect button is visible and enabled at the bottom. Dark theme. -->
@@ -62,7 +62,7 @@ When connecting to an SFTP server for the first time, AeroFTP displays a **TOFU 
 - The key type (e.g., ED25519, RSA)
 - A warning that the host is not yet in your known hosts database
 
-Verify the fingerprint matches your server's actual host key, then click **Accept** to trust it. The key is stored locally and verified on all subsequent connections. If the key ever changes unexpectedly, AeroFTP will display a prominent **MITM warning**.
+Verify the fingerprint matches your server's actual host key, then click **Trust This Host**. The key is stored in `~/.ssh/known_hosts` and verified on all subsequent connections. If the key ever changes unexpectedly, AeroFTP will display a prominent **MITM warning**.
 
 ![TOFU host key verification dialog showing the server fingerprint](/images/quick-start-tofu-dialog.png)
 <!-- SCREENSHOT: The host key verification dialog for a first-time SFTP connection. Show the SHA-256 fingerprint, key type badge, the warning text about unknown host, and the Accept/Reject buttons. Dark theme. -->
@@ -74,7 +74,7 @@ After successful authentication, the **dual-pane file manager** appears:
 - **Left panel**: Your local filesystem, starting at your home directory
 - **Right panel**: The remote server, starting at your SSH user's home directory
 
-Both panels display files with sortable columns: Name, Size, Date Modified, Type, and Permissions. A breadcrumb path bar at the top of each panel shows your current location.
+Both panels show the Name, Size and Modified columns by default; other columns can be turned on. A breadcrumb path bar at the top of each panel shows your current location.
 
 ![Connected dual-pane view with local files on the left and remote files on the right](/images/quick-start-connected.png)
 <!-- SCREENSHOT: The full AeroFTP window after a successful SFTP connection. Left panel showing local home directory files, right panel showing remote server files. Session tab visible at the top of the remote panel. Status bar at the bottom showing protocol and host info. Dark theme. -->
@@ -84,7 +84,7 @@ Both panels display files with sortable columns: Name, Size, Date Modified, Type
 There are several ways to move files between local and remote:
 
 - **Drag and drop**: Drag files or folders from one panel to the other
-- **Double-click**: Opens files locally or downloads remote files
+- **Double-click**: Previews the file by default. A setting changes it to transfer the file instead
 - **Context menu**: Right-click a file and select **Upload** or **Download**
 - **Keyboard**: Select files and use the toolbar buttons
 
@@ -100,9 +100,9 @@ During a transfer, a **progress bar** appears showing:
 
 ## 8. Save the Connection
 
-After connecting successfully, save your server profile so you can reconnect instantly next time:
+Save the server profile from the connection form so you can reconnect next time:
 
-1. Navigate to **File > Save Connection** in the titlebar menu
+1. Turn on **Save this connection** in the form
 2. Optionally give the connection a memorable name
 3. Click **Save**
 
@@ -113,9 +113,9 @@ Saved credentials are stored in AeroFTP's **encrypted vault**. The automatic-mod
 
 ## 9. Reconnect from Saved Servers
 
-Next time you launch AeroFTP, your saved servers appear as **cards** on the connection screen. Each card displays the server name, protocol badge, and host. Click any card to reconnect instantly with stored credentials.
+Next time you launch AeroFTP, your saved servers appear as **cards** on the connection screen. Each card displays the server name, protocol badge, and host. Use the connect button on a card to reconnect with stored credentials.
 
-Right-click a server card for additional options: Edit, Duplicate, Health Check, or Delete.
+Right-click a server card for additional options, including Edit, Copy, Health check and Delete.
 
 ![Saved servers panel showing server cards with protocol badges](/images/quick-start-saved-servers.png)
 <!-- SCREENSHOT: The connection screen with 2-3 saved server cards visible. Each card shows a server name, protocol icon/badge (e.g., SFTP, Google Drive), and hostname. One card could show a green "connected" indicator. Dark theme. -->
@@ -126,11 +126,11 @@ These shortcuts will accelerate your workflow from day one:
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+Shift+P` | Open the Command Palette (search ~25 commands) |
-| `Ctrl+Shift+N` | New connection |
-| `Ctrl+Shift+E` | Toggle AeroTools panel (Security Tools, editor, terminal, AI) |
+| `Ctrl+Shift+P` | Open the Command Palette (search the available commands) |
+| `Ctrl+N` | New connection on the connection screen, new folder in a file panel |
+| `Ctrl+1`, `Ctrl+2`, `Ctrl+3` | Toggle the editor, terminal and AeroAgent |
 | `F2` | Rename selected file inline |
-| `F5` | Refresh file listing |
+| `Ctrl+R` | Refresh file listing |
 
 ## What to Explore Next
 

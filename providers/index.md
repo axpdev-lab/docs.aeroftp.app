@@ -144,7 +144,7 @@ These presets connect AeroFTP to a desktop daemon running on the same machine. T
 | | Preset | Bridge | Guide |
 | --- | --- | --- | --- |
 | <img src="/icons/providers/filen.png" width="20" /> | Filen Desktop (local WebDAV) | `local.webdav.filen.io:1900` | [Setup guide](/providers/filen-desktop) |
-| <img src="/icons/providers/filen.png" width="20" /> | Filen Desktop (local S3) | `local.s3.filen.io:1700` | [Setup guide](/providers/filen-desktop) |
+| <img src="/icons/providers/filen.png" width="20" /> | Filen Desktop (local S3) | `local.s3.filen.io:1800` | [Setup guide](/providers/filen-desktop) |
 | <img src="/icons/providers/mega.png" width="20" /> | MEGAcmd (local WebDAV) | `127.0.0.1:4443` | [Setup guide](/providers/megacmd) |
 
 ## Developer Forges

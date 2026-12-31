@@ -15,7 +15,7 @@ AeroVault is a standalone Rust crate for creating and managing encrypted vault c
 
 ```toml
 [dependencies]
-aerovault = "0.6.8"
+aerovault = "0.7.0"
 ```
 
 Or via cargo:
@@ -58,14 +58,14 @@ aerovault correct repair my-vault.aerovault
 Data is encrypted in 64 KB chunks for an optimal balance between security and performance.
 
 ::: tip Container format
-Since 0.4.0 the crate writes the **v3** container, which binds a per-file 16-byte `file_id` into the chunk AAD to prevent chunk splicing and reordering. Existing **v2** containers stay fully supported (read, write, and in-place re-encrypt); the cryptographic stack above is shared by both.
+The `Vault` API on this page works on the `AEROVAULT2` lineage: 512-byte header and fixed-size chunks. Since 0.4.0 it writes format byte 3, which binds a per-file 16-byte `file_id` into the chunk AAD to prevent chunk splicing and reordering; format byte 2 stays supported. The `AEROVAULT3` container, with a 1024-byte header, is a separate API since 0.6.0: `VaultV3` in `aerovault::v3`.
 :::
 
 ## Encryption Modes
 
 ```rust
 pub enum EncryptionMode {
-    AesGcmSiv,    // Default - AES-256-GCM-SIV only
+    Standard,     // Default - AES-256-GCM-SIV only
     Cascade,      // AES-256-GCM-SIV + ChaCha20-Poly1305
 }
 ```
@@ -81,7 +81,7 @@ use aerovault::{Vault, CreateOptions, EncryptionMode};
 
 // Create a new vault
 let opts = CreateOptions::new("secrets.aerovault", "my-strong-password")
-    .with_mode(EncryptionMode::AesGcmSiv);
+    .with_mode(EncryptionMode::Standard);
 
 let vault = Vault::create(opts)?;
 
@@ -126,7 +126,7 @@ if Vault::is_vault("secrets.aerovault") {
     let info = Vault::peek("secrets.aerovault")?;
     println!("Version: {}", info.version);
     println!("Encryption: {:?}", info.mode);
-    println!("Created: {}", info.created_at);
+    println!("Chunk size: {}", info.chunk_size);
 }
 ```
 
@@ -135,7 +135,7 @@ if Vault::is_vault("secrets.aerovault") {
 ```rust
 use aerovault::Vault;
 
-let vault = Vault::open("secrets.aerovault", "my-strong-password")?;
+let mut vault = Vault::open("secrets.aerovault", "my-strong-password")?;
 
 // Delete a single entry
 vault.delete_entry("old-file.txt")?;
@@ -153,11 +153,11 @@ vault.rename_entry("archive/2026/q1.xlsx", "q1-final.xlsx")?;
 vault.copy_entry("archive/2026", "backup/2026")?;
 
 // Change the password
-vault.change_password("my-strong-password", "new-password")?;
+vault.change_password("new-password")?;
 
 // Compact to reclaim space from deleted entries
 let result = vault.compact()?;
-println!("Reclaimed {} bytes", result.bytes_reclaimed);
+println!("Reclaimed {} bytes", result.saved_bytes);
 ```
 
 ### Security info
@@ -170,8 +170,8 @@ let info = vault.security_info();
 
 println!("Mode: {:?}", info.mode);
 println!("Chunk size: {} bytes", info.chunk_size);
-println!("KDF: {}", info.kdf);         // "Argon2id"
-println!("MAC: {}", info.mac);         // "HMAC-SHA512"
+println!("Argon2id memory: {} KiB", info.argon2_m_cost_kib);
+println!("Argon2id t={} p={}", info.argon2_t_cost, info.argon2_p_cost);
 ```
 
 ## API Reference
@@ -195,7 +195,7 @@ println!("MAC: {}", info.mac);         // "HMAC-SHA512"
 | `vault.move_entry(from, to)` | Move or rename an entry path |
 | `vault.rename_entry(current, new_name)` | Rename entry inside same parent |
 | `vault.copy_entry(from, to)` | Copy file or directory recursively |
-| `vault.change_password(old, new)` | Change the vault password |
+| `vault.change_password(new)` | Change the vault password |
 | `vault.compact()` | Reclaim space from deletions |
 | `vault.security_info()` | Get encryption parameters |
 | `vault.path()` | Get the vault file path |
@@ -206,7 +206,7 @@ println!("MAC: {}", info.mac);         // "HMAC-SHA512"
 
 ```rust
 CreateOptions::new(path, password)
-    .with_mode(EncryptionMode::Cascade)   // Default: AesGcmSiv
+    .with_mode(EncryptionMode::Cascade)   // Default: Standard
     .with_chunk_size(65536)               // Default: 65536 (64 KB)
 ```
 
@@ -218,7 +218,7 @@ Since 0.5.0 the crate ships the unified `.aerocorrect` Reed-Solomon recovery sid
 use aerovault::{correct_generate, correct_repair, correct_verify};
 
 fn protect_and_repair() -> Result<(), Box<dyn std::error::Error>> {
-    // Generate a sidecar at ~15% overhead (None = default level)
+    // Generate a sidecar at ~15% overhead (None = default output path)
     let report = correct_generate("my-vault.aerovault", 15, None)?;
     println!("wrote {}", report.sidecar);
 
@@ -236,17 +236,17 @@ fn protect_and_repair() -> Result<(), Box<dyn std::error::Error>> {
 
 | Function | Description |
 |----------|-------------|
-| `correct_generate(path, overhead_pct, parity)` | Write a `.aerocorrect` sidecar for the file |
+| `correct_generate(path, overhead_pct, out)` | Write a `.aerocorrect` sidecar for the file |
 | `correct_verify(path, parity)` | Check the file against its sidecar without modifying it |
 | `correct_repair(path, parity)` | Reconstruct damaged regions in place, fail-closed |
 
-Generation and repair run in 64 MiB windows and read parity on demand, so memory is bounded regardless of file size (the sidecar is capped at 1 GiB). Overhead levels map to storage targets: `low` ~7%, `medium` ~15%, `quartile` ~25%, `high` ~30%, or a numeric 5-50%. The full binary layout is in [`AEROCORRECT-SPEC.md`](https://github.com/axpdev-lab/aerovault/blob/main/docs/AEROCORRECT-SPEC.md). For the application-level operational surface (vault scrub/repair, sync sidecars), see [Error Correction (`.aerocorrect`)](/security/error-correction).
+Generation and repair run in 64 MiB windows and read parity on demand, so memory is bounded regardless of file size (files larger than 1 GiB are refused). Overhead levels map to storage targets: `low` ~7%, `medium` ~15%, `quartile` ~25%, `high` ~30%, or a numeric 5-50%. The full binary layout is in [`AEROCORRECT-SPEC.md`](https://github.com/axpdev-lab/aerovault/blob/main/docs/AEROCORRECT-SPEC.md). For the application-level operational surface (vault scrub/repair, sync sidecars), see [Error Correction (`.aerocorrect`)](/security/error-correction).
 
 ## File Format
 
 The `.aerovault` format consists of:
 
-1. **Header** (1024 bytes in v3, 512 in v2) - magic bytes, version, Argon2id salt, AES-KW wrapped master and MAC keys, HMAC-SHA512 MAC
+1. **Header** (1024 bytes in `AEROVAULT3`, 512 in `AEROVAULT2`) - magic bytes, version, Argon2id salt, AES-KW wrapped master and MAC keys, HMAC-SHA512 MAC
 2. **Manifest** - encrypted JSON index of all entries (filenames, sizes, offsets, timestamps)
 3. **Data blocks** - AES-256-GCM-SIV encrypted chunks, optionally double-encrypted with ChaCha20-Poly1305 in cascade mode
 
@@ -256,7 +256,7 @@ The current version is **v4 = v3 container + Error Correction**. The full contai
 
 ### Java (Android)
 
-The AeroFTP mobile app includes a Java implementation of the AeroVault format using Google Tink and BouncyCastle:
+The AeroFTP mobile app, in active development and not yet released, includes a Java implementation of the AeroVault format using Google Tink and BouncyCastle:
 
 - **Tink** for AES-256-GCM-SIV (RFC 8452)
 - **BouncyCastle** for Argon2id KDF, AES-KW, AES-SIV, HMAC-SHA512
@@ -279,7 +279,7 @@ When implementing AES-SIV with the `aes-siv 0.7.0` Rust crate, `SivAead` passes 
 | `aes-kw` | 0.2 | Key wrapping |
 | `aes-siv` | 0.7 | Filename encryption |
 | `argon2` | 0.5 | Password-based KDF |
-| `chacha20poly1305` | 0.10 | Cascade mode |
+| `chacha20poly1305` | 0.11 | Cascade mode |
 | `hmac` | 0.12 | Header integrity |
 | `sha2` | 0.10 | Hashing |
 | `hkdf` | 0.12 | Key derivation |

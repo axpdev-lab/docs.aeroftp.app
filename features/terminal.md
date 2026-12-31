@@ -41,14 +41,15 @@ The terminal theme automatically matches the active application theme:
 | Ice | Ice |
 | Red Horse | Red Horse |
 
-If you manually set a terminal theme, AeroFTP remembers your override and stops auto-syncing until the override is cleared.
+If you manually set a terminal theme, AeroFTP stops auto-syncing until the terminal is loaded again.
 
 ## AeroAgent Integration
 
 AeroAgent can execute shell commands via the `shell_execute` backend tool. Commands run in a Rust `Command` process (not the frontend terminal) with:
 
-- **30-second timeout** per command
-- **1 MB output limit** to prevent memory issues
+- **30-second timeout** by default, up to 120 seconds when the call asks for it
+- **512 KB output limit** each for stdout and stderr, to prevent memory issues
+- **Simple commands only** - shell meta-characters such as pipes, redirections and `$` are rejected
 - **Backend denylist** - dangerous commands (e.g., `rm -rf /`, `mkfs`, `dd`) are rejected at the Rust level before execution
 - **stdout/stderr/exit_code** captured and returned to the AI
 
@@ -56,4 +57,4 @@ AeroAgent can execute shell commands via the `shell_execute` backend tool. Comma
 
 ## Keyboard Shortcuts
 
-Standard terminal shortcuts apply within the terminal panel. The terminal captures all keyboard input when focused - use **Ctrl+Shift+A** to break out and send a selection to AeroAgent.
+Standard terminal shortcuts apply within the terminal panel. **Ctrl+-** and **Ctrl+=** change the font size.

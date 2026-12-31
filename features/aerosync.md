@@ -52,9 +52,9 @@ If the required metadata is absent or tied, the policy leaves the conflict unres
 
 Speed modes set retry behavior and delta eligibility. They do not promise 2, 4, 8 or 16 concurrent file streams or compression in this GUI runner. **Normal** uses ordinary transfers; **Fast**, **Turbo** and **Extreme** request delta where the session supports it, currently eligible SFTP with remote rsync. See [Delta Sync](/features/delta-sync) and [AeroRsync](/features/aerorsync).
 
-Post-transfer verification offers **None**, **Size only**, **Size + mtime** and **Full checksum**. Available remote hashes depend on the provider; selecting checksum does not create a server-side SHA-256 capability. See [Checksums](/protocols/checksums) for algorithm and fallback limits.
+Post-transfer verification offers **None**, **Size only**, **Size + timestamp** and **Full checksum**. Available remote hashes depend on the provider; selecting checksum does not create a server-side SHA-256 capability. See [Checksums](/protocols/checksums) for algorithm and fallback limits.
 
-**Maniac** is available only in the Cyber theme and needs explicit confirmation. It disables the journal, the regular verification and bandwidth cap, uses its own bounded retry policy, and performs a mandatory post-sync size/mtime verification pass. It does not disable every safety check.
+**Maniac** is available only in the Cyber theme and needs explicit confirmation. It disables the journal, the regular verification and bandwidth cap, uses its own bounded retry policy, and performs a mandatory post-sync size/mtime verification pass on downloaded files. Uploaded files are not verified. It does not disable every safety check.
 
 ### Trial runs, budgets and error correction
 
@@ -122,7 +122,7 @@ Shell and PowerShell wrappers embed a `# AEROFTP-META { ... }` line. Import read
 
 ## Journals, scheduling and recovery
 
-The Sync journals launcher shows saved run history and interrupted remote runs can offer Resume or Discard. Check the report and remote state before resuming an uncertain transfer. [AeroCloud](/features/aerocloud) provides the separate continuous background-sync workflow.
+The Sync journals launcher lists the saved journals of runs that did not complete (a successful run removes its own), and interrupted remote runs can offer Resume or Discard. Check the report and remote state before resuming an uncertain transfer. [AeroCloud](/features/aerocloud) provides the separate continuous background-sync workflow.
 
 The Scheduler, Multi-Path and Rollback snapshots launchers open their dedicated configuration dialogs. A rollback snapshot and a versioned backup serve different purposes; keep backups outside the data you intend Mirror to remove.
 

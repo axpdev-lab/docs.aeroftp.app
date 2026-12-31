@@ -153,9 +153,9 @@ direction) below the multipart-capability threshold. Reserves one
 
 ### Multipart upload fan-out
 
-For an upload above the provider's multipart threshold on a provider that gives each part an independent worker (S3, Backblaze B2, Azure Blob, Nextcloud chunked v2, Dropbox, Box, Filen, Drime, Uploadcare). The transfer core fans out into N `UploadPart`
+For an upload above the provider's multipart threshold on a provider that gives each part an independent worker (S3, Backblaze B2, Azure Blob, Nextcloud chunked v2, Dropbox, Box, Filen, Drime, Uploadcare, kDrive). The transfer core fans out into N `UploadPart`
 nodes, one per chunk. Each part node reserves one `chunk_slot`, so
-the shared chunk budget governs how many parts upload in parallel. A provider whose upload session takes parts only in order (Google Drive, OneDrive, Yandex Disk) declares one chunk slot and gets a strict chain instead. A provider that allows parallel parts but cannot give each one an independent worker (pCloud today) keeps the fan-out shape and runs the parts one at a time on its single session: N part nodes are N scheduled operations, not N concurrent requests.
+the shared chunk budget governs how many parts upload in parallel. A provider whose upload session takes parts only in order (Google Drive, OneDrive, Yandex Disk) declares one chunk slot and gets a strict chain instead. pCloud is chained too, because its API rejects concurrent parts on one upload session.
 `VerifyChecksum` joins every `UploadPart` node, so it cannot fire
 until the last part lands.
 
@@ -178,8 +178,8 @@ the builder profile, not the runner.
 
 For copies between two keys on the same provider when the backend
 advertises `server_side_copy` (S3 `x-amz-copy-source`, B2
-`b2_copy_file`, WebDAV `COPY`, ImageKit `copyFile`, plus 14 other
-native providers). The transfer core collapses into a single
+`b2_copy_file`, WebDAV `COPY`, ImageKit `copyFile`, plus 17 other
+providers). The transfer core collapses into a single
 `ServerSideCopy` node that holds only an `api_slot`. No disk I/O,
 no file slot, no chunk slot: the server moves the bytes.
 

@@ -39,6 +39,8 @@ How fast it works. Two kinds of record: comparative batteries, where AeroFTP and
 
 | Document | Scope |
 |----------|-------|
+| [Provider battery, December 2026](./comparison/providers-2026-12) | AeroFTP 4.3.1 and rclone on ten provider accounts (S3, Koofr, pCloud, Swift), five or six rounds per cell, raw runs published |
+| [MCP, CLI and rclone, December 2026](./comparison/mcp-cli-2026-12) | AeroFTP 4.2.9: the same single-file transfers through the MCP server, the CLI and rclone |
 | [Comparative battery 2026-10-03](./comparison/2026-10-03) | AeroFTP 4.2.1 against rclone and Cyberduck CLI on SFTP, FTP with TLS, WebDAV and S3, two passes |
 | [Proton Drive CLI bulk, 2026-10-20](./comparison/proton-drive-2026-10) | AeroFTP's CLI compatibility mode against the official Proton CLI, three alternating pairs and a previous per-file baseline; verified downloads |
 | [DAG engine review, September 2026](./dag-review/2026-09) | Before and after measurements of the transfer fixes that shipped in 4.2.0, rclone as the control on every row |

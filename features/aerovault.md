@@ -8,7 +8,7 @@ AeroVault is AeroFTP's encrypted container system. It creates portable `.aerovau
 
 ## Home Screen
 
-When you open AeroVault from the titlebar icon or the View menu, the home screen presents three options: create a new vault, open an existing vault, or reopen a recent vault.
+When you open AeroVault from the titlebar icon, the home screen presents three options: create a new vault, open an existing vault, or reopen a recent vault.
 
 ![AeroVault home screen with recent vaults](/images/aerovault-home.png)
 <!-- SCREENSHOT: AeroVault home screen showing "Create New Vault" and "Open Vault" buttons, plus the recent vaults list with security badges and last-opened timestamps -->
@@ -70,11 +70,11 @@ Once unlocked, the vault browser presents the contents in a familiar file-list i
 - **Extract individual files** - select one or more files and extract them to a local directory. Decryption happens on-the-fly.
 - **Extract all** - decrypt and extract the entire vault contents at once.
 - **Delete entries** - remove files or entire directory trees from the vault (recursive deletion supported).
-- **Change password** - re-encrypt the vault with a new master password without extracting and re-adding files.
+- **Change password** - re-wrap the vault keys under a new password. The content itself is not re-encrypted.
 
 ### Vault Inspection
 
-The `vault_peek` command (also available as an AeroAgent tool) inspects a vault header without requiring the password, revealing the vault version, encryption parameters, and file count.
+The `vault_peek` command (also available as an AeroAgent tool) inspects a vault header without requiring the password, revealing the vault version and the security level (with or without cascade encryption).
 
 ## Changing Mode
 
@@ -92,7 +92,7 @@ AeroVault can open `.aerovault` files stored on a remote server the file panel c
 
 The workflow is:
 
-1. Right-click a `.aerovault` file on a remote server and select **Open AeroVault**.
+1. While connected, open AeroVault, choose **Open Remote Vault** on the home screen and enter the remote path of the `.aerovault` file.
 2. AeroFTP downloads the vault to a temporary local location.
 3. Enter the master password to unlock and browse the vault contents.
 4. Make changes (add, extract, delete files) as needed.
@@ -102,7 +102,7 @@ Security validations run before any operation: null byte rejection, path travers
 
 ## Folder Encryption
 
-Right-click any local directory and select **Encrypt as AeroVault** to create a vault containing the entire directory tree.
+Right-click any local directory and select **Create AeroVault...** to create a vault containing the entire directory tree.
 
 AeroFTP performs a recursive `walkdir` scan of the directory, showing a progress indicator as it encrypts each file. The resulting `.aerovault` file is saved alongside the original directory (or at a location you choose). This is useful for encrypting project folders, document archives, or any directory structure you want to protect.
 
@@ -168,9 +168,9 @@ AeroVault files are registered as a MIME type on all platforms with dedicated ic
 
 ## AeroVault format v3 and v4 (Error Correction)
 
-AeroVault v2 (described above) is the stable default. Two newer formats extend it without breaking it.
+AeroVault v2 (described above) is the default in the app's create dialog, while `aeroftp-cli vault create` makes a v3 vault unless you pass `--vault-version`. Two newer formats extend it without breaking it.
 
-**v3 (the `Archive` tier)** is the first wrapper-stack vault. It keeps the single-file `.aerovault` portability of v2 while adding content-defined chunking (Gear-CDC), per-chunk zstd compression, deduplication, and a forward-compatible extension directory. The write pipeline is chunk-first: chunk → keyed-BLAKE3 chunk id → zstd → AES-256-GCM-SIV → BLAKE3-256 cipher hash. It ships as the `Archive` security tier in the vault-create dialog; the simpler Standard, Advanced and Paranoid tiers stay on v2, and there is no automatic migration.
+**v3 (the `Archive` tier)** is the first wrapper-stack vault. It keeps the single-file `.aerovault` portability of v2 while adding content-defined chunking (Gear-CDC), per-chunk zstd compression, deduplication, and a forward-compatible extension directory. The write pipeline is chunk-first: chunk → keyed-BLAKE3 chunk id → zstd → AES-256-GCM-SIV → BLAKE3-256 cipher hash. It ships as the `Archive` security tier in the vault-create dialog; the simpler Advanced and Paranoid tiers stay on v2, and there is no automatic migration.
 
 **v4 = v3 + Error Correction.** v4 adds a fourth wrapper, Reed-Solomon parity, as a non-critical extension, so `v3 + error correction = v4` and a v3-only reader skips the parity it does not understand and still opens the container.
 
@@ -189,7 +189,7 @@ Create an Error Correction vault with `vault create --error-correction --recover
 
 Two distinct surfaces share the AeroVault name, and it is worth being clear about which is which:
 
-- **In the app and the CLI.** The AeroVault that ships inside AeroFTP uses the newer container format (v3, and v4 with error correction) and is exposed as a first-class CLI subcommand: `aeroftp vault ...` (equivalently `aftp vault ...`, or `aero vault ...` if you enable the opt-in alias). It is reached through the same single entry point as every other command, so there is no separate `avault` binary to install or remember.
+- **In the app and the CLI.** The AeroVault that ships inside AeroFTP covers v2 and the newer container format (v3, and v4 with error correction) and is exposed as a first-class CLI subcommand: `aeroftp vault ...` (equivalently `aftp vault ...`, or `aero vault ...` if you enable the opt-in alias). It is reached through the same single entry point as every other command, so there is no separate `avault` binary to install or remember.
 - **The standalone crate.** The `aerovault` crate on [crates.io](https://crates.io/crates/aerovault) is the reusable encryption library, with a companion CLI (`aerovault-cli`) exposing 11 commands for creating, listing, adding, extracting, moving, renaming, copying, and managing vaults from the terminal or any Rust project.
 
 For Rust API documentation, code examples, and integration guides, see the [AeroVault Crate Reference](/advanced/aerovault-crate.html).

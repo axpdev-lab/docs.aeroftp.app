@@ -16,14 +16,14 @@ AeroFTP and WinSCP are fully interoperable. Import and export server profiles fr
 - Maps WinSCP session types to AeroFTP protocols
 - **Upgrades credential security**: WinSCP stores passwords using reversible XOR obfuscation with a public algorithm. AeroFTP decodes them and stores them in an AES-256-GCM encrypted vault with Argon2id key derivation
 - **Duplicate detection**: Sessions that match existing profiles are flagged with an "Already exists" badge. You can re-import them to update credentials
-- Available in the GUI (Settings > Export/Import > Import from WinSCP) and CLI (`aeroftp-cli import winscp`)
+- Available in the GUI (Settings > Export / Import > Bridge > Import from another app) and CLI (`aeroftp-cli import winscp`)
 
 ### Export (AeroFTP to WinSCP)
 
 - Exports your server profiles to a standard `WinSCP.ini` file
 - Passwords are obfuscated using WinSCP's own scheme for full compatibility
 - Use it to set up WinSCP on another machine or share configurations with colleagues
-- Available in the GUI (Settings > Export/Import > Export to WinSCP)
+- Available in the GUI (Settings > Export / Import > Bridge > Export to another app) and CLI (`aeroftp-cli export winscp`)
 
 No vendor lock-in. Your data, your choice.
 
@@ -77,15 +77,15 @@ When you import from WinSCP, your credentials are automatically upgraded to the 
 ### Import
 
 1. Open **Settings > Export/Import**
-2. In the **WinSCP** section, click **Import from WinSCP**
-3. On Windows, AeroFTP auto-detects `%APPDATA%\WinSCP\WinSCP.ini`. On other platforms, click **Browse** to select the file
+2. In the **Bridge** section, click **Import from another app** and select **WinSCP**
+3. On Windows, AeroFTP auto-detects `%APPDATA%\WinSCP\WinSCP.ini`. On other platforms, click **Choose file...** to select the file
 4. Review the list of detected sessions - servers already in your list are marked "Already exists"
 5. Click **Import** - new servers are added, existing ones are updated with fresh credentials
 
 ### Export
 
 1. Open **Settings > Export/Import**
-2. In the **WinSCP** section, click **Export to WinSCP**
+2. In the **Bridge** section, click **Export to another app** and select **WinSCP**
 3. Select which servers to include
 4. Choose whether to include credentials (passwords will be obfuscated)
 5. Save the `.ini` file

@@ -29,13 +29,14 @@ AeroFTP and FileZilla are fully interoperable. Import and export server profiles
 
 | FileZilla Protocol | AeroFTP protocol | Credentials | Notes |
 | --- | --- | --- | --- |
-| 0 (FTP) | FTP | Password (decoded + vault stored) | Plain FTP |
+| 0 (FTP) | FTP | Password (decoded + vault stored) | Explicit TLS when the server offers it |
 | 1 (SFTP) | SFTP | Password (decoded + vault stored) | SSH file transfer |
 | 3 (FTPS implicit) | FTPS | Password (decoded + vault stored) | Port 990 by default |
 | 4 (FTPS explicit) | FTPS | Password (decoded + vault stored) | Explicit TLS negotiation |
-| 6 (S3) | S3 | Access Key + Secret (vault stored) | Amazon S3 compatible |
+| 6 (FTP, plain only) | FTP | Password (decoded + vault stored) | FTP without TLS |
+| 7 (S3) | S3 | Access Key + Secret (vault stored) | Amazon S3 compatible |
 
-**5 protocol types** covering all FileZilla connection modes. The mapping works in both directions.
+FTP, FTPS, SFTP and S3 work in both directions. Other FileZilla protocols are not imported.
 
 ### What is preserved
 
@@ -73,7 +74,7 @@ When you import from FileZilla, your credentials are automatically upgraded to t
 1. Open **Settings > Export/Import**
 2. Click **Import from another app** in the Bridge section
 3. Select **FileZilla**
-4. AeroFTP auto-detects `sitemanager.xml` on all platforms. Or click **Browse** to select manually
+4. AeroFTP auto-detects `sitemanager.xml` on all platforms. Or click **Choose file...** to select manually
 5. Review the list of detected sites - servers already in your list are marked "Already exists"
 6. Click **Import** - new servers are added, existing ones are updated
 
