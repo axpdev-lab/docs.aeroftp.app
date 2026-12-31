@@ -54,13 +54,17 @@ AEROFTP_RCLONE_CRYPT_PASSWORD=secret aeroftp-cli --profile "S3" \
 
 Pass the password through the environment (`AEROFTP_RCLONE_CRYPT_PASSWORD`; the optional salt is `AEROFTP_RCLONE_CRYPT_SALT` for `put` and `AEROFTP_RCLONE_CRYPT_PASSWORD2` for `cryptcheck`), so it stays out of the command line. The matching flags exist too. The GUI provides the full browse, download and upload surface for rclone crypt remotes in the dual panel; the CLI focuses on the write (`put`) and integrity (`cryptcheck`) paths, and `--filename-encryption standard|off|obfuscate` matches rclone's modes. See [CLI Commands](/cli/commands) for the full flags.
 
-For `rclone-crypt put` and `cryptcheck`, `--password-form` and `--salt-form` take `auto` (the default: AeroFTP guesses), `clear` (as typed) or `obscured` (as in `rclone.conf`):
+For `rclone-crypt put` and `cryptcheck`, `--password-form` and `--salt-form` take `auto` (the default), `clear` (as typed) or `obscured` (as in `rclone.conf`):
 
 ```bash
 # the password was copied from rclone.conf
 AEROFTP_RCLONE_CRYPT_PASSWORD='<obscured value>' aeroftp-cli --profile "S3" \
   rclone-crypt put ./report.pdf _ /encrypted --password-form obscured
 ```
+
+`auto` works out the form from the value, and stops with an error when the value reads two ways. This happens when a value of 22 characters or more would reveal to a very short text, for example the obscured empty salt that rclone writes in `rclone.conf`: pass `--salt-form obscured` for it.
+
+`--password-form obscured` refuses a password that reveals to two characters or fewer. If your rclone password has one or two characters, give it in plain text with `--password-form clear`. An empty password is not accepted.
 
 For a password and salt already stored in a profile, `crypt set-form` records their forms. It accepts only `clear` or `obscured`, and the first time it needs both flags, even when the profile has no salt:
 

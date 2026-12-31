@@ -97,7 +97,7 @@ Plugins are JSON manifest files paired with shell scripts. They are installed in
 
 ```
 ~/.config/aeroftp/plugins/
-  my-plugin/
+  my_plugin/         # Letters, digits and underscores only
     plugin.json      # Name, version, tools, hooks
     script.sh        # Executed by the plugin runtime
 ```

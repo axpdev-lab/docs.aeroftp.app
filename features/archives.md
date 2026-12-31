@@ -1,5 +1,5 @@
 ---
-description: "Browse, create and extract archives, local or remote, with optional AES-256 encryption for ZIP and 7z."
+description: "Browse, create and extract archives on your computer, with optional AES-256 encryption for ZIP and 7z. Download a remote archive first."
 ---
 
 # Archives
