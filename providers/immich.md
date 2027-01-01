@@ -16,7 +16,7 @@ description: Connect to Immich or PixelUnion in AeroFTP using the native REST AP
 | Field | Value |
 | --- | --- |
 | Server URL | Your Immich instance URL (e.g. `https://photos.example.com`) |
-| API Key | Generated in Immich > User Settings > API Keys |
+| API Key | Generated in Immich > User Settings > API Keys; see [API key permissions](#api-key-permissions) |
 | Port | Taken from the server URL: 443 for `https://` when none is written. Add it if yours differs, for example `http://192.168.1.5:2283` |
 
 For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
@@ -28,6 +28,25 @@ For PixelUnion, use `https://yourname.pixelunion.eu` as the server URL.
 3. Click **Connect**.
 
 The form shows the newest Immich version AeroFTP was tried on: 4.0 for AeroFTP 4.3.0.
+
+## API key permissions
+
+When you create the key, Immich lets you choose what it can do. Give it the permissions for the functions you use:
+
+| Function in AeroFTP | Permissions |
+| --- | --- |
+| Connect and list albums | `album.read`, `user.read` |
+| List photos, open albums, search, checksum | `asset.read` |
+| Thumbnails | `asset.view` |
+| Download | `asset.download` |
+| Upload to `[All Assets]` | `asset.upload` |
+| Upload to an album | `asset.upload`, `albumAsset.create` |
+| Create an album | `album.create` |
+| Delete an album (its photos stay in Immich) | `album.delete` |
+| Delete photos (they go to the Immich trash) | `asset.delete` |
+| Create a share link | `sharedLink.create` |
+
+Always include the first two rows: the other functions rely on them. If a permission is missing, Immich refuses the request and its answer names the one it needs.
 
 ## Features
 
@@ -55,7 +74,7 @@ These operations are automatically disabled in AeroFTP's UI when connected to Im
 
 ## Tips
 
-- API keys inherit the permissions of the user who created them. Use a dedicated key for AeroFTP.
+- A key acts as the user who created it, within the permissions you chose for the key. Use a dedicated key for AeroFTP.
 - Immich uses EXIF data to organize photos by date. Uploaded files retain their original timestamps.
 - Share links can be created for individual photos or entire albums.
 - For self-hosted instances, make sure your Immich server is accessible over HTTPS.

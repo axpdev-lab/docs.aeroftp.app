@@ -45,7 +45,7 @@ If a private key path is provided, AeroFTP uses it to authenticate. This is the 
 - **Passphrase-protected keys**: Fully supported. AeroFTP prompts for the passphrase when the key is loaded.
 - **Key file formats**: OpenSSH format (`-----BEGIN OPENSSH PRIVATE KEY-----`) and PEM format are both accepted.
 
-> **Recommendation**: Ed25519 keys are preferred over RSA for both security and performance. Generate one with: `ssh-keygen -t ed25519 -C "your@email.com"`
+> **Recommendation**: Ed25519 keys are preferred over RSA for both security and performance. Generate one with: `ssh-keygen -t ed25519 -C "your@email.com"`. Some services do not accept Ed25519 keys: Azure Blob Storage, for example, takes only RSA (at least 2048 bits) and ECDSA keys.
 
 ### 2. Password Authentication
 

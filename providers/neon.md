@@ -22,9 +22,9 @@ The Neon Object Storage preset ships in AeroFTP 4.2.8. On earlier versions, use 
 ## What You Need
 
 - a Neon account and a project, at [console.neon.tech](https://console.neon.tech)
-- a bucket, created in the Neon Console **Storage** tab
-- **S3 credentials**: the access key ID and secret shown under **Storage → Connect → S3 credentials** in the Neon Console. The secret can be shown again later: **Connect → Storage → Reveal credential**, or `neon credentials reveal <token_id>`. A credential created before Neon added this function cannot be revealed (`409`): rotate it, then update the secret in every profile and client that uses it
-- the **endpoint** for your branch, also under **Connect → Storage**; it looks like `https://<branch-id>.storage.<cell>.<region>.aws.neon.tech`
+- a bucket, created on the **Object storage** page of your branch in the Neon Console
+- **S3 credentials**: in the Neon Console, click **Connect** at the top of the sidebar and open the **Storage** tab. Set the client selector to **Parameters only** to see the access key ID, the secret, the endpoint and the region. **Reveal credential** shows the secret, also later, as does `neon credentials reveal <token_id>`. A credential created before Neon added this function cannot be revealed (`409`): rotate it, then update the secret in every profile and client that uses it
+- the **endpoint** for your branch, in the same **Storage** tab; it looks like `https://<branch-id>.storage.<cell>.<region>.aws.neon.tech`
 
 The Neon CLI can also create the credentials: `neon credentials create --scope storage:read --scope storage:write`.
 
@@ -65,7 +65,7 @@ Every branch has its own endpoint host. When you connect to a different branch, 
 
 - **Signature or authorization errors**: check that the access key and secret come from the same Neon project and branch scope, and that the endpoint belongs to that branch.
 - **Region mismatch**: the endpoint already contains the cell and region; pick the region option that matches the endpoint suffix, or leave the default when unsure.
-- **Bucket not found**: create the bucket on the target branch first, through the Neon Console Storage tab, the Neon CLI, the Neon API or the S3 API (`CreateBucket` is supported).
+- **Bucket not found**: create the bucket on the target branch first, on the **Object storage** page of the Neon Console, or with the Neon CLI, the Neon API or the S3 API (`CreateBucket` is supported).
 
 ## Related Documentation
 

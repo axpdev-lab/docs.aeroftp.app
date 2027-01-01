@@ -62,11 +62,11 @@ Nextcloud is the most common WebDAV use case. To connect:
 
 Seafile uses the SeafDAV extension for WebDAV access:
 
-1. Select the **Seafile** preset (path auto-fills to `/seafdav`).
-2. Enter your Seafile server hostname.
-3. Use your Seafile account credentials.
+1. Open the **Add Service** tab and choose **Seafile**. The preset points to the hosted service, `https://plus.seafile.com/seafdav/`.
+2. Enter your Seafile account credentials.
+3. Only for your own server: open **Advanced**, click **Edit**, then **Edit anyway**, and replace the **Endpoint URL** with `https://your-server.com/seafdav/`.
 
-> **Note**: On self-hosted Seafile, SeafDAV must be enabled by the server administrator. Check `seahub_settings.py` for `ENABLE_WEBDAV_SECRET`. Hosted Seafile services typically manage this for you. If SeafDAV is disabled, you will receive a 404 error on the WebDAV endpoint.
+> **Note**: On self-hosted Seafile, SeafDAV must be enabled by the server administrator: `ENABLE_SEAFDAV=true` in `.env` since Seafile 14.0, `enabled = true` in `seafdav.conf` up to 13.0. Hosted Seafile services typically manage this for you. If SeafDAV is disabled, you will receive a 404 error on the WebDAV endpoint.
 
 ### CloudMe Setup
 

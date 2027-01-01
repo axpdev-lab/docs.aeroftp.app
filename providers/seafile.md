@@ -9,7 +9,7 @@ Seafile is an open-source file platform commonly deployed as a self-hosted servi
 | Field | Value | Notes |
 |-------|-------|-------|
 | Protocol | WebDAV | Built-in preset |
-| Server | `https://your-server.com/seafdav/` | Or `https://plus.seafile.com/seafdav/` for Seafile Cloud |
+| Endpoint URL | `https://plus.seafile.com/seafdav/` | Filled in by default. For your own server, `https://your-server.com/seafdav/`; see the steps below |
 | Port | 443 | HTTPS |
 | Username | Your Seafile email | |
 | Password | Your Seafile password | |
@@ -17,10 +17,10 @@ Seafile is an open-source file platform commonly deployed as a self-hosted servi
 ## How to Connect
 
 1. Open AeroFTP.
-2. Select **Seafile** from the provider list.
-3. Enter your server URL (or use the default for Seafile Cloud).
-4. Enter your email and password.
-5. Connect and verify the directory listing.
+2. Open the **Add Service** tab and choose **Seafile**.
+3. Enter your Seafile email in **Username** and your password in **Password**.
+4. Only for your own server: open **Advanced**, click **Edit**, then **Edit anyway**, and replace the **Endpoint URL** with your address, for example `https://your-server.com/seafdav/`.
+5. Click **Save**, then connect from the new card in **My Servers**.
 
 ## Features
 
@@ -49,7 +49,10 @@ The reminder email sent by Seafile Plus says the team has been deactivated and c
 ## Tips
 
 - The WebDAV endpoint path is `/seafdav/` - make sure to include the trailing slash.
-- For self-hosted instances, ensure WebDAV is enabled in your Seafile server configuration (`ENABLE_WEBDAV = True` in `seahub_settings.py`). Hosted Seafile services usually manage this for you.
+- On a self-hosted server, WebDAV is off by default and the administrator has to turn it on, then restart Seafile. Hosted Seafile services usually manage this for you. The setting depends on the server version:
+  - Seafile 14.0 and later: `ENABLE_SEAFDAV=true` in the `.env` file
+  - Seafile 13.0 and earlier: `enabled = true` in the `[WEBDAV]` section of `seafdav.conf`
+- On a server installed from the binary packages without a proxy for WebDAV, the address needs port 8080, as in `your-server.com:8080/seafdav/`.
 - Seafile libraries appear as top-level directories in the WebDAV view.
 - If you are documenting **Seafile Plus**, use the **organization plan / billing pages** for plan limits and treat user quotas as admin configuration.
 - Hosted trial retention wording appears inconsistent between surfaces: account emails may mention deletion after 60 days, while other Seafile trial wording references deletion within 90 days. Verify the current wording in the active account before documenting retention behavior.
@@ -58,3 +61,4 @@ The reminder email sent by Seafile Plus says the team has been deactivated and c
 ## Related Documentation
 
 - [WebDAV](/protocols/webdav)
+- [Seafile manual: WebDAV extension](https://manual.seafile.com/latest/extension/webdav/)

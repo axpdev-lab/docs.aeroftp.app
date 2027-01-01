@@ -11,15 +11,15 @@ Yandex Object Storage is an S3-compatible cloud storage service by Yandex Cloud,
 | Protocol | S3 | Built-in preset |
 | Access Key ID | Your static access key ID | Yandex Cloud Console > Service Accounts > Static Access Keys |
 | Secret Access Key | Your secret key | Yandex Cloud Console > Service Accounts > Static Access Keys |
-| Bucket | Target bucket name | Yandex Cloud Console > Object Storage |
+| Bucket Name | Target bucket name | Yandex Cloud Console > Object Storage |
 
 ## How to Connect
 
 1. Open AeroFTP.
-2. Select **Yandex Object Storage** from the S3 provider presets.
-3. Enter your Access Key ID and Secret Access Key from a Yandex Cloud service account.
-4. Enter the bucket name.
-5. Connect and verify the directory listing.
+2. Open the **Add Service** tab and choose **Yandex Object Storage**.
+3. Enter the **Access Key ID** and **Secret Access Key** of a Yandex Cloud service account.
+4. Enter the bucket in **Bucket Name**.
+5. Click **Save**, then connect from the new card in **My Servers**.
 
 ## Features
 
