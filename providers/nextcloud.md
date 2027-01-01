@@ -1,6 +1,6 @@
 ---
 title: Nextcloud with AeroFTP
-description: Connect Nextcloud to AeroFTP using the built-in WebDAV preset, standard path format, and app-password friendly setup.
+description: Connect Nextcloud to AeroFTP using the built-in WebDAV preset, automatic path, and app-password friendly setup.
 ---
 
 # Nextcloud
@@ -24,22 +24,21 @@ The usual Nextcloud WebDAV path is:
 /remote.php/dav/files/USERNAME/
 ```
 
-Replace `USERNAME` with your exact Nextcloud login name.
+You do not need to type it: enter the address you use to open Nextcloud in your browser, and AeroFTP adds the path with your username.
 
 ## How to Connect
 
 1. Open AeroFTP.
-2. Select **Nextcloud** from the WebDAV presets.
-3. Enter your Nextcloud server hostname.
-4. Replace `USERNAME` in the path with your real login name.
-5. Enter your username.
-6. Enter a password or, preferably, an app password.
-7. Connect and save the profile.
+2. Open the **Add Service** tab and choose **Nextcloud**.
+3. In **Endpoint URL**, enter the address of your server, for example `https://cloud.example.com`.
+4. Enter your Nextcloud username in **Username**.
+5. Enter a password or, preferably, an app password in **Password or App Token**.
+6. Click **Save**, then connect from the new card in **My Servers**.
 
 ## Recommended Defaults
 
 - protocol: WebDAV over HTTPS
-- path: `/remote.php/dav/files/USERNAME/`
+- address: your server only, for example `https://cloud.example.com`; the path is automatic
 - use an app password if your server has 2FA enabled
 
 ## Transfer behavior in v4.2.5
@@ -54,8 +53,8 @@ Since AeroFTP 4.3.0 you can type a path that starts from your files, such as `/D
 
 | Problem | Cause | Solution |
 | ------- | ----- | -------- |
-| 401 Unauthorized | Wrong credentials or wrong username in the path | Check both the login credentials and the path username |
-| 404 Not Found | Wrong WebDAV path | Use the standard Nextcloud path shown above |
+| 401 Unauthorized | Wrong username or password | Check the username, and create a new app password if needed |
+| 404 Not Found | The WebDAV path does not match your account, for example when you sign in with an email address | Copy the WebDAV address from the settings of the Files app in Nextcloud and paste it in **Endpoint URL** |
 | 2FA login fails | Main password used instead of app password | Generate an app password in Nextcloud security settings |
 
 ## Related Documentation

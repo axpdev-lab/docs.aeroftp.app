@@ -35,7 +35,7 @@ AeroFTP includes preconfigured presets that auto-fill the endpoint path and port
 
 | Preset | Endpoint Path | Port | Free Tier | Notes |
 | ------ | ------------- | ---- | --------- | ----- |
-| **Nextcloud** | `/remote.php/dav/files/USERNAME/` | 443 | Varies by provider | Replace `USERNAME` with your exact login name |
+| **Nextcloud** | `/remote.php/dav/files/USERNAME/` | 443 | Varies by provider | Enter only the server address: AeroFTP adds the path with your username |
 | **Seafile** | `/seafdav` | 443 | Varies by deployment | Self-hosted and hosted Seafile services use the same SeafDAV path |
 | **CloudMe** | `/` (host: `webdav.cloudme.com`) | 443 | 3 GB | Direct WebDAV access, no path prefix needed |
 | **Felicloud** | `/remote.php/dav/files/USERNAME/` | 443 | 10 GB | Hosted Nextcloud-based service with the same DAV path pattern |
@@ -52,8 +52,8 @@ AeroFTP includes preconfigured presets that auto-fill the endpoint path and port
 Nextcloud is the most common WebDAV use case. To connect:
 
 1. Select the **Nextcloud** preset.
-2. Enter your Nextcloud server hostname (e.g. `cloud.example.com`).
-3. Replace `USERNAME` in the path with your exact Nextcloud login name (case-sensitive).
+2. In **Endpoint URL**, enter the address of your server (e.g. `https://cloud.example.com`). AeroFTP adds the WebDAV path.
+3. Enter your Nextcloud username (case-sensitive).
 4. For the password, generate an **app password** in Nextcloud: go to **Settings > Security > Devices & sessions** and create a new app password.
 
 > **Important**: Do not use your main Nextcloud password if you have 2FA enabled -- it will be rejected. App passwords bypass 2FA and are the recommended authentication method.
