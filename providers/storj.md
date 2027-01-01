@@ -41,6 +41,8 @@ Use the Storj gateway that matches your preferred region:
 6. Choose the gateway endpoint closest to your workload.
 7. Connect and save the profile.
 
+The Storj documentation has a step-by-step guide with screenshots: [AeroFTP on storj.dev](https://storj.dev/dcs/third-party-tools/aeroftp).
+
 ## Recommended Defaults
 
 - use the built-in **Storj** preset instead of generic S3

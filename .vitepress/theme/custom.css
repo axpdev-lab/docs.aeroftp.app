@@ -249,6 +249,15 @@ table.provider-grid td a,
   margin: 0 auto 6px auto !important;
 }
 
+/* The link beside the name, not the logo's */
+table.provider-grid td sub a,
+.vp-doc table.provider-grid td sub a {
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
 table.provider-grid td br,
 .vp-doc table.provider-grid td br {
   display: none !important;

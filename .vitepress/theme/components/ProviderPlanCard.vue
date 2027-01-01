@@ -83,6 +83,9 @@ const badgeText: Record<ProviderBadge, string> = {
     <p class="provider-plan-card__source">
       Checked {{ plan.checked }}:
       <a :href="plan.sourceUrl" target="_blank" rel="noreferrer">{{ plan.sourceLabel }}</a>
+      <template v-if="plan.aeroftpPage">
+        · <a :href="plan.aeroftpPage" target="_blank" rel="noopener">AeroFTP on the {{ plan.name }} website</a>
+      </template>
     </p>
   </section>
   <section v-else class="provider-plan-card provider-plan-card--missing" aria-label="Missing provider plan snapshot">

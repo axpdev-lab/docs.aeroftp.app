@@ -24,6 +24,8 @@ export interface ProviderPlan {
   guide?: string
   /** Provider's own full logo, shown at the top of the plan card. */
   logo?: ProviderLogo
+  /** Page the provider itself publishes about AeroFTP, linked at the bottom of the card. */
+  aeroftpPage?: string
 }
 
 export interface ProviderLogo {
@@ -98,6 +100,7 @@ export const providerPlans: Record<string, ProviderPlan> = {
     id: 'blomp',
     name: 'Blomp',
     logo: { light: '/icons/provider-logos/blomp.webp', width: 119, height: 36, href: 'https://www.blomp.com/' },
+    aeroftpPage: 'https://www.blomp.com/apps/aeroftp/',
     category: 'Cloud (OAuth/API)',
     badges: ['FREE'],
     storage: '40 GB free at signup, plus 40 GB per active referral, up to 400 GB.',
@@ -961,6 +964,8 @@ export const providerPlans: Record<string, ProviderPlan> = {
   'storj': {
     id: 'storj',
     name: 'Storj',
+    logo: { light: '/icons/provider-logos/storj.svg', dark: '/icons/provider-logos/storj-dark.svg', width: 149, height: 29, href: 'https://www.storj.io/' },
+    aeroftpPage: 'https://storj.dev/dcs/third-party-tools/aeroftp',
     category: 'S3-compatible',
     badges: ['TRIAL', 'PAY'],
     storage: 'Current get-started page advertises 25 GB storage and bandwidth free for 30 days.',

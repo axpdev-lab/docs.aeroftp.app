@@ -102,7 +102,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
   <tr>
     <td align="center"><a href="/providers/4shared"><img src="/icons/providers/4shared.png" width="36" alt="4shared" /></a><br><sub>4shared</sub></td>
     <td align="center"><a href="/providers/backblaze-b2"><img src="/icons/providers/backblaze.png" width="36" alt="Backblaze B2" /></a><br><sub>Backblaze B2</sub></td>
-    <td align="center"><a href="/providers/blomp"><img src="/icons/providers/blomp.png" width="36" alt="Blomp" /></a><br><sub>Blomp</sub></td>
+    <td align="center"><a href="/providers/blomp"><img src="/icons/providers/blomp.png" width="36" alt="Blomp" /></a><br><sub>Blomp · <a href="https://www.blomp.com/apps/aeroftp/" title="AeroFTP on the Blomp website" target="_blank" rel="noopener">guide</a></sub></td>
     <td align="center"><a href="/providers/aws-s3" title="Amazon Web Services (AWS)"><img class="logo-on-dark" src="/icons/providers/Amazon_Web_Services.png" width="36" alt="AWS S3" /><img class="logo-on-light" src="/icons/providers/Amazon_Web_Services-light.png" width="36" alt="AWS S3" /></a><br><sub>AWS S3</sub></td>
     <td align="center"><a href="/providers/google-cloud-storage"><img src="/icons/providers/googlecloud.png" width="36" alt="Google Cloud Storage" /></a><br><sub>Google Cloud Storage</sub></td>
     <td align="center"><a href="/protocols/azure" title="Microsoft Azure Blob"><img src="/icons/providers/azure.png" width="36" alt="Azure Blob" /></a><br><sub>Azure Blob</sub></td>
@@ -116,7 +116,7 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
     <td align="center"><a href="/providers/oracle-cloud"><img src="/icons/providers/oracle_cloud.png" width="36" alt="Oracle Cloud" /></a><br><sub>Oracle Cloud</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="/providers/storj"><img src="/icons/providers/storj.png" width="36" alt="Storj" /></a><br><sub>Storj</sub></td>
+    <td align="center"><a href="/providers/storj"><img src="/icons/providers/storj.png" width="36" alt="Storj" /></a><br><sub>Storj · <a href="https://storj.dev/dcs/third-party-tools/aeroftp" title="AeroFTP on the Storj website" target="_blank" rel="noopener">guide</a></sub></td>
     <td align="center"><a href="/providers/idrive-e2"><img src="/icons/providers/idrive_e2.png" width="36" alt="IDrive e2" /></a><br><sub>IDrive e2</sub></td>
     <td align="center"><a href="/providers/filebase"><img src="/icons/providers/filebase.png" width="36" alt="Filebase" /></a><br><sub>Filebase</sub></td>
     <td align="center"><a href="/providers/tigris"><img src="/icons/providers/tigris.png" width="36" alt="Tigris Data" /></a><br><sub>Tigris Data</sub></td>
@@ -178,5 +178,5 @@ import SourceForgeReach from './.vitepress/theme/components/SourceForgeReach.vue
   <sub>+ FTP, FTPS, SFTP, SCP, WebDAV, Swift protocols</sub><br>
   <sub>We reached out directly to providers to ensure quality integration.</sub><br>
   <sub>Special thanks to MEGA, Koofr, FileLu, Felicloud, Storj, pCloud, IDrive, Jottacloud, InfiniCLOUD, Jianguoyun, Blomp, and SourceForge for their responsive technical support.</sub><br>
-  <sub>AeroFTP is listed among the <a href="https://www.blomp.com/apps/aeroftp/">apps that work with Blomp</a>.</sub>
+  <sub>AeroFTP is listed among the <a href="https://www.blomp.com/apps/aeroftp/">apps that work with Blomp</a> and in the <a href="https://storj.dev/dcs/third-party-tools/aeroftp">third-party tools documented by Storj</a>.</sub>
 </p>
